@@ -1,0 +1,19 @@
+{
+  "pageTitle": "OneToolBox — Kostenlose Browser-Tools",
+  "metaDescription": "OneToolBox: kostenlose private Browser-Tools für Text, Generatoren, Entwickler und Rechner. Clientseitig—ohne Konto, ohne Upload Ihrer Eingaben. Schnell, mehrsprachig und datensparsam.",
+  "placeholder": "Text hier eingeben...",
+  "imprint": "Impressum & Kontakt",
+  "privacy": "Datenschutz",
+  "heroTitle": "OneToolBox",
+  "heroDescription": "Schnelle, private Browser-Tools. 100 % clientseitig — keine Daten verlassen dein Gerät.",
+  "footer": "100 % clientseitig • Kein Tracking • Keine Accounts",
+  "category_text": "Text-Tools",
+  "category_generators": "Generatoren",
+  "category_other": "Weitere Tools",
+  "toolsCount": "{n} Tools",
+  "backToTools": "← Zurück zu den Tools",
+  "category_devtools": "Entwickler-Tools",
+  "category_calculators": "Rechner",
+  "relatedTools": "Verwandte Tools",
+  "category_games": "Spiele & Spaß"
+}

@@ -1,0 +1,18 @@
+{
+  "case": "Convertisseur de casse",
+  "caseconverter": "Convertisseur de casse",
+  "uppercase": "MAJUSCULES",
+  "lowercase": "minuscules",
+  "titleCase": "Title Case",
+  "sentenceCase": "Phrase case",
+  "alternating": "AlTeRnAnT",
+  "inverted": "Inversé",
+  "aboutHeading": "À propos du convertisseur",
+  "aboutIntro": "Passez du texte en MAJUSCULES, minuscules, Title Case, casse de phrase et d’autres modes simples — titres, collage, corrections rapides.",
+  "aboutFeaturesTitle": "Fonctions",
+  "aboutFeature1": "Plusieurs modes de casse",
+  "aboutFeature2": "Texte saisi ou collé",
+  "aboutFeature3": "Copie en un clic",
+  "aboutPrivacy": "La conversion se fait dans le navigateur. Rien n’est envoyé à nos serveurs pour traitement.",
+  "metaDescription": "Convertisseur de casse gratuit : MAJUSCULES, minuscules, Title Case, phrase, et plus. Convertissez du texte en privé sans envoi ni compte—outil rapide côté client sur OneToolBox."
+}

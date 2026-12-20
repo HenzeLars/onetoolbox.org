@@ -1,0 +1,18 @@
+{
+  "case": "Convertidor de mayúsculas",
+  "caseconverter": "Convertidor de mayúsculas",
+  "uppercase": "MAYÚSCULAS",
+  "lowercase": "minúsculas",
+  "titleCase": "Title Case",
+  "sentenceCase": "Oración case",
+  "alternating": "AlTeRnAnDo",
+  "inverted": "Invertido",
+  "aboutHeading": "Sobre el convertidor",
+  "aboutIntro": "Cambia el texto entre MAYÚSCULAS, minúsculas, Title Case, tipo frase y otros modos sencillos.",
+  "aboutFeaturesTitle": "Qué incluye",
+  "aboutFeature1": "Varios modos de mayúsculas/minúsculas",
+  "aboutFeature2": "Texto escrito o pegado",
+  "aboutFeature3": "Copiar el resultado",
+  "aboutPrivacy": "La conversión es local en el navegador. No enviamos tu texto a nuestros servidores para procesarlo.",
+  "metaDescription": "Convertidor de mayúsculas/minúsculas gratis: MAYÚSCULAS, minúsculas, Title Case y más. Convierte texto en privado sin subir datos ni registrarte—herramienta rápida en OneToolBox."
+}

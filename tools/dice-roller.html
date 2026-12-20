@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Online dice roller for RPG notation like 1d20, 4d6 and 2d6+3. Fair browser rolls with totals and details—private tabletop helper, not gambling, on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/dice-roller">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/dice-roller">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/dice-roller">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/dice-roller">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/dice-roller">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/dice-roller">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/dice-roller">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/dice-roller">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="Dice Roller · OneToolBox">
+  <meta property="og:description" content="Online dice roller for RPG notation like 1d20, 4d6 and 2d6+3. Fair browser rolls with totals and details—private tabletop helper, not gambling, on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/dice-roller">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dice Roller · OneToolBox">
+  <meta name="twitter:description" content="Online dice roller for RPG notation like 1d20, 4d6 and 2d6+3. Fair browser rolls with totals and details—private tabletop helper, not gambling, on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Dice Roller", "url": "https://onetoolbox.org/dice-roller", "description": "Online dice roller for 1d20, 4d6, 2d6+3 and more. Fair browser rolls for RPG and tabletop. Private, no signup.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  <title>Dice Roller – OneToolBox</title>
+  <style>
+
+select, button, input[type="number"], input[type="text"] {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); color: var(--text); font-size: 0.95rem;
+}
+button { cursor: pointer; }
+button:hover { background: var(--primary); color: white; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.button-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
+.field { margin-bottom: 12px; }
+.field-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+.out-box {
+  margin-top: 14px; padding: 16px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg); font-size: 1.05rem; line-height: 1.5; min-height: 3em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap; word-break: break-word;
+}
+.out-big {
+  font-size: 1.75rem; font-weight: 700; text-align: center; padding: 28px 16px;
+  font-family: system-ui, sans-serif; letter-spacing: 0.02em;
+}
+.hint { font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; }
+.help-box {
+  margin: 14px 0 4px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.help-box h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.help-box p { margin: 0 0 8px; }
+.help-box ul { margin: 0; padding-left: 1.2rem; }
+.help-box li { margin: 0.35rem 0; }
+.help-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text) 8%, var(--bg));
+}
+.error { color: #dc2626; font-size: 0.9rem; min-height: 1.2em; margin: 8px 0; }
+html.dark .error, body.dark .error { color: #f87171; }
+.checks { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 8px 0 12px; }
+.checks label { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; cursor: pointer; }
+.history { font-size: 0.85rem; color: var(--text-muted); margin-top: 10px; max-height: 8em; overflow: auto; }
+
+
+button.chip {
+  padding: 6px 10px; font-size: 0.85rem; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+}
+button.chip:hover { border-color: var(--primary); color: var(--primary); background: var(--surface); }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+    <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+  <div class="page-wrap">
+    <div class="tool-heading">
+      <h1 id="page-title">Dice Roller</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+    <div class="tool-section">
+
+      <div class="field">
+        <label class="field-label" id="label-expr" for="expr">Dice expression</label>
+        <input type="text" id="expr" value="2d6+3" style="width:100%; max-width:20rem; font-family:ui-monospace,monospace;" aria-describedby="notation-help">
+      </div>
+      <aside class="help-box" id="notation-help" aria-labelledby="notation-title">
+        <h3 id="notation-title">What does 2d6+3 mean?</h3>
+        <p id="notation-intro">Tabletop games write dice as <strong>N d M</strong>: roll <strong>N</strong> dice with <strong>M</strong> sides each, then add the results.</p>
+        <ul>
+          <li id="notation-li1"><code>d</code> = “die/dice”. The number <strong>before</strong> <code>d</code> is how many dice; the number <strong>after</strong> is how many sides.</li>
+          <li id="notation-li2"><code>2d6</code> = two six-sided dice (like common board-game dice). Example rolls: 2+5 → total <strong>7</strong>.</li>
+          <li id="notation-li3"><code>2d6+3</code> = same two d6, then <strong>add 3</strong> to the sum. Example: 2+5+3 → <strong>10</strong>. Use <code>-3</code> to subtract.</li>
+          <li id="notation-li4"><code>1d20</code> = one twenty-sided die (very common in RPGs). <code>4d6</code> = four six-sided dice (often used for character stats).</li>
+          <li id="notation-li5">If you omit the number before <code>d</code>, it means one die: <code>d20</code> is the same as <code>1d20</code>.</li>
+        </ul>
+      </aside>
+      <div class="checks">
+        <button type="button" class="chip" data-expr="1d20" onclick="setExpr(this)">1d20</button>
+        <button type="button" class="chip" data-expr="4d6" onclick="setExpr(this)">4d6</button>
+        <button type="button" class="chip" data-expr="2d6+3" onclick="setExpr(this)">2d6+3</button>
+        <button type="button" class="chip" data-expr="1d100" onclick="setExpr(this)">1d100</button>
+        <button type="button" class="chip" data-expr="3d6" onclick="setExpr(this)">3d6</button>
+      </div>
+      <div class="field">
+        <label class="field-label" id="label-times" for="times">Rolls</label>
+        <input type="number" id="times" min="1" max="50" value="1" step="1">
+      </div>
+      <div class="button-row">
+        <button type="button" class="primary" id="btn-roll" onclick="roll()">Roll</button>
+        <button type="button" id="btn-copy" onclick="copyOut()">Copy</button>
+      </div>
+      <p class="error" id="err" role="status"></p>
+      <div class="out-box out-big" id="output" aria-live="polite"></div>
+      <p class="hint" id="hint"></p>
+
+    </div>
+    <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/fantasy-name-generator" data-related-slug="fantasy-name-generator">Fantasy Name Generator</a></li>
+        <li><a href="/random-number" data-related-slug="random-number">Random Number Generator</a></li>
+        <li><a href="/coin-flip" data-related-slug="coin-flip">Coin Flip & Decisions</a></li>
+        <li><a href="/random-hex" data-related-slug="random-hex">Random Hex</a></li>
+        <li><a href="/uuid-generator" data-related-slug="uuid-generator">UUID Generator</a></li>
+      </ul>
+    </nav>
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this dice roller</h2>
+      <p id="about-intro">Roll polyhedral dice in your browser with standard RPG notation such as 1d20, 4d6 or 2d6+3 (two six-sided dice plus three). Useful for tabletop games, quick checks and character stats—no account required.</p>
+      <h3 id="about-features-title">Features</h3>
+      <ul id="about-features">
+        <li>Notation: NdM and NdM±K (e.g. 2d6+3)</li>
+        <li>Presets for common rolls</li>
+        <li>Multiple rolls at once; copy results</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">Rolls use on-device randomness. Nothing is uploaded. For entertainment and tabletop play—not gambling.</p>
+    </section>
+    <footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+  <script>
+    window.OTB_MANUAL_BOOT = true;
+
+    function t(k, fb) {
+      var tr = (window.OTB && OTB.getTranslations && OTB.getTranslations()) || {};
+      return tr[k] || fb || k;
+    }
+    function setErr(m) {
+      var e = document.getElementById('err');
+      if (e) e.textContent = m || '';
+    }
+    function cryptoInt(maxExclusive) {
+      if (maxExclusive <= 0) return 0;
+      if (window.crypto && crypto.getRandomValues) {
+        var maxUint = 0x100000000;
+        var limit = maxUint - (maxUint % maxExclusive);
+        var buf = new Uint32Array(1);
+        var x;
+        do {
+          crypto.getRandomValues(buf);
+          x = buf[0];
+        } while (x >= limit);
+        return x % maxExclusive;
+      }
+      return Math.floor(Math.random() * maxExclusive);
+    }
+    function copyOut() {
+      var el = document.getElementById('output');
+      var text = el ? (el.innerText || el.textContent || '') : '';
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copied', 'Copied'));
+      }).catch(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copyFailed', 'Copy failed'));
+      });
+    }
+
+    function setExpr(btn) {
+      document.getElementById('expr').value = btn.getAttribute('data-expr');
+    }
+    function parseExpr(s) {
+      s = String(s || '').trim().toLowerCase().replace(/\s+/g, '');
+      // NdM or NdM+K or NdM-K
+      var m = s.match(/^(\d*)d(\d+)([+-]\d+)?$/);
+      if (!m) return null;
+      var n = m[1] === '' ? 1 : parseInt(m[1], 10);
+      var sides = parseInt(m[2], 10);
+      var mod = m[3] ? parseInt(m[3], 10) : 0;
+      if (n < 1 || n > 100 || sides < 2 || sides > 1000) return null;
+      return { n: n, sides: sides, mod: mod };
+    }
+    function rollOnce(p) {
+      var parts = [];
+      var sum = 0;
+      for (var i = 0; i < p.n; i++) {
+        var v = cryptoInt(p.sides) + 1;
+        parts.push(v);
+        sum += v;
+      }
+      sum += p.mod;
+      return { parts: parts, total: sum, mod: p.mod };
+    }
+    function roll() {
+      setErr('');
+      var p = parseExpr(document.getElementById('expr').value);
+      if (!p) {
+        setErr(t('errorExpr', 'Use dice notation like 2d6+3, 1d20, or 4d6.'));
+        return;
+      }
+      var times = Math.trunc(Number(document.getElementById('times').value)) || 1;
+      if (times < 1 || times > 50) {
+        setErr(t('errorTimes', 'Rolls must be between 1 and 50.'));
+        return;
+      }
+      var lines = [];
+      for (var t = 0; t < times; t++) {
+        var r = rollOnce(p);
+        var detail = r.parts.join('+');
+        if (r.mod) detail += (r.mod > 0 ? '+' : '') + r.mod;
+        lines.push(r.total + '  (' + detail + ')');
+      }
+      var el = document.getElementById('output');
+      el.className = times === 1 ? 'out-box out-big' : 'out-box';
+      el.textContent = lines.join('\n');
+    }
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        var x = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(function (r) { return r.json(); }),
+          fetch('/locales/' + lang + '/diceroller.json').then(function (r) { return r.json(); })
+        ]);
+        return Object.assign({}, x[0], x[1]);
+      },
+      applyLabels(tr) {
+        OTB.setTranslations(tr);
+        var h1 = document.getElementById('page-title');
+        if (h1 && tr.diceroller) h1.textContent = tr.diceroller;
+        var map = {
+          'label-expr': tr.labelExpr, 'label-times': tr.labelTimes,
+          'btn-roll': tr.roll, 'btn-copy': tr.copy, 'hint': tr.hint,
+          'notation-title': tr.notationTitle,
+          'notation-intro': tr.notationIntro,
+          'notation-li1': tr.notationLi1,
+          'notation-li2': tr.notationLi2,
+          'notation-li3': tr.notationLi3,
+          'notation-li4': tr.notationLi4,
+          'notation-li5': tr.notationLi5
+        };
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el || !map[id]) return;
+          if (id.indexOf('notation-') === 0) el.innerHTML = map[id];
+          else el.textContent = map[id];
+        });
+      },
+      async onReady() {
+        document.getElementById('expr').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') roll();
+        });
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "reverse": "Inverser le texte",
+  "textreverse": "Inverser le texte",
+  "reverseChars": "Inverser les caractères",
+  "reverseWords": "Inverser les mots",
+  "aboutHeading": "À propos de l’inverseur",
+  "aboutIntro": "Inversez une chaîne caractère par caractère ou l’ordre des mots. Pour tests rapides ou texte ludique.",
+  "aboutFeaturesTitle": "Fonctions",
+  "aboutFeature1": "Inversion par caractères ou par mots",
+  "aboutFeature2": "Résultat immédiat",
+  "aboutFeature3": "Copie en un clic",
+  "aboutPrivacy": "Tout se passe dans le navigateur. Pas d’envoi pour traitement.",
+  "metaDescription": "Inverseur de texte gratuit : caractères ou mots entiers en un clic. Privé et local, sans envoi ni compte. Utile pour tests, jeux et retouches rapides sur OneToolBox."
+}

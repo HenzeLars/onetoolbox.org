@@ -1,0 +1,13 @@
+{
+  "textreverse": "Reverse Text",
+  "reverseChars": "Reverse characters",
+  "reverseWords": "Reverse words",
+  "aboutHeading": "About this text reverser",
+  "aboutIntro": "Reverse a string character by character or flip the order of words. Useful for quick experiments, playful text, or checking how content looks reversed.",
+  "aboutFeaturesTitle": "What you get",
+  "aboutFeature1": "Reverse by characters or by words",
+  "aboutFeature2": "Instant result from your input",
+  "aboutFeature3": "Copy when you are done",
+  "aboutPrivacy": "Reversing runs entirely in your browser. Your text is not uploaded for processing.",
+  "metaDescription": "Free text reverser in your browser—reverse characters or whole words instantly. Private and client-side with no upload or signup. Handy for puzzles, testing and quick edits on…"
+}

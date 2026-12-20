@@ -1,0 +1,17 @@
+{
+  "caseconverter": "Case Converter",
+  "uppercase": "UPPERCASE",
+  "lowercase": "lowercase",
+  "titleCase": "Title Case",
+  "sentenceCase": "Sentence case",
+  "alternating": "AlTeRnAtInG",
+  "inverted": "Inverted",
+  "aboutHeading": "About this case converter",
+  "aboutIntro": "Switch text between UPPERCASE, lowercase, Title Case, Sentence case, and other simple casing modes. Useful for headings, messy pasted text, or quick formatting fixes.",
+  "aboutFeaturesTitle": "What you get",
+  "aboutFeature1": "Several common casing modes",
+  "aboutFeature2": "Works on the text you paste or type",
+  "aboutFeature3": "Copy the result in one click",
+  "aboutPrivacy": "Conversion happens locally in your browser. Nothing is sent to our servers for processing.",
+  "metaDescription": "Free case converter in your browser: UPPERCASE, lowercase, Title Case, Sentence case and more. Convert text privately with no upload or account—fast client-side tool on OneToolBox."
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Calculate exact age from date of birth in years, months and days. See total days lived and days until next birthday—private browser age calculator on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/age-calculator">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/age-calculator">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/age-calculator">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/age-calculator">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/age-calculator">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/age-calculator">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/age-calculator">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/age-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="Age Calculator · OneToolBox">
+  <meta property="og:description" content="Calculate exact age from date of birth in years, months and days. See total days lived and days until next birthday—private browser age calculator on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/age-calculator">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Age Calculator · OneToolBox">
+  <meta name="twitter:description" content="Calculate exact age from date of birth in years, months and days. See total days lived and days until next birthday—private browser age calculator on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Age Calculator", "url": "https://onetoolbox.org/age-calculator", "description": "Calculate age from date of birth in years, months and days. Free browser age calculator. Private, client-side.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  <title>Age Calculator – OneToolBox</title>
+  <style>
+
+select, button, input[type="text"], input[type="number"], input[type="datetime-local"], input[type="date"] {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); color: var(--text); font-size: 0.95rem;
+}
+button { cursor: pointer; }
+button:hover { background: var(--primary); color: white; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.button-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+.field-label { display: block; font-size: 0.9rem; font-weight: 600; margin: 0 0 6px; color: var(--text-muted); }
+.field { margin-bottom: 14px; }
+.hint { font-size: 0.9rem; color: var(--text-muted); margin: 8px 0 0; }
+.error { color: #dc2626; font-size: 0.9rem; margin-top: 8px; min-height: 1.2em; }
+html.dark .error, body.dark .error { color: #f87171; }
+.result-box {
+  margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--bg); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; min-height: 3em;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+.row-inline { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.row-inline .field { flex: 1 1 140px; margin-bottom: 0; }
+input[type="text"], input[type="number"], input[type="datetime-local"], input[type="date"] { width: 100%; box-sizing: border-box; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+        <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="tool-heading">
+      <h1 id="page-title">Age Calculator</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+    <div class="tool-section">
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" id="label-birth" for="date-birth">Date of birth</label>
+          <input type="date" id="date-birth">
+        </div>
+        <div class="field">
+          <label class="field-label" id="label-on" for="date-on">Age on this date</label>
+          <input type="date" id="date-on">
+        </div>
+      </div>
+      <div class="button-row">
+        <button type="button" class="primary" id="btn-age" onclick="runAge()">Calculate age</button>
+        <button type="button" id="btn-today" onclick="setOnToday()">Use today</button>
+        <button type="button" id="btn-clear" onclick="clearAge()">Clear</button>
+        <button type="button" id="btn-copy" onclick="copyAge()">Copy result</button>
+      </div>
+      <p class="error" id="err" role="status"></p>
+      <div class="result-box" id="output" aria-live="polite"></div>
+      <p class="hint" id="hint"></p>
+
+    </div>
+
+        <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/date-difference" data-related-slug="date-difference">Date Difference</a></li>
+        <li><a href="/unix-timestamp" data-related-slug="unix-timestamp">Unix Timestamp</a></li>
+        <li><a href="/bmi-calculator" data-related-slug="bmi-calculator">BMI Calculator</a></li>
+      </ul>
+    </nav>
+
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this age calculator</h2>
+      <p id="about-intro">Compute exact age from a date of birth to today or any reference date—in years, months and days—plus total days and days until the next birthday.</p>
+      <h3 id="about-features-title">Features</h3>
+      <ul id="about-features">
+        <li>Age in years, months and days</li>
+        <li>Optional reference date (not only today)</li>
+        <li>Total days lived and days until next birthday</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">Dates never leave your browser. This tool does not provide medical or legal advice.</p>
+    </section>
+
+    <footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script>
+
+    window.OTB_MANUAL_BOOT = true;
+    function t(k, fb) {
+      var tr = (window.OTB && OTB.getTranslations && OTB.getTranslations()) || {};
+      return tr[k] || fb || k;
+    }
+    function setErr(m) { document.getElementById('err').textContent = m || ''; }
+    function parseDateInput(id) {
+      var v = document.getElementById(id).value;
+      if (!v) return null;
+      var p = v.split('-');
+      if (p.length !== 3) return null;
+      var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      return isNaN(d.getTime()) ? null : d;
+    }
+    function ymdBetween(start, end) {
+      var s = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      var e = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+      if (e < s) return null;
+      var years = e.getFullYear() - s.getFullYear();
+      var months = e.getMonth() - s.getMonth();
+      var days = e.getDate() - s.getDate();
+      if (days < 0) {
+        months -= 1;
+        var prev = new Date(e.getFullYear(), e.getMonth(), 0);
+        days += prev.getDate();
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+      var utc1 = Date.UTC(s.getFullYear(), s.getMonth(), s.getDate());
+      var utc2 = Date.UTC(e.getFullYear(), e.getMonth(), e.getDate());
+      var totalDays = Math.round((utc2 - utc1) / 86400000);
+      return { years: years, months: months, days: days, totalDays: totalDays };
+    }
+    function nextBirthday(birth, on) {
+      var y = on.getFullYear();
+      var nb = new Date(y, birth.getMonth(), birth.getDate());
+      if (nb < new Date(on.getFullYear(), on.getMonth(), on.getDate())) {
+        nb = new Date(y + 1, birth.getMonth(), birth.getDate());
+      }
+      var utc1 = Date.UTC(on.getFullYear(), on.getMonth(), on.getDate());
+      var utc2 = Date.UTC(nb.getFullYear(), nb.getMonth(), nb.getDate());
+      return Math.round((utc2 - utc1) / 86400000);
+    }
+    function runAge() {
+      setErr('');
+      var birth = parseDateInput('date-birth');
+      var on = parseDateInput('date-on');
+      if (!birth || !on) {
+        setErr(t('errorDates', 'Please select the date of birth and the reference date.'));
+        return;
+      }
+      var r = ymdBetween(birth, on);
+      if (!r) {
+        setErr(t('errorFutureBirth', 'Date of birth must be on or before the reference date.'));
+        document.getElementById('output').textContent = '';
+        return;
+      }
+      var lines = [];
+      lines.push(t('resultAge', 'Age') + ': ' + r.years + ' ' + t('unitYears', 'years') + ', ' +
+        r.months + ' ' + t('unitMonths', 'months') + ', ' + r.days + ' ' + t('unitDays', 'days'));
+      lines.push(t('resultTotalDays', 'Total days lived') + ': ' + r.totalDays);
+      lines.push(t('resultTotalMonths', 'Total whole months') + ': ' + (r.years * 12 + r.months));
+      lines.push(t('resultNextBd', 'Days until next birthday') + ': ' + nextBirthday(birth, on));
+      document.getElementById('output').textContent = lines.join('\n');
+    }
+    function setOnToday() {
+      var d = new Date();
+      document.getElementById('date-on').value = d.getFullYear() + '-' +
+        String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      if (document.getElementById('date-birth').value) runAge();
+    }
+    function clearAge() {
+      document.getElementById('date-birth').value = '';
+      document.getElementById('output').textContent = '';
+      setErr('');
+      setOnToday();
+    }
+    function copyAge() {
+      var text = document.getElementById('output').textContent;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copied', 'Copied'));
+      }).catch(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copyFailed', 'Copy failed'));
+      });
+    }
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        var x = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(function (r) { return r.json(); }),
+          fetch('/locales/' + lang + '/agecalculator.json').then(function (r) { return r.json(); })
+        ]);
+        return Object.assign({}, x[0], x[1]);
+      },
+      applyLabels(tr) {
+        OTB.setTranslations(tr);
+        var h1 = document.getElementById('page-title');
+        if (h1 && tr.agecalculator) h1.textContent = tr.agecalculator;
+        var map = {
+          'label-birth': tr.labelBirth, 'label-on': tr.labelOn,
+          'btn-age': tr.calcAge, 'btn-today': tr.useToday, 'btn-clear': tr.clear,
+          'btn-copy': tr.copyResult, 'hint': tr.hint
+        };
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && map[id]) el.textContent = map[id];
+        });
+      },
+      async onReady() { setOnToday(); }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

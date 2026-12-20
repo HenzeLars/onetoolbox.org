@@ -1,0 +1,17 @@
+{
+  "wordcounter": "Wortzähler",
+  "words": "Wörter",
+  "chars": "Zeichen (mit Leerzeichen)",
+  "charsNoSpace": "Zeichen (ohne Leerzeichen)",
+  "sentences": "Sätze",
+  "paragraphs": "Absätze",
+  "readingTime": "Lesezeit (Min)",
+  "aboutHeading": "Über diesen Wortzähler",
+  "aboutIntro": "Zählt Wörter, Zeichen (mit und ohne Leerzeichen), Sätze, Absätze und die geschätzte Lesezeit live beim Tippen. Praktisch für Texte, Posts und Meta-Beschreibungen, wenn die Länge stimmen muss.",
+  "aboutFeaturesTitle": "Das bietet das Tool",
+  "aboutFeature1": "Live-Statistiken während der Eingabe",
+  "aboutFeature2": "Lesezeit-Schätzung (ca. 200 Wörter pro Minute)",
+  "aboutFeature3": "Leeren und Statistiken kopieren",
+  "aboutPrivacy": "Alles läuft im Browser. Dein Text wird nicht zur Verarbeitung an OneToolBox hochgeladen.",
+  "metaDescription": "Kostenloser privater Wortzähler im Browser. Zählt Wörter, Zeichen, Sätze, Absätze und schätzt die Lesezeit—ohne Konto, ohne Upload. Ideal für Texte, Posts und Entwürfe auf OneToolBox."
+}

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Free SHA-1, SHA-256, SHA-384 and SHA-512 hash generator in your browser via Web Crypto. Private hashing with no upload—checksums and fingerprints on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/hash-generator">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/hash-generator">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/hash-generator">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/hash-generator">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/hash-generator">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/hash-generator">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/hash-generator">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/hash-generator">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="Hash Generator · OneToolBox">
+  <meta property="og:description" content="Free SHA-1, SHA-256, SHA-384 and SHA-512 hash generator in your browser via Web Crypto. Private hashing with no upload—checksums and fingerprints on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/hash-generator">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hash Generator · OneToolBox">
+  <meta name="twitter:description" content="Free SHA-1, SHA-256, SHA-384 and SHA-512 hash generator in your browser via Web Crypto. Private hashing with no upload—checksums and fingerprints on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hash Generator", "url": "https://onetoolbox.org/hash-generator", "description": "Free SHA-1, SHA-256, SHA-384 and SHA-512 hashes in your browser via Web Crypto. Private, no upload. Not for password storage alone.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  <title>Hash Generator – OneToolBox</title>
+  <style>
+
+select, button { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 0.95rem; }
+button { cursor: pointer; }
+button:hover { background: var(--primary); color: white; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+button.primary:hover { filter: brightness(1.05); }
+textarea { width: 100%; min-height: 140px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; resize: vertical; background: var(--bg); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.result { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; min-height: 80px; white-space: pre-wrap; margin-top: 16px; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95rem; }
+.button-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+.hint { font-size: 0.9rem; color: var(--text-muted); margin: 8px 0 0; }
+.field-label { display: block; font-size: 0.9rem; font-weight: 600; margin: 0 0 6px; color: var(--text-muted); }
+.hash-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.hash-row { border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: var(--bg); }
+.hash-row .algo { font-weight: 700; font-size: 0.85rem; color: var(--primary); margin-bottom: 6px; }
+.hash-row .val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; word-break: break-all; margin-bottom: 8px; min-height: 1.2em; }
+.hash-row .row-actions { display: flex; gap: 8px; }
+.error { color: #dc2626; font-size: 0.9rem; margin-top: 8px; min-height: 1.2em; }
+body.dark .error { color: #f87171; }
+.opts { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 10px; align-items: center; }
+.opts label { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+            <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="tool-heading">
+      <h1 id="page-title">Hash Generator</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+    <div class="tool-section">
+
+      <label class="field-label" id="label-input" for="input">Input</label>
+      <textarea id="input" placeholder="Text to hash…"></textarea>
+      <p class="hint" id="hint-md5"></p>
+      <div class="button-row">
+        <button type="button" class="primary" id="btn-hash" onclick="runHash()">Hash</button>
+        <button type="button" id="btn-clear" onclick="clearAll()">Clear</button>
+        <button type="button" id="btn-copy-all" onclick="copyAll()">Copy all</button>
+      </div>
+      <p class="error" id="err" role="status"></p>
+      <div class="hash-list" id="hash-list">
+        <div class="hash-row" data-algo="SHA-1">
+          <div class="algo">SHA-1</div>
+          <div class="val" id="out-sha1"></div>
+          <div class="row-actions"><button type="button" class="btn-copy-one" data-target="out-sha1">Copy</button></div>
+        </div>
+        <div class="hash-row" data-algo="SHA-256">
+          <div class="algo">SHA-256</div>
+          <div class="val" id="out-sha256"></div>
+          <div class="row-actions"><button type="button" class="btn-copy-one" data-target="out-sha256">Copy</button></div>
+        </div>
+        <div class="hash-row" data-algo="SHA-384">
+          <div class="algo">SHA-384</div>
+          <div class="val" id="out-sha384"></div>
+          <div class="row-actions"><button type="button" class="btn-copy-one" data-target="out-sha384">Copy</button></div>
+        </div>
+        <div class="hash-row" data-algo="SHA-512">
+          <div class="algo">SHA-512</div>
+          <div class="val" id="out-sha512"></div>
+          <div class="row-actions"><button type="button" class="btn-copy-one" data-target="out-sha512">Copy</button></div>
+        </div>
+      </div>
+
+    </div>
+
+        <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/base64" data-related-slug="base64">Base64 Encode / Decode</a></li>
+        <li><a href="/random-hex" data-related-slug="random-hex">Random Hex Generator</a></li>
+        <li><a href="/password-generator" data-related-slug="password-generator">Password Generator</a></li>
+        <li><a href="/uuid-generator" data-related-slug="uuid-generator">UUID Generator</a></li>
+      </ul>
+    </nav>
+
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this hash generator</h2>
+      <p id="about-intro">Compute cryptographic hashes of text with the Web Crypto API (SHA-1, SHA-256, SHA-384, SHA-512). Useful for checksums and debugging — not a full password-hashing scheme by itself.</p>
+      <h3 id="about-features-title">What you get</h3>
+      <ul id="about-features">
+        <li>SHA-1, SHA-256, SHA-384, SHA-512 as hex</li>
+        <li>Live update while typing</li>
+        <li>Copy one digest or all at once</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">Hashes are computed on your device. Input is not uploaded. SHA-1 is weak for security-critical uses; prefer SHA-256+ where it matters.</p>
+    </section>
+
+    <footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script>
+
+    window.OTB_MANUAL_BOOT = true;
+    function t(key, fb) {
+      const tr = (window.OTB && OTB.getTranslations && OTB.getTranslations()) || {};
+      return tr[key] || fb || key;
+    }
+    function toHex(buf) {
+      return Array.from(new Uint8Array(buf)).map(function (b) {
+        return b.toString(16).padStart(2, '0');
+      }).join('');
+    }
+    async function digest(algo, data) {
+      const buf = await crypto.subtle.digest(algo, data);
+      return toHex(buf);
+    }
+    async function runHash() {
+      document.getElementById('err').textContent = '';
+      const text = document.getElementById('input').value;
+      const data = new TextEncoder().encode(text);
+      const algos = [
+        ['SHA-1', 'out-sha1'],
+        ['SHA-256', 'out-sha256'],
+        ['SHA-384', 'out-sha384'],
+        ['SHA-512', 'out-sha512']
+      ];
+      try {
+        for (let i = 0; i < algos.length; i++) {
+          const hex = await digest(algos[i][0], data);
+          document.getElementById(algos[i][1]).textContent = hex;
+        }
+      } catch (e) {
+        document.getElementById('err').textContent = t('errorHash', 'Hashing failed in this browser.');
+      }
+    }
+    function clearAll() {
+      document.getElementById('input').value = '';
+      ['out-sha1','out-sha256','out-sha384','out-sha512'].forEach(function (id) {
+        document.getElementById(id).textContent = '';
+      });
+      document.getElementById('err').textContent = '';
+    }
+    function copyText(text) {
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copied', 'Copied!'));
+      }).catch(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copyFailed', 'Copy failed'));
+      });
+    }
+    function copyAll() {
+      const lines = [
+        'SHA-1 ' + (document.getElementById('out-sha1').textContent || ''),
+        'SHA-256 ' + (document.getElementById('out-sha256').textContent || ''),
+        'SHA-384 ' + (document.getElementById('out-sha384').textContent || ''),
+        'SHA-512 ' + (document.getElementById('out-sha512').textContent || '')
+      ].filter(function (l) { return l.split(' ').length > 1 && l.split(' ')[1]; });
+      copyText(lines.join('\n'));
+    }
+    function loadPendingText() {
+      const pending = sessionStorage.getItem('pendingText');
+      if (pending) {
+        document.getElementById('input').value = pending;
+        sessionStorage.removeItem('pendingText');
+      }
+    }
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        const [common, tool] = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(r => r.json()),
+          fetch('/locales/' + lang + '/hashgenerator.json').then(r => r.json())
+        ]);
+        return Object.assign({}, common, tool);
+      },
+      applyLabels(tr) {
+        OTB.setTranslations(tr);
+        const h1 = document.getElementById('page-title');
+        if (h1 && tr.hashgenerator) h1.textContent = tr.hashgenerator;
+        const map = {
+          'label-input': tr.labelInput,
+          'btn-hash': tr.hash,
+          'btn-clear': tr.clear,
+          'btn-copy-all': tr.copyAll,
+          'hint-md5': tr.md5Note
+        };
+        Object.keys(map).forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el && map[id]) el.textContent = map[id];
+        });
+        document.querySelectorAll('.btn-copy-one').forEach(function (btn) {
+          if (tr.copy) btn.textContent = tr.copy;
+        });
+        const ta = document.getElementById('input');
+        if (ta && tr.placeholder) ta.placeholder = tr.placeholder;
+      },
+      async onReady() {
+        loadPendingText();
+        document.querySelectorAll('.btn-copy-one').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-target');
+            copyText(document.getElementById(id).textContent || '');
+          });
+        });
+        const input = document.getElementById('input');
+        let timer;
+        input.addEventListener('input', function () {
+          clearTimeout(timer);
+          timer = setTimeout(runHash, 200);
+        });
+        if (input.value) runHash();
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

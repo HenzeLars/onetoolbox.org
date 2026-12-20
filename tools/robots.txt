@@ -1,0 +1,5 @@
+# https://onetoolbox.org
+User-agent: *
+Allow: /
+
+Sitemap: https://onetoolbox.org/sitemap.xml

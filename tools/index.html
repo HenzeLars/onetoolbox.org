@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="OneToolBox: free private browser tools for text, generators, developers and calculators. Client-side only—no accounts, no tool-input uploads. Fast, multilingual and privacy-friendly.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="OneToolBox">
+  <meta property="og:description" content="OneToolBox: free private browser tools for text, generators, developers and calculators. Client-side only—no accounts, no tool-input uploads. Fast, multilingual and privacy-friendly.">
+  <meta property="og:url" content="https://onetoolbox.org/">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OneToolBox">
+  <meta name="twitter:description" content="OneToolBox: free private browser tools for text, generators, developers and calculators. Client-side only—no accounts, no tool-input uploads. Fast, multilingual and privacy-friendly.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebSite", "name": "OneToolBox", "url": "https://onetoolbox.org/", "description": "OneToolBox — free private browser tools. Text utilities and generators. No data leaves your device.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+
+    <script>
+    /* Early theme — reduces color/layout flash (CLS/FOUC) before chrome.js */
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" href="/css/chrome.css?v=17" as="style">
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  <title>OneToolBox — Free browser tools</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+            <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1 class="hero-brand" aria-label="OneToolBox">
+      <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+    </h1>
+    <p class="tagline" id="hero-tagline">Fast, private browser tools. 100% client-side — no data leaves your device.</p>
+  </div>
+
+  <main class="catalog" id="catalog"></main>
+
+  <footer class="site-footer" id="site-footer">
+    100% client-side • No tracking • No accounts •
+    <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> •
+    <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a>
+  </footer>
+
+  <script>
+    window.OTB_MANUAL_BOOT = true;
+
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        try {
+          const res = await fetch('/locales/' + lang + '/common.json');
+          if (!res.ok) throw new Error(String(res.status));
+          return await res.json();
+        } catch (e) {
+          if (lang !== 'en') {
+            const res = await fetch('./locales/en/common.json');
+            return await res.json();
+          }
+          return {
+            pageTitle: "OneToolBox — Free browser tools",
+            metaDescription: "OneToolBox — free private browser tools.",
+            heroDescription: "Fast, private browser tools. 100% client-side — no data leaves your device.",
+            imprint: "Imprint & Contact",
+            privacy: "Privacy Policy",
+            footer: "100% client-side • No tracking • No accounts",
+            category_text: "Text tools",
+            category_generators: "Generators",
+            category_devtools: "Developer tools",
+            category_games: 'Games & fun',
+          category_calculators: "Calculators",
+            category_other: "More tools",
+            toolsCount: "{n} tools"
+          };
+        }
+      },
+      applyLabels(t) {
+        const tagline = document.getElementById('hero-tagline');
+        if (tagline) tagline.textContent = t.heroDescription || t.heroTitle || tagline.textContent;
+        document.title = t.pageTitle || 'OneToolBox';
+        if (t.metaDescription) {
+          const metaDesc = document.querySelector('meta[name="description"]');
+          if (metaDesc) metaDesc.setAttribute('content', t.metaDescription);
+        }
+        if (window.OTB && OTB.updateSeoTags) OTB.updateSeoTags();
+      },
+      // Catalog refresh on every language change (including first boot via setLanguage)
+      async afterLanguage(t) {
+        await loadTools();
+      }
+      // onReady intentionally empty — loadTools already ran in afterLanguage during boot
+    };
+
+    function categoryLabel(t, id) {
+      // Prefer shared chrome helper (knows devtools, calculators, …)
+      if (window.OTB && typeof OTB.categoryLabel === 'function') {
+        return OTB.categoryLabel(t || {}, id);
+      }
+      const key = 'category_' + id;
+      if (t && t[key]) return t[key];
+      if (id === 'text') return (t && t.category_text) || 'Text tools';
+      if (id === 'generators') return (t && t.category_generators) || 'Generators';
+      if (id === 'devtools') return (t && t.category_devtools) || 'Developer tools';
+      if (id === 'calculators') return (t && t.category_calculators) || 'Calculators';
+      return (t && t.category_other) || id;
+    }
+
+    function makeCard(tool, lang) {
+      const card = document.createElement('a');
+      card.href = (window.OTB && OTB.localizePath)
+        ? OTB.localizePath('/' + tool.slug)
+        : ('/' + tool.slug);
+      card.className = 'tool-card';
+      const title = tool[`title_${lang}`] || tool.title_en || tool.slug;
+      const description = tool[`description_${lang}`] || tool.description_en || '';
+      card.innerHTML = `
+        <div class="tool-icon">${tool.icon || '🔧'}</div>
+        <div class="tool-title">${title}</div>
+        <div class="tool-desc">${description}</div>
+      `;
+      return card;
+    }
+
+    function appendCategorySection(catalog, t, id, list, lang) {
+      const section = document.createElement('section');
+      section.className = 'category';
+      section.id = 'category-' + id;
+      section.dataset.category = id;
+      const header = document.createElement('div');
+      header.className = 'category-header';
+      const h2 = document.createElement('h2');
+      h2.className = 'category-title';
+      h2.id = 'category-title-' + id;
+      h2.textContent = categoryLabel(t, id);
+      const count = document.createElement('span');
+      count.className = 'category-count';
+      count.textContent = (t.toolsCount || '{n} tools').replace('{n}', String(list.length));
+      header.appendChild(h2);
+      header.appendChild(count);
+      const grid = document.createElement('div');
+      grid.className = 'tools-grid';
+      list.forEach(tool => grid.appendChild(makeCard(tool, lang)));
+      section.appendChild(header);
+      section.appendChild(grid);
+      catalog.appendChild(section);
+    }
+
+    let loadToolsSeq = 0;
+    async function loadTools() {
+      const catalog = document.getElementById('catalog');
+      if (!catalog) return;
+      const seq = ++loadToolsSeq;
+      catalog.innerHTML = '';
+      try {
+        const lang = document.documentElement.lang || localStorage.getItem('lang') || 'en';
+        const t = OTB.getTranslations();
+        const [toolsRes, catRes] = await Promise.all([
+          fetch('/manifest.json', { cache: 'no-store' }),
+          fetch('/categories.json', { cache: 'no-store' })
+        ]);
+        // A newer loadTools started while we awaited — abandon this run
+        if (seq !== loadToolsSeq) return;
+        const tools = await toolsRes.json();
+        let categories = [];
+        try { categories = catRes.ok ? await catRes.json() : []; } catch (e) { categories = []; }
+        if (!Array.isArray(categories) || !categories.length) {
+          categories = [
+            { id: 'generators', order: 1 },
+            { id: 'devtools', order: 2 },
+            { id: 'text', order: 3 },
+            { id: 'calculators', order: 4 }
+          ];
+        }
+        categories = [...categories].sort((a, b) => (a.order || 0) - (b.order || 0));
+        const byCat = new Map();
+        tools.forEach(tool => {
+          const id = (tool.category || 'other').toLowerCase();
+          if (!byCat.has(id)) byCat.set(id, []);
+          byCat.get(id).push(tool);
+        });
+        if (seq !== loadToolsSeq) return;
+        catalog.innerHTML = '';
+        const used = new Set();
+        categories.forEach(cat => {
+          const list = byCat.get(cat.id) || [];
+          if (!list.length) return;
+          used.add(cat.id);
+          appendCategorySection(catalog, t, cat.id, list, lang);
+        });
+        byCat.forEach((list, id) => {
+          if (used.has(id) || !list.length) return;
+          appendCategorySection(catalog, t, id, list, lang);
+        });
+        if (window.OTB && OTB.scrollToCategoryHash) {
+          OTB.scrollToCategoryHash();
+        }
+      } catch (e) {
+        console.error('Failed to load tools catalog', e);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => OTB.boot());
+  </script>
+
+</body>
+</html>

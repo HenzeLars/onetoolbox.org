@@ -1,0 +1,19 @@
+{
+  "pageTitle": "OneToolBox — 免费浏览器工具",
+  "metaDescription": "OneToolBox：免费私密浏览器工具，涵盖文本处理、生成器、开发助手与计算器。全部在本地运行，无需账号，不上传您粘贴的内容。快速、多语言、注重隐私，适合日常与开发。",
+  "placeholder": "在此输入文本...",
+  "imprint": "法律声明与联系方式",
+  "privacy": "隐私政策",
+  "heroTitle": "OneToolBox",
+  "heroDescription": "快速、私密的浏览器工具。100% 客户端运行 — 数据不会离开您的设备。",
+  "footer": "100% 客户端运行 • 无跟踪 • 无账户",
+  "category_text": "文本工具",
+  "category_generators": "生成器",
+  "category_other": "更多工具",
+  "toolsCount": "{n} 个工具",
+  "backToTools": "← 返回工具",
+  "category_devtools": "开发者工具",
+  "category_calculators": "计算器",
+  "relatedTools": "相关工具",
+  "category_games": "游戏与娱乐"
+}

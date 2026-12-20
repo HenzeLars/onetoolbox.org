@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Clean Kubernetes YAML from kubectl get -o yaml in your browser. Strip managedFields, status, resourceVersion and more—private manifest sanitizer, no cluster upload, on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/k8s-yaml-cleaner">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/k8s-yaml-cleaner">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/k8s-yaml-cleaner">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/k8s-yaml-cleaner">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/k8s-yaml-cleaner">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/k8s-yaml-cleaner">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/k8s-yaml-cleaner">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/k8s-yaml-cleaner">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="Kubernetes YAML Cleaner · OneToolBox">
+  <meta property="og:description" content="Clean Kubernetes YAML from kubectl get -o yaml in your browser. Strip managedFields, status, resourceVersion and more—private manifest sanitizer, no cluster upload, on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/k8s-yaml-cleaner">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kubernetes YAML Cleaner · OneToolBox">
+  <meta name="twitter:description" content="Clean Kubernetes YAML from kubectl get -o yaml in your browser. Strip managedFields, status, resourceVersion and more—private manifest sanitizer, no cluster upload, on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kubernetes YAML Cleaner", "url": "https://onetoolbox.org/k8s-yaml-cleaner", "description": "Free Kubernetes YAML cleaner in your browser. Sanitize kubectl get -o yaml: remove managedFields, status, resourceVersion. Private K8s manifest sanitizer, no upload.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/vendor/js-yaml.min.js"></script>
+  <script src="/js/chrome.js?v=17" defer></script>
+  <title>Kubernetes YAML Cleaner – OneToolBox</title>
+  <style>
+select, button { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 0.95rem; }
+button { cursor: pointer; }
+button:hover { background: var(--primary); color: white; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+textarea { width: 100%; min-height: 200px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; resize: vertical; background: var(--bg); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.result { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; min-height: 120px; white-space: pre-wrap; margin-top: 12px; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; max-height: 480px; overflow: auto; }
+.button-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+.field-label { display: block; font-size: 0.9rem; font-weight: 600; margin: 0 0 6px; color: var(--text-muted); }
+.hint { font-size: 0.9rem; color: var(--text-muted); margin: 8px 0 0; }
+.error { color: #dc2626; font-size: 0.9rem; margin-top: 8px; min-height: 1.2em; }
+body.dark .error, html.dark .error { color: #f87171; }
+.options-bar {
+  margin: 12px 0 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.options-bar label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  line-height: 1.35;
+}
+.options-bar label input { margin-top: 3px; flex-shrink: 0; }
+.options-bar .opt-title { font-weight: 600; }
+.options-bar .opt-desc { display: block; font-size: 0.82rem; color: var(--text-muted); font-weight: 400; }
+.options-bar label.is-locked { opacity: 0.9; cursor: default; }
+.privacy-callout {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+        <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="tool-heading">
+      <h1 id="page-title">Kubernetes YAML Cleaner</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+    <div class="tool-section">
+      <p class="privacy-callout" id="privacy-callout">Processing stays in your browser. Manifests and secret material are not uploaded.</p>
+      <label class="field-label" id="label-input" for="input">Input (kubectl YAML)</label>
+      <textarea id="input" placeholder="Paste the output of: kubectl get <resource> -o yaml"></textarea>
+
+      <div class="options-bar" role="group" aria-labelledby="options-heading">
+        <div class="field-label" id="options-heading" style="margin:0">Options</div>
+        <label class="is-locked">
+          <input type="checkbox" id="opt-meta" checked disabled>
+          <span><span class="opt-title" id="opt-meta-title">Remove status and internal metadata</span>
+          <span class="opt-desc" id="opt-meta-desc">Always enabled. Removes uid, resourceVersion, generation, managedFields, creationTimestamp, status, and similar cluster-managed fields.</span></span>
+        </label>
+        <label>
+          <input type="checkbox" id="opt-annotations" checked>
+          <span><span class="opt-title" id="opt-ann-title">Remove annotations</span>
+          <span class="opt-desc" id="opt-ann-desc">When enabled, all metadata.annotations are removed. When disabled, annotations are kept except kubectl.kubernetes.io/last-applied-configuration.</span></span>
+        </label>
+        <label>
+          <input type="checkbox" id="opt-namespace">
+          <span><span class="opt-title" id="opt-ns-title">Remove namespace</span>
+          <span class="opt-desc" id="opt-ns-desc">Deletes metadata.namespace so the manifest can be applied in another namespace or environment.</span></span>
+        </label>
+        <label>
+          <input type="checkbox" id="opt-spec">
+          <span><span class="opt-title" id="opt-spec-title">Remove common spec runtime fields</span>
+          <span class="opt-desc" id="opt-spec-desc">Removes fields typically assigned by the cluster at runtime, such as Service clusterIP/clusterIPs, PersistentVolumeClaim volumeName, and Pod nodeName.</span></span>
+        </label>
+      </div>
+
+      <div class="button-row">
+        <button type="button" class="primary" id="btn-clean" onclick="runClean()">Clean YAML</button>
+        <button type="button" id="btn-swap" onclick="swapIO()">Swap</button>
+        <button type="button" id="btn-clear" onclick="clearAll()">Clear</button>
+        <button type="button" id="btn-copy" onclick="copyOut()">Copy result</button>
+      </div>
+      <p class="error" id="err" role="status"></p>
+      <label class="field-label" id="label-output" for="output">Cleaned output</label>
+      <div class="result" id="output" aria-live="polite"></div>
+      <p class="hint" id="hint"></p>
+    </div>
+
+            <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/json-formatter" data-related-slug="json-formatter">JSON Formatter</a></li>
+        <li><a href="/base64" data-related-slug="base64">Base64</a></li>
+        <li><a href="/text-diff" data-related-slug="text-diff">Text Diff</a></li>
+      </ul>
+    </nav>
+
+    <section class="tool-faq" id="tool-faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <details class="faq-item">
+        <summary>What does this Kubernetes YAML cleaner remove?</summary>
+        <p class="faq-a">By default it strips cluster-managed noise from kubectl get -o yaml output: status, uid, resourceVersion, generation, managedFields, creationTimestamp and similar metadata. Optional toggles can remove annotations, namespace, or common runtime fields in spec (for example Service clusterIP).</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does my cluster configuration leave the browser?</summary>
+        <p class="faq-a">No. Parsing and cleaning run locally with a vendored js-yaml library. Manifests are not uploaded to OneToolBox. That matters when YAML may contain secrets or internal hostnames.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I clean multi-document YAML?</summary>
+        <p class="faq-a">Yes. Documents separated by --- are processed with loadAll and written back as separate documents. Empty documents are skipped.</p>
+      </details>
+    </section>
+
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this Kubernetes YAML cleaner</h2>
+      <p id="about-intro">A Kubernetes YAML cleaner (also called a kubectl YAML sanitizer or K8s manifest cleaner) turns noisy kubectl get … -o yaml output into reusable manifests. It strips cluster-managed clutter such as managedFields, resourceVersion, uid, creationTimestamp and the entire status block—so you can version, share or re-apply configuration without hand-editing 100+ lines of internal metadata.</p>
+      <h3 id="about-features-title">Features</h3>
+      <ul id="about-features">
+        <li>Clean kubectl -o yaml and multi-document manifests separated by ---</li>
+        <li>Remove Kubernetes metadata noise: managedFields, resourceVersion, uid, generation, status</li>
+        <li>Optional controls for annotations, namespace and common spec runtime fields (for example Service clusterIP)</li>
+        <li>Runs 100% client-side with vendored js-yaml—ideal when manifests may contain secrets</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">All cleaning runs on your device. Nothing is uploaded to OneToolBox. Suitable for sensitive cluster configuration.</p>
+    </section>
+
+    <footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script>
+    window.OTB_MANUAL_BOOT = true;
+
+    function t(k, fb) {
+      var tr = (window.OTB && OTB.getTranslations && OTB.getTranslations()) || {};
+      return tr[k] || fb || k;
+    }
+
+    function setErr(msg) {
+      document.getElementById('err').textContent = msg || '';
+    }
+
+    var META_KEYS = [
+      'uid', 'resourceVersion', 'generation', 'creationTimestamp',
+      'managedFields', 'selfLink', 'ownerReferences', 'finalizers',
+      'generation', 'resourceVersion', 'clusterName', 'deletionTimestamp',
+      'deletionGracePeriodSeconds', 'generateName'
+    ];
+
+    // unique
+    META_KEYS = META_KEYS.filter(function (k, i, a) { return a.indexOf(k) === i; });
+
+    function cleanSpecRuntime(doc) {
+      if (!doc || !doc.spec) return;
+      var kind = (doc.kind || '').toLowerCase();
+      var spec = doc.spec;
+      var drop = [];
+      if (kind === 'service') {
+        drop = ['clusterIP', 'clusterIPs', 'ipFamilies', 'ipFamilyPolicy', 'healthCheckNodePort', 'internalTrafficPolicy'];
+      } else if (kind === 'persistentvolumeclaim' || kind === 'persistentvolume') {
+        drop = ['volumeName', 'volumeMode']; // volumeMode sometimes intentional — only volumeName is strong runtime
+        drop = ['volumeName'];
+      } else if (kind === 'pod') {
+        drop = ['nodeName', 'serviceAccount']; // keep serviceAccountName; nodeName is runtime
+        drop = ['nodeName'];
+      } else if (kind === 'persistentvolume') {
+        drop = ['claimRef'];
+      }
+      // generic noisy fields often injected
+      ['clusterIP', 'clusterIPs', 'volumeName', 'nodeName'].forEach(function (k) {
+        if (Object.prototype.hasOwnProperty.call(spec, k) && drop.indexOf(k) === -1) {
+          // only delete if we listed for kind or generic safe set for services already handled
+        }
+      });
+      drop.forEach(function (k) { delete spec[k]; });
+    }
+
+    function cleanDoc(doc, options) {
+      if (!doc || typeof doc !== 'object') return doc;
+
+      delete doc.status;
+
+      if (doc.metadata) {
+        META_KEYS.forEach(function (key) { delete doc.metadata[key]; });
+
+        if (options.removeNamespace) {
+          delete doc.metadata.namespace;
+        }
+
+        if (options.removeAnnotations) {
+          delete doc.metadata.annotations;
+        } else if (doc.metadata.annotations) {
+          delete doc.metadata.annotations['kubectl.kubernetes.io/last-applied-configuration'];
+          // deployment revision etc. optional — leave labels alone
+          if (Object.keys(doc.metadata.annotations).length === 0) {
+            delete doc.metadata.annotations;
+          }
+        }
+
+        // empty metadata guard
+        if (doc.metadata && Object.keys(doc.metadata).length === 0) {
+          delete doc.metadata;
+        }
+      }
+
+      if (options.cleanSpecRuntime) {
+        cleanSpecRuntime(doc);
+      }
+
+      return doc;
+    }
+
+    function cleanK8sYaml(rawYaml, options) {
+      if (typeof jsyaml === 'undefined') {
+        throw new Error('js-yaml not loaded');
+      }
+      var docs = [];
+      jsyaml.loadAll(rawYaml, function (doc) {
+        if (doc == null || doc === undefined) return;
+        docs.push(cleanDoc(doc, options));
+      });
+      if (!docs.length) {
+        throw new Error('empty');
+      }
+      return docs
+        .map(function (doc) {
+          return jsyaml.dump(doc, {
+            noRefs: true,
+            lineWidth: -1,
+            quotingType: '"',
+            forceQuotes: false,
+            sortKeys: false
+          });
+        })
+        .join('---\n');
+    }
+
+    function getOptions() {
+      return {
+        removeAnnotations: document.getElementById('opt-annotations').checked,
+        removeNamespace: document.getElementById('opt-namespace').checked,
+        cleanSpecRuntime: document.getElementById('opt-spec').checked
+      };
+    }
+
+    function runClean() {
+      setErr('');
+      var raw = document.getElementById('input').value;
+      if (!String(raw).trim()) {
+        setErr(t('errorEmpty', 'Paste some YAML first.'));
+        return;
+      }
+      try {
+        var out = cleanK8sYaml(raw, getOptions());
+        document.getElementById('output').textContent = out;
+      } catch (e) {
+        console.warn(e);
+        document.getElementById('output').textContent = '';
+        setErr(t('errorYaml', 'Could not parse YAML.') + (e && e.message ? ' (' + e.message + ')' : ''));
+      }
+    }
+
+    function swapIO() {
+      var a = document.getElementById('input');
+      var b = document.getElementById('output');
+      var tmp = a.value;
+      a.value = b.textContent || '';
+      b.textContent = tmp;
+      setErr('');
+    }
+
+    function clearAll() {
+      document.getElementById('input').value = '';
+      document.getElementById('output').textContent = '';
+      setErr('');
+    }
+
+    function copyOut() {
+      var text = document.getElementById('output').textContent;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copied', 'Copied!'));
+      }).catch(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copyFailed', 'Copy failed'));
+      });
+    }
+
+    function loadPendingText() {
+      try {
+        var pending = sessionStorage.getItem('pendingText');
+        if (pending) {
+          document.getElementById('input').value = pending;
+          sessionStorage.removeItem('pendingText');
+        }
+      } catch (e) {}
+    }
+
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        var pair = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(function (r) { return r.json(); }),
+          fetch('/locales/' + lang + '/k8scleaner.json').then(function (r) { return r.json(); })
+        ]);
+        return Object.assign({}, pair[0], pair[1]);
+      },
+      applyLabels(tr) {
+        OTB.setTranslations(tr);
+        var h1 = document.getElementById('page-title');
+        if (h1 && tr.k8scleaner) h1.textContent = tr.k8scleaner;
+        var map = {
+          'label-input': tr.labelInput,
+          'label-output': tr.labelOutput,
+          'options-heading': tr.optionsHeading,
+          'opt-meta-title': tr.optMetaTitle,
+          'opt-meta-desc': tr.optMetaDesc,
+          'opt-ann-title': tr.optAnnTitle,
+          'opt-ann-desc': tr.optAnnDesc,
+          'opt-ns-title': tr.optNsTitle,
+          'opt-ns-desc': tr.optNsDesc,
+          'opt-spec-title': tr.optSpecTitle,
+          'opt-spec-desc': tr.optSpecDesc,
+          'btn-clean': tr.clean,
+          'btn-swap': tr.swap,
+          'btn-clear': tr.clear,
+          'btn-copy': tr.copyResult,
+          'hint': tr.hint,
+          'privacy-callout': tr.privacyCallout
+        };
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && map[id]) el.textContent = map[id];
+        });
+        var ta = document.getElementById('input');
+        if (ta && tr.placeholder) ta.placeholder = tr.placeholder;
+      },
+      async onReady() {
+        loadPendingText();
+        ['opt-annotations', 'opt-namespace', 'opt-spec'].forEach(function (id) {
+          document.getElementById(id).addEventListener('change', function () {
+            if (document.getElementById('input').value.trim()) runClean();
+          });
+        });
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Flip a coin, get a yes/no answer, or try Magic 8-Ball style replies in your browser. Quick private decision helpers—for fun only, no signup, on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/coin-flip">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/coin-flip">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/coin-flip">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/coin-flip">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/coin-flip">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/coin-flip">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/coin-flip">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/coin-flip">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="Coin Flip & Decisions · OneToolBox">
+  <meta property="og:description" content="Flip a coin, get a yes/no answer, or try Magic 8-Ball style replies in your browser. Quick private decision helpers—for fun only, no signup, on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/coin-flip">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Coin Flip & Decisions · OneToolBox">
+  <meta name="twitter:description" content="Flip a coin, get a yes/no answer, or try Magic 8-Ball style replies in your browser. Quick private decision helpers—for fun only, no signup, on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Coin Flip & Decisions", "url": "https://onetoolbox.org/coin-flip", "description": "Flip a coin, yes/no generator, or Magic 8-Ball style answers in your browser. Quick private decisions, no signup.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  <title>Coin Flip & Decisions – OneToolBox</title>
+  <style>
+
+select, button, input[type="number"], input[type="text"] {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); color: var(--text); font-size: 0.95rem;
+}
+button { cursor: pointer; }
+button:hover { background: var(--primary); color: white; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.button-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
+.field { margin-bottom: 12px; }
+.field-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+.out-box {
+  margin-top: 14px; padding: 16px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg); font-size: 1.05rem; line-height: 1.5; min-height: 3em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap; word-break: break-word;
+}
+.out-big {
+  font-size: 1.75rem; font-weight: 700; text-align: center; padding: 28px 16px;
+  font-family: system-ui, sans-serif; letter-spacing: 0.02em;
+}
+.hint { font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; }
+.error { color: #dc2626; font-size: 0.9rem; min-height: 1.2em; margin: 8px 0; }
+html.dark .error, body.dark .error { color: #f87171; }
+.checks { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 8px 0 12px; }
+.checks label { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; cursor: pointer; }
+.history { font-size: 0.85rem; color: var(--text-muted); margin-top: 10px; max-height: 8em; overflow: auto; }
+
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+    <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+  <div class="page-wrap">
+    <div class="tool-heading">
+      <h1 id="page-title">Coin Flip & Decisions</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+    <div class="tool-section">
+
+      <div class="checks" role="radiogroup" aria-labelledby="label-mode">
+        <span class="field-label" id="label-mode" style="width:100%;margin:0">Mode</span>
+        <label><input type="radio" name="mode" value="coin" checked> <span id="opt-coin">Coin flip</span></label>
+        <label><input type="radio" name="mode" value="yesno"> <span id="opt-yesno">Yes / No</span></label>
+        <label><input type="radio" name="mode" value="eight"> <span id="opt-eight">Magic 8-Ball</span></label>
+      </div>
+      <div class="button-row">
+        <button type="button" class="primary" id="btn-go" onclick="decide()">Flip / Ask</button>
+        <button type="button" id="btn-copy" onclick="copyOut()">Copy</button>
+        <button type="button" id="btn-clear-hist" onclick="clearHist()">Clear history</button>
+      </div>
+      <p class="error" id="err" role="status"></p>
+      <div class="out-box out-big" id="output" aria-live="polite"></div>
+      <div class="history" id="history"></div>
+      <p class="hint" id="hint"></p>
+
+    </div>
+    <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/random-number" data-related-slug="random-number">Random Number Generator</a></li>
+        <li><a href="/dice-roller" data-related-slug="dice-roller">Dice Roller</a></li>
+        <li><a href="/fantasy-name-generator" data-related-slug="fantasy-name-generator">Fantasy Name Generator</a></li>
+        <li><a href="/uuid-generator" data-related-slug="uuid-generator">UUID Generator</a></li>
+        <li><a href="/password-generator" data-related-slug="password-generator">Password Generator</a></li>
+      </ul>
+    </nav>
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About coin flip & decision tools</h2>
+      <p id="about-intro">Settle a choice with a fair coin flip, a plain yes/no answer, or classic Magic 8-Ball style replies. Built for quick, playful decisions—randomness stays in your browser.</p>
+      <h3 id="about-features-title">Features</h3>
+      <ul id="about-features">
+        <li>Coin flip (heads/tails)</li>
+        <li>Yes / No generator</li>
+        <li>Magic 8-Ball style answers + short history</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">Outcomes are random on your device. For entertainment only—not advice, fortune-telling, or gambling.</p>
+    </section>
+    <footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+  <script>
+    window.OTB_MANUAL_BOOT = true;
+
+    function t(k, fb) {
+      var tr = (window.OTB && OTB.getTranslations && OTB.getTranslations()) || {};
+      return tr[k] || fb || k;
+    }
+    function setErr(m) {
+      var e = document.getElementById('err');
+      if (e) e.textContent = m || '';
+    }
+    function cryptoInt(maxExclusive) {
+      if (maxExclusive <= 0) return 0;
+      if (window.crypto && crypto.getRandomValues) {
+        var maxUint = 0x100000000;
+        var limit = maxUint - (maxUint % maxExclusive);
+        var buf = new Uint32Array(1);
+        var x;
+        do {
+          crypto.getRandomValues(buf);
+          x = buf[0];
+        } while (x >= limit);
+        return x % maxExclusive;
+      }
+      return Math.floor(Math.random() * maxExclusive);
+    }
+    function copyOut() {
+      var el = document.getElementById('output');
+      var text = el ? (el.innerText || el.textContent || '') : '';
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copied', 'Copied'));
+      }).catch(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copyFailed', 'Copy failed'));
+      });
+    }
+
+    var EIGHT = ["It is certain", "It is decidedly so", "Without a doubt", "Yes definitely", "You may rely on it", "As I see it, yes", "Most likely", "Outlook good", "Yes", "Signs point to yes", "Reply hazy, try again", "Ask again later", "Better not tell you now", "Cannot predict now", "Concentrate and ask again", "Don't count on it", "My reply is no", "My sources say no", "Outlook not so good", "Very doubtful"];
+    var hist = [];
+    function mode() {
+      var el = document.querySelector('input[name="mode"]:checked');
+      return el ? el.value : 'coin';
+    }
+    function decide() {
+      setErr('');
+      var m = mode();
+      var result;
+      if (m === 'coin') {
+        result = cryptoInt(2) === 0 ? t('heads', 'Heads') : t('tails', 'Tails');
+      } else if (m === 'yesno') {
+        result = cryptoInt(2) === 0 ? t('yes', 'Yes') : t('no', 'No');
+      } else {
+        var idx = cryptoInt(EIGHT.length);
+        var key = 'eight' + idx;
+        result = t(key, EIGHT[idx]);
+      }
+      document.getElementById('output').textContent = result;
+      hist.unshift(result);
+      if (hist.length > 20) hist.pop();
+      renderHist();
+    }
+    function renderHist() {
+      var h = document.getElementById('history');
+      if (!hist.length) { h.textContent = ''; return; }
+      h.textContent = t('history', 'Recent') + ': ' + hist.join(' · ');
+    }
+    function clearHist() {
+      hist = [];
+      renderHist();
+      document.getElementById('output').textContent = '';
+    }
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        var x = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(function (r) { return r.json(); }),
+          fetch('/locales/' + lang + '/coinflip.json').then(function (r) { return r.json(); })
+        ]);
+        return Object.assign({}, x[0], x[1]);
+      },
+      applyLabels(tr) {
+        OTB.setTranslations(tr);
+        var h1 = document.getElementById('page-title');
+        if (h1 && tr.coinflip) h1.textContent = tr.coinflip;
+        var map = {
+          'label-mode': tr.labelMode, 'opt-coin': tr.optCoin, 'opt-yesno': tr.optYesNo, 'opt-eight': tr.optEight,
+          'btn-go': tr.go, 'btn-copy': tr.copy, 'btn-clear-hist': tr.clearHistory, 'hint': tr.hint
+        };
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && map[id]) el.textContent = map[id];
+        });
+        renderHist();
+      },
+      async onReady() {}
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

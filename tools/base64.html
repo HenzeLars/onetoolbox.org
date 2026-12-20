@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Free Base64 encode and decode in your browser. UTF-8 text with optional URL-safe alphabet—private, no upload, no account. Quick client-side encoding on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/base64">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/base64">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/base64">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/base64">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/base64">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/base64">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/base64">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/base64">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="Base64 Encode / Decode · OneToolBox">
+  <meta property="og:description" content="Free Base64 encode and decode in your browser. UTF-8 text with optional URL-safe alphabet—private, no upload, no account. Quick client-side encoding on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/base64">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Base64 Encode / Decode · OneToolBox">
+  <meta name="twitter:description" content="Free Base64 encode and decode in your browser. UTF-8 text with optional URL-safe alphabet—private, no upload, no account. Quick client-side encoding on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Base64 Encode / Decode", "url": "https://onetoolbox.org/base64", "description": "Free Base64 encode and decode in your browser. UTF-8 text, optional URL-safe alphabet. Private, no upload.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  <title>Base64 Encode / Decode – OneToolBox</title>
+  <style>
+
+select, button { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 0.95rem; }
+button { cursor: pointer; }
+button:hover { background: var(--primary); color: white; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+button.primary:hover { filter: brightness(1.05); }
+textarea { width: 100%; min-height: 140px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; resize: vertical; background: var(--bg); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.result { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; min-height: 80px; white-space: pre-wrap; margin-top: 16px; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95rem; }
+.button-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+.hint { font-size: 0.9rem; color: var(--text-muted); margin: 8px 0 0; }
+.field-label { display: block; font-size: 0.9rem; font-weight: 600; margin: 0 0 6px; color: var(--text-muted); }
+.hash-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.hash-row { border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: var(--bg); }
+.hash-row .algo { font-weight: 700; font-size: 0.85rem; color: var(--primary); margin-bottom: 6px; }
+.hash-row .val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; word-break: break-all; margin-bottom: 8px; min-height: 1.2em; }
+.hash-row .row-actions { display: flex; gap: 8px; }
+.error { color: #dc2626; font-size: 0.9rem; margin-top: 8px; min-height: 1.2em; }
+body.dark .error { color: #f87171; }
+.opts { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 10px; align-items: center; }
+.opts label { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+            <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="tool-heading">
+      <h1 id="page-title">Base64 Encode / Decode</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+    <div class="tool-section">
+
+      <label class="field-label" id="label-input" for="input">Input</label>
+      <textarea id="input" placeholder="Text or Base64…"></textarea>
+      <div class="opts">
+        <label><input type="checkbox" id="opt-urlsafe"> <span id="label-urlsafe">URL-safe alphabet (- _)</span></label>
+      </div>
+      <div class="button-row">
+        <button type="button" class="primary" id="btn-encode" onclick="doEncode()">Encode</button>
+        <button type="button" class="primary" id="btn-decode" onclick="doDecode()">Decode</button>
+        <button type="button" id="btn-swap" onclick="swapIO()">Swap</button>
+        <button type="button" id="btn-clear" onclick="clearAll()">Clear</button>
+        <button type="button" id="btn-copy" onclick="copyOut()">Copy result</button>
+      </div>
+      <p class="error" id="err" role="status"></p>
+      <label class="field-label" id="label-output" for="output">Output</label>
+      <div class="result" id="output" aria-live="polite"></div>
+      <p class="hint" id="hint"></p>
+
+    </div>
+
+            <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/url-encode" data-related-slug="url-encode">URL Encode</a></li>
+        <li><a href="/hash-generator" data-related-slug="hash-generator">Hash Generator</a></li>
+        <li><a href="/json-formatter" data-related-slug="json-formatter">JSON Formatter</a></li>
+      </ul>
+    </nav>
+
+    <section class="tool-faq" id="tool-faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <details class="faq-item">
+        <summary>What is Base64 used for?</summary>
+        <p class="faq-a">Base64 encodes binary or text as ASCII characters so it can travel safely in JSON, HTML, e-mail, or URLs. It is an encoding, not encryption: anyone can decode it. Do not treat Base64 as a way to hide secrets.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What is URL-safe Base64?</summary>
+        <p class="faq-a">Standard Base64 uses + and / and may add = padding. The URL-safe variant uses - and _ instead, which is friendlier inside query strings and path segments. This tool can encode and decode both forms.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is my data uploaded when I encode or decode?</summary>
+        <p class="faq-a">No. Conversion runs entirely in your browser. Nothing is sent to OneToolBox for processing.</p>
+      </details>
+    </section>
+
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Base64 encode / decode</h2>
+      <p id="about-intro">Convert text to Base64 and back entirely in your browser. Handy for data URLs, simple wire formats, and debugging APIs — not a substitute for encryption.</p>
+      <h3 id="about-features-title">What you get</h3>
+      <ul id="about-features">
+        <li>Encode and decode UTF-8 text</li>
+        <li>Optional URL-safe alphabet (- and _)</li>
+        <li>Swap input/output and copy the result</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">Processing stays on your device. Content is not uploaded to OneToolBox.</p>
+    </section>
+
+    <footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script>
+
+    window.OTB_MANUAL_BOOT = true;
+    function t(key, fb) {
+      const tr = (window.OTB && OTB.getTranslations && OTB.getTranslations()) || {};
+      return tr[key] || fb || key;
+    }
+    function bytesToB64(bytes, urlSafe) {
+      let bin = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      let s = btoa(bin);
+      if (urlSafe) s = s.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      return s;
+    }
+    function b64ToBytes(str, urlSafe) {
+      let s = (str || '').trim().replace(/\s+/g, '');
+      if (urlSafe) s = s.replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) s += '=';
+      const bin = atob(s);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    function utf8Encode(text) {
+      return new TextEncoder().encode(text);
+    }
+    function utf8Decode(bytes) {
+      return new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+    }
+    function setErr(msg) {
+      document.getElementById('err').textContent = msg || '';
+    }
+    function doEncode() {
+      setErr('');
+      const input = document.getElementById('input').value;
+      const urlSafe = document.getElementById('opt-urlsafe').checked;
+      try {
+        const out = bytesToB64(utf8Encode(input), urlSafe);
+        document.getElementById('output').textContent = out;
+      } catch (e) {
+        setErr(t('errorEncode', 'Could not encode.'));
+      }
+    }
+    function doDecode() {
+      setErr('');
+      const input = document.getElementById('input').value;
+      const urlSafe = document.getElementById('opt-urlsafe').checked;
+      try {
+        const bytes = b64ToBytes(input, urlSafe);
+        document.getElementById('output').textContent = utf8Decode(bytes);
+      } catch (e) {
+        setErr(t('errorDecode', 'Invalid Base64 input.'));
+        document.getElementById('output').textContent = '';
+      }
+    }
+    function swapIO() {
+      const a = document.getElementById('input');
+      const b = document.getElementById('output');
+      const tmp = a.value;
+      a.value = b.textContent || '';
+      b.textContent = tmp;
+      setErr('');
+    }
+    function clearAll() {
+      document.getElementById('input').value = '';
+      document.getElementById('output').textContent = '';
+      setErr('');
+    }
+    function copyOut() {
+      const text = document.getElementById('output').textContent;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copied', 'Copied!'));
+      }).catch(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copyFailed', 'Copy failed'));
+      });
+    }
+    function loadPendingText() {
+      const pending = sessionStorage.getItem('pendingText');
+      if (pending) {
+        document.getElementById('input').value = pending;
+        sessionStorage.removeItem('pendingText');
+      }
+    }
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        const [common, tool] = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(r => r.json()),
+          fetch('/locales/' + lang + '/base64.json').then(r => r.json())
+        ]);
+        return Object.assign({}, common, tool);
+      },
+      applyLabels(tr) {
+        OTB.setTranslations(tr);
+        const h1 = document.getElementById('page-title');
+        if (h1 && tr.base64) h1.textContent = tr.base64;
+        const map = {
+          'label-input': tr.labelInput,
+          'label-output': tr.labelOutput,
+          'label-urlsafe': tr.urlSafe,
+          'btn-encode': tr.encode,
+          'btn-decode': tr.decode,
+          'btn-swap': tr.swap,
+          'btn-clear': tr.clear,
+          'btn-copy': tr.copyResult,
+          'hint': tr.hint
+        };
+        Object.keys(map).forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el && map[id]) el.textContent = map[id];
+        });
+        const ta = document.getElementById('input');
+        if (ta && tr.placeholder) ta.placeholder = tr.placeholder;
+      },
+      async onReady() { loadPendingText(); }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

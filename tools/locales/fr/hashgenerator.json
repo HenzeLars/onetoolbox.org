@@ -1,0 +1,21 @@
+{
+  "hashgenerator": "Générateur de hash",
+  "labelInput": "Entrée",
+  "placeholder": "Texte à hacher…",
+  "hash": "Hacher",
+  "clear": "Effacer",
+  "copy": "Copier",
+  "copyAll": "Tout copier",
+  "copied": "Copié !",
+  "copyFailed": "Échec de la copie",
+  "md5Note": "MD5 volontairement absent (pas via Web Crypto ; faible). Préférez SHA-256+.",
+  "errorHash": "Échec du hachage.",
+  "aboutHeading": "À propos du générateur de hash",
+  "aboutIntro": "SHA-1 à SHA-512 via Web Crypto. Pour sommes de contrôle — pas un schéma complet de mots de passe.",
+  "aboutFeaturesTitle": "Fonctions",
+  "aboutFeature1": "Famille SHA en hex",
+  "aboutFeature2": "Mise à jour en direct",
+  "aboutFeature3": "Copie unitaire ou globale",
+  "aboutPrivacy": "Calcul local, pas d’envoi. Préférez SHA-256+.",
+  "metaDescription": "Générateur de hash SHA-1/256/384/512 via Web Crypto dans le navigateur. Hachage privé sans envoi—empreintes et checksums facilement sur OneToolBox. Privé et local."
+}

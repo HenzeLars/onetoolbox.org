@@ -1,0 +1,17 @@
+{
+  "wordcounter": "Word Counter",
+  "words": "Words",
+  "chars": "Characters (with spaces)",
+  "charsNoSpace": "Characters (no spaces)",
+  "sentences": "Sentences",
+  "paragraphs": "Paragraphs",
+  "readingTime": "Reading time (min)",
+  "aboutHeading": "About this word counter",
+  "aboutIntro": "Count words, characters (with and without spaces), sentences, paragraphs, and estimated reading time as you type. Handy for essays, posts, captions, and meta descriptions when you need a clear length check.",
+  "aboutFeaturesTitle": "What you get",
+  "aboutFeature1": "Live stats while you type",
+  "aboutFeature2": "Reading time estimate (about 200 words per minute)",
+  "aboutFeature3": "Clear and copy actions for a quick workflow",
+  "aboutPrivacy": "Everything runs in your browser. Your text is not uploaded to OneToolBox for processing.",
+  "metaDescription": "Free private word counter in your browser. Count words, characters, sentences, paragraphs and estimate reading time—no signup, no upload. Ideal for essays, posts and drafts on…"
+}

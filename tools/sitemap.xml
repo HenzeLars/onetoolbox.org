@@ -1,0 +1,2236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://onetoolbox.org</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/word-counter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/word-counter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/word-counter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/word-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/word-counter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/word-counter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/word-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/word-counter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/word-counter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/word-counter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/word-counter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/word-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/word-counter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/word-counter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/word-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/word-counter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/word-counter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/word-counter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/word-counter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/word-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/word-counter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/word-counter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/word-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/word-counter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/word-counter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/word-counter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/word-counter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/word-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/word-counter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/word-counter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/word-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/word-counter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/word-counter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/word-counter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/word-counter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/word-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/word-counter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/word-counter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/word-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/word-counter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/word-counter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/word-counter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/word-counter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/word-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/word-counter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/word-counter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/word-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/word-counter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/case-converter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/case-converter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/case-converter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/case-converter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/case-converter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/case-converter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/case-converter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/case-converter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/case-converter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/case-converter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/case-converter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/case-converter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/case-converter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/case-converter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/case-converter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/case-converter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/case-converter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/case-converter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/case-converter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/case-converter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/case-converter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/case-converter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/case-converter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/case-converter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/case-converter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/case-converter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/case-converter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/case-converter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/case-converter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/case-converter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/case-converter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/case-converter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/case-converter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/case-converter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/case-converter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/case-converter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/case-converter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/case-converter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/case-converter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/case-converter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/case-converter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/case-converter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/case-converter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/case-converter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/case-converter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/case-converter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/case-converter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/case-converter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/text-reverse</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/text-reverse" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/text-reverse</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/text-reverse" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/text-reverse</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/text-reverse" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/text-reverse</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/text-reverse" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/text-reverse</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/text-reverse" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/text-reverse</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/text-reverse" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/text-reverse" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/lorem-ipsum</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/lorem-ipsum" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/lorem-ipsum</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/lorem-ipsum" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/lorem-ipsum</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/lorem-ipsum" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/lorem-ipsum</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/lorem-ipsum" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/lorem-ipsum</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/lorem-ipsum" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/lorem-ipsum</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/lorem-ipsum" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/lorem-ipsum" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/password-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/password-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/password-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/password-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/password-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/password-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/password-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/password-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/password-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/password-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/password-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/password-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/password-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/password-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/password-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/password-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/password-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/password-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/password-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/password-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/password-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/password-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/password-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/password-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/password-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/password-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/password-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/password-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/password-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/password-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/password-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/password-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/password-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/password-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/password-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/password-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/password-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/password-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/password-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/password-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/password-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/password-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/password-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/password-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/password-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/password-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/password-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/password-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/uuid-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/uuid-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/uuid-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/uuid-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/uuid-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/uuid-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/uuid-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/uuid-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/uuid-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/uuid-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/uuid-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/uuid-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/uuid-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/base64</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/base64" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/base64" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/base64" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/base64" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/base64" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/base64" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/base64" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/base64</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/base64" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/base64" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/base64" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/base64" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/base64" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/base64" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/base64" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/base64</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/base64" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/base64" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/base64" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/base64" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/base64" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/base64" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/base64" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/base64</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/base64" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/base64" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/base64" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/base64" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/base64" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/base64" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/base64" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/base64</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/base64" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/base64" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/base64" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/base64" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/base64" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/base64" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/base64" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/base64</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/base64" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/base64" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/base64" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/base64" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/base64" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/base64" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/base64" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/url-encode</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/url-encode" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/url-encode" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/url-encode" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/url-encode" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/url-encode" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/url-encode" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/url-encode" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/url-encode</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/url-encode" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/url-encode" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/url-encode" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/url-encode" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/url-encode" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/url-encode" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/url-encode" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/url-encode</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/url-encode" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/url-encode" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/url-encode" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/url-encode" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/url-encode" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/url-encode" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/url-encode" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/url-encode</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/url-encode" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/url-encode" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/url-encode" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/url-encode" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/url-encode" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/url-encode" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/url-encode" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/url-encode</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/url-encode" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/url-encode" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/url-encode" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/url-encode" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/url-encode" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/url-encode" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/url-encode" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/url-encode</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/url-encode" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/url-encode" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/url-encode" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/url-encode" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/url-encode" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/url-encode" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/url-encode" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/hash-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/hash-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/hash-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/hash-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/hash-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/hash-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/hash-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/hash-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/hash-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/hash-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/hash-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/hash-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/hash-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/json-formatter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/json-formatter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/json-formatter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/json-formatter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/json-formatter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/json-formatter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/json-formatter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/json-formatter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/json-formatter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/json-formatter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/json-formatter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/json-formatter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/json-formatter" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/line-tools</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/line-tools" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/line-tools" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/line-tools" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/line-tools" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/line-tools" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/line-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/line-tools" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/line-tools</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/line-tools" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/line-tools" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/line-tools" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/line-tools" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/line-tools" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/line-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/line-tools" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/line-tools</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/line-tools" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/line-tools" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/line-tools" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/line-tools" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/line-tools" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/line-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/line-tools" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/line-tools</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/line-tools" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/line-tools" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/line-tools" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/line-tools" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/line-tools" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/line-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/line-tools" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/line-tools</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/line-tools" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/line-tools" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/line-tools" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/line-tools" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/line-tools" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/line-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/line-tools" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/line-tools</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/line-tools" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/line-tools" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/line-tools" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/line-tools" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/line-tools" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/line-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/line-tools" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/text-diff</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/text-diff" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/text-diff" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/text-diff" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/text-diff" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/text-diff" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/text-diff" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/text-diff" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/text-diff</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/text-diff" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/text-diff" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/text-diff" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/text-diff" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/text-diff" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/text-diff" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/text-diff" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/text-diff</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/text-diff" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/text-diff" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/text-diff" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/text-diff" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/text-diff" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/text-diff" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/text-diff" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/text-diff</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/text-diff" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/text-diff" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/text-diff" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/text-diff" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/text-diff" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/text-diff" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/text-diff" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/text-diff</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/text-diff" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/text-diff" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/text-diff" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/text-diff" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/text-diff" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/text-diff" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/text-diff" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/text-diff</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/text-diff" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/text-diff" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/text-diff" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/text-diff" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/text-diff" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/text-diff" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/text-diff" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/k8s-yaml-cleaner</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/k8s-yaml-cleaner" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/k8s-yaml-cleaner</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/k8s-yaml-cleaner" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/k8s-yaml-cleaner</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/k8s-yaml-cleaner" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/k8s-yaml-cleaner</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/k8s-yaml-cleaner" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/k8s-yaml-cleaner</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/k8s-yaml-cleaner" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/k8s-yaml-cleaner</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/k8s-yaml-cleaner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/k8s-yaml-cleaner" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/unix-timestamp</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/unix-timestamp" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/unix-timestamp</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/unix-timestamp" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/unix-timestamp</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/unix-timestamp" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/unix-timestamp</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/unix-timestamp" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/unix-timestamp</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/unix-timestamp" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/unix-timestamp</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/unix-timestamp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/unix-timestamp" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/date-difference</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/date-difference" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/date-difference" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/date-difference" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/date-difference" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/date-difference" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/date-difference" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/date-difference" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/date-difference</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/date-difference" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/date-difference" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/date-difference" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/date-difference" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/date-difference" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/date-difference" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/date-difference" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/date-difference</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/date-difference" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/date-difference" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/date-difference" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/date-difference" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/date-difference" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/date-difference" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/date-difference" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/date-difference</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/date-difference" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/date-difference" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/date-difference" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/date-difference" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/date-difference" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/date-difference" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/date-difference" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/date-difference</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/date-difference" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/date-difference" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/date-difference" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/date-difference" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/date-difference" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/date-difference" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/date-difference" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/date-difference</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/date-difference" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/date-difference" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/date-difference" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/date-difference" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/date-difference" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/date-difference" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/date-difference" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/age-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/age-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/age-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/age-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/age-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/age-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/age-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/age-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/age-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/age-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/age-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/age-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/random-hex</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/random-hex" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/random-hex" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/random-hex" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/random-hex" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/random-hex" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/random-hex" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/random-hex" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/random-hex</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/random-hex" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/random-hex" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/random-hex" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/random-hex" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/random-hex" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/random-hex" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/random-hex" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/random-hex</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/random-hex" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/random-hex" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/random-hex" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/random-hex" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/random-hex" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/random-hex" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/random-hex" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/random-hex</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/random-hex" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/random-hex" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/random-hex" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/random-hex" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/random-hex" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/random-hex" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/random-hex" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/random-hex</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/random-hex" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/random-hex" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/random-hex" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/random-hex" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/random-hex" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/random-hex" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/random-hex" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/random-hex</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/random-hex" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/random-hex" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/random-hex" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/random-hex" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/random-hex" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/random-hex" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/random-hex" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/json-yaml</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/json-yaml" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/json-yaml</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/json-yaml" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/json-yaml</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/json-yaml" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/json-yaml</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/json-yaml" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/json-yaml</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/json-yaml" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/json-yaml</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/json-yaml" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/json-yaml" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/bmi-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/bmi-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/bmi-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/bmi-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/bmi-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/bmi-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/bmi-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/bmi-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/bmi-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/bmi-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/bmi-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/bmi-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/bmi-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/ideal-weight</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/ideal-weight" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/ideal-weight</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/ideal-weight" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/ideal-weight</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/ideal-weight" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/ideal-weight</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/ideal-weight" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/ideal-weight</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/ideal-weight" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/ideal-weight</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/ideal-weight" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/ideal-weight" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/bmr-tdee</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/bmr-tdee" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/bmr-tdee</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/bmr-tdee" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/bmr-tdee</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/bmr-tdee" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/bmr-tdee</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/bmr-tdee" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/bmr-tdee</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/bmr-tdee" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/bmr-tdee</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/bmr-tdee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/bmr-tdee" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/water-intake</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/water-intake" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/water-intake" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/water-intake" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/water-intake" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/water-intake" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/water-intake" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/water-intake" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/water-intake</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/water-intake" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/water-intake" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/water-intake" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/water-intake" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/water-intake" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/water-intake" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/water-intake" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/water-intake</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/water-intake" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/water-intake" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/water-intake" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/water-intake" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/water-intake" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/water-intake" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/water-intake" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/water-intake</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/water-intake" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/water-intake" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/water-intake" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/water-intake" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/water-intake" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/water-intake" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/water-intake" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/water-intake</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/water-intake" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/water-intake" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/water-intake" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/water-intake" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/water-intake" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/water-intake" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/water-intake" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/water-intake</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/water-intake" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/water-intake" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/water-intake" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/water-intake" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/water-intake" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/water-intake" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/water-intake" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/pace-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/pace-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/pace-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/pace-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/pace-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/pace-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/pace-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/pace-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/pace-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/pace-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/pace-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/pace-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/pace-calculator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fantasy-name-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/fantasy-name-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/fantasy-name-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/fantasy-name-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/fantasy-name-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/fantasy-name-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/fantasy-name-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/fantasy-name-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/fantasy-name-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/fantasy-name-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/fantasy-name-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/fantasy-name-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/fantasy-name-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/dice-roller</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/dice-roller" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/dice-roller</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/dice-roller" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/dice-roller</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/dice-roller" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/dice-roller</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/dice-roller" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/dice-roller</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/dice-roller" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/dice-roller</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/dice-roller" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/dice-roller" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/random-number</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/random-number" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/random-number" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/random-number" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/random-number" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/random-number" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/random-number" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/random-number" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/random-number</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/random-number" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/random-number" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/random-number" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/random-number" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/random-number" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/random-number" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/random-number" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/random-number</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/random-number" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/random-number" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/random-number" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/random-number" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/random-number" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/random-number" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/random-number" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/random-number</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/random-number" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/random-number" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/random-number" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/random-number" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/random-number" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/random-number" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/random-number" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/random-number</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/random-number" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/random-number" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/random-number" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/random-number" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/random-number" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/random-number" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/random-number" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/random-number</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/random-number" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/random-number" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/random-number" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/random-number" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/random-number" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/random-number" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/random-number" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/coin-flip</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/coin-flip" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/coin-flip</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/coin-flip" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/coin-flip</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/coin-flip" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/coin-flip</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/coin-flip" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/coin-flip</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/coin-flip" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/coin-flip</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/coin-flip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/coin-flip" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/imprint</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/imprint" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/imprint" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/imprint" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/imprint" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/imprint" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/imprint" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/imprint" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/imprint</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/imprint" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/imprint" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/imprint" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/imprint" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/imprint" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/imprint" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/imprint" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/imprint</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/imprint" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/imprint" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/imprint" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/imprint" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/imprint" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/imprint" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/imprint" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/imprint</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/imprint" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/imprint" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/imprint" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/imprint" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/imprint" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/imprint" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/imprint" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/imprint</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/imprint" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/imprint" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/imprint" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/imprint" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/imprint" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/imprint" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/imprint" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/imprint</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/imprint" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/imprint" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/imprint" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/imprint" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/imprint" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/imprint" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/imprint" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/privacy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/privacy" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/privacy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/privacy" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/privacy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/privacy" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/privacy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/privacy" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/privacy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/privacy" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/privacy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/privacy" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/qr-code-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/qr-code-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/de/qr-code-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/qr-code-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/fr/qr-code-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/qr-code-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/es/qr-code-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/qr-code-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/el/qr-code-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/qr-code-generator" />
+  </url>
+  <url>
+    <loc>https://onetoolbox.org/zh/qr-code-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onetoolbox.org/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/qr-code-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/qr-code-generator" />
+  </url>
+</urlset>

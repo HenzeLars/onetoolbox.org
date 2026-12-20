@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Free Lorem Ipsum generator in your browser. Create paragraphs, sentences or words of placeholder text—private, client-side, no signup. Perfect for mockups and layouts on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/lorem-ipsum">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/lorem-ipsum">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/lorem-ipsum">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/lorem-ipsum">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/lorem-ipsum">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/lorem-ipsum">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/lorem-ipsum">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/lorem-ipsum">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="Lorem Ipsum · OneToolBox">
+  <meta property="og:description" content="Free Lorem Ipsum generator in your browser. Create paragraphs, sentences or words of placeholder text—private, client-side, no signup. Perfect for mockups and layouts on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/lorem-ipsum">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lorem Ipsum · OneToolBox">
+  <meta name="twitter:description" content="Free Lorem Ipsum generator in your browser. Create paragraphs, sentences or words of placeholder text—private, client-side, no signup. Perfect for mockups and layouts on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Lorem Ipsum", "url": "https://onetoolbox.org/lorem-ipsum", "description": "Free Lorem Ipsum generator in your browser. Paragraphs, sentences or words — private and client-side.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+
+    <script>
+    /* Early theme — reduces color/layout flash (CLS/FOUC) before chrome.js */
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  <title>Lorem Ipsum – OneToolBox</title>
+  <style>
+select, button, input[type="number"] { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 0.95rem; }
+
+button { cursor: pointer; }
+
+button:hover { background: var(--primary); color: white; }
+
+.options { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin-bottom: 16px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+.field label { font-size: 0.85rem; color: var(--text-muted); }
+
+.field input[type="number"] { width: 100px; }
+
+.check { flex-direction: row; align-items: center; gap: 8px; padding-bottom: 8px; }
+
+.check input { width: auto; }
+
+textarea, .result { width: 100%; min-height: 200px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; resize: vertical; background: var(--bg); color: var(--text); white-space: pre-wrap; }
+
+.button-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+
+.tool-desc { color: var(--text-muted); font-size: 0.95rem; margin: 0 0 16px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+            <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+<div class="tool-heading">
+      <h1 id="page-title">Lorem Ipsum</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+<div class="tool-section">
+    <p class="tool-desc" id="tool-description">Generate classic placeholder text for layouts and mockups. Everything runs in your browser.</p>
+    <div class="options">
+      <div class="field">
+        <label id="label-type" for="gen-type">Type</label>
+        <select id="gen-type">
+          <option value="paragraphs">Paragraphs</option>
+          <option value="sentences">Sentences</option>
+          <option value="words">Words</option>
+        </select>
+      </div>
+      <div class="field">
+        <label id="label-count" for="gen-count">Count</label>
+        <input type="number" id="gen-count" min="1" max="100" value="3">
+      </div>
+      <div class="field check">
+        <input type="checkbox" id="start-lorem" checked>
+        <label id="label-start" for="start-lorem">Start with “Lorem ipsum…”</label>
+      </div>
+    </div>
+    <div class="button-row">
+      <button type="button" id="btn-generate" onclick="generate()">Generate</button>
+      <button type="button" id="btn-copy" onclick="copyResult()">Copy</button>
+      <button type="button" id="btn-clear" onclick="clearOutput()">Clear</button>
+    </div>
+    <textarea id="output" readonly placeholder="Generated text appears here…" style="margin-top:16px;"></textarea>
+  </div>
+
+
+        <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/word-counter" data-related-slug="word-counter">Word Counter</a></li>
+        <li><a href="/case-converter" data-related-slug="case-converter">Case Converter</a></li>
+        <li><a href="/fantasy-name-generator" data-related-slug="fantasy-name-generator">Fantasy Name Generator</a></li>
+        <li><a href="/json-formatter" data-related-slug="json-formatter">JSON Formatter</a></li>
+      </ul>
+    </nav>
+
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this Lorem Ipsum generator</h2>
+      <p id="about-intro">Generate classic placeholder copy for layouts, wireframes, and design drafts. Choose paragraphs, sentences, or words, and optionally start with the familiar “Lorem ipsum…” opening.</p>
+      <h3 id="about-features-title">What you get</h3>
+      <ul id="about-features">
+        <li>Paragraphs, sentences, or word counts</li>
+        <li>Optional classic opening line</li>
+        <li>Copy the block you need</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">Text is created on your device. Nothing is uploaded to generate placeholders.</p>
+    </section>
+
+<footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script>
+    window.OTB_MANUAL_BOOT = true;
+
+    const WORDS = (
+      'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ' +
+      'ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure ' +
+      'dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat ' +
+      'non proident sunt in culpa qui officia deserunt mollit anim id est laborum ' +
+      'phasellus vitae diam nec nisl tincidunt pretium integer malesuada nunc vel risus commodo viverra maecenas accumsan lacus ' +
+      'vel facilisis volutpat est velit egestas dui id ornare arcu odio ut sem nulla pharetra diam sit amet nisl suscipit ' +
+      'adipiscing bibendum est ultricies integer quis auctor elit sed vulputate mi sit amet mauris commodo quis imperdiet massa'
+    ).trim().split(/\s+/);
+
+    const START = ['Lorem', 'ipsum', 'dolor', 'sit', 'amet', 'consectetur', 'adipiscing', 'elit'];
+
+    
+
+    
+    
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+
+
+    function randWord() {
+      return WORDS[Math.floor(Math.random() * WORDS.length)];
+    }
+
+    function makeSentence(wordCount, forceStart) {
+      const n = Math.max(4, wordCount || 8 + Math.floor(Math.random() * 10));
+      const parts = [];
+      for (let i = 0; i < n; i++) {
+        if (forceStart && i < START.length) parts.push(START[i]);
+        else parts.push(randWord());
+      }
+      let s = parts.join(' ');
+      s = s.charAt(0).toUpperCase() + s.slice(1) + '.';
+      return s;
+    }
+
+    function makeParagraph(startClassic) {
+      const sc = 3 + Math.floor(Math.random() * 3);
+      const sentences = [];
+      for (let i = 0; i < sc; i++) {
+        sentences.push(makeSentence(null, startClassic && i === 0));
+      }
+      return sentences.join(' ');
+    }
+
+    function generate() {
+      let count = parseInt(document.getElementById('gen-count').value, 10);
+      if (!Number.isFinite(count) || count < 1) count = 1;
+      if (count > 100) count = 100;
+      document.getElementById('gen-count').value = count;
+
+      const type = document.getElementById('gen-type').value;
+      const start = document.getElementById('start-lorem').checked;
+      let out = '';
+
+      if (type === 'words') {
+        const w = [];
+        for (let i = 0; i < count; i++) {
+          if (start && i < START.length) w.push(START[i].toLowerCase());
+          else w.push(randWord());
+        }
+        if (start && w.length) w[0] = w[0].charAt(0).toUpperCase() + w[0].slice(1);
+        out = w.join(' ');
+      } else if (type === 'sentences') {
+        const s = [];
+        for (let i = 0; i < count; i++) s.push(makeSentence(null, start && i === 0));
+        out = s.join(' ');
+      } else {
+        const p = [];
+        for (let i = 0; i < count; i++) p.push(makeParagraph(start && i === 0));
+        out = p.join('\n\n');
+      }
+      document.getElementById('output').value = out;
+    }
+
+    function copyResult() {
+      const text = document.getElementById('output').value;
+      if (!text) return;
+      const msg = OTB.getTranslations().copied || 'Copied!';
+      const fail = OTB.getTranslations().copyFailed || 'Copy failed';
+      navigator.clipboard.writeText(text).then(() => alert(msg)).catch(() => alert(fail));
+    }
+
+    function clearOutput() {
+      document.getElementById('output').value = '';
+    }
+
+    
+
+    
+  
+
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        const [common, tool] = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(r => r.json()),
+          fetch('/locales/' + lang + '/loremipsum.json').then(r => r.json())
+        ]);
+        return Object.assign({}, common, tool);
+      },
+      applyLabels(t) {
+        OTB.setTranslations(t);
+
+      if (t.loremipsum) {
+        const el = document.getElementById('page-title');
+        if (el) el.textContent = t.loremipsum;
+        document.title = t.loremipsum + ' - ' + (t.pageTitle || 'OneToolBox');
+      }
+      if (t.description) {
+        const d = document.getElementById('tool-description');
+        if (d) d.textContent = t.description;
+      }
+      if (t.typeLabel) document.getElementById('label-type').textContent = t.typeLabel;
+      if (t.countLabel) document.getElementById('label-count').textContent = t.countLabel;
+      if (t.startWithLorem) document.getElementById('label-start').textContent = t.startWithLorem;
+      if (t.generate) document.getElementById('btn-generate').textContent = t.generate;
+      if (t.copy) document.getElementById('btn-copy').textContent = t.copy;
+      if (t.clear) document.getElementById('btn-clear').textContent = t.clear;
+      if (t.outputPlaceholder) document.getElementById('output').placeholder = t.outputPlaceholder;
+      const typeSel = document.getElementById('gen-type');
+      if (typeSel && typeSel.options.length >= 3) {
+        if (t.paragraphs) typeSel.options[0].textContent = t.paragraphs;
+        if (t.sentences) typeSel.options[1].textContent = t.sentences;
+        if (t.words) typeSel.options[2].textContent = t.words;
+      }
+
+      },
+      async onReady(t) {
+if (typeof generate === 'function') generate();
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

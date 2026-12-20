@@ -1,0 +1,664 @@
+/* OneToolBox shared chrome — theme, brand, header, layout shells */
+
+:root {
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #2563eb;
+
+  /* German flag colours — same in light and dark */
+  --brand-one: #000000;
+  --brand-tool: #dd0000;
+  --brand-box: #ffce00;
+  /* black outline + soft shadow in both themes (chip only in dark) */
+  --brand-outline: #000000;
+  --brand-chip: transparent;
+  --brand-chip-border: transparent;
+}
+
+/* Theme on html (early paint) and body (compat) — same tokens */
+html.light,
+body.light {
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #2563eb;
+  --brand-one: #000000;
+  --brand-tool: #dd0000;
+  --brand-box: #ffce00;
+  --brand-outline: #000000;
+  --brand-chip: transparent;
+  --brand-chip-border: transparent;
+}
+
+html.dark,
+body.dark {
+  --bg: #111827;
+  --surface: #1f2937;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border: #374151;
+  --primary: #3b82f6;
+  --brand-one: #000000;
+  --brand-tool: #dd0000;
+  --brand-box: #ffce00;
+  --brand-outline: #000000;
+  --brand-chip: rgba(255, 255, 255, 0.94);
+  --brand-chip-border: rgba(0, 0, 0, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body > .page-wrap {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+body > .catalog,
+body > main.catalog {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* —— Header —— */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+  border-bottom: 1px solid var(--border);
+  gap: 12px 20px;
+  flex-wrap: nowrap;
+  /* Stable height = less CLS when nav labels / theme settle */
+  min-height: 4.25rem;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+
+/* Fallback if color-mix unsupported */
+@supports not (background: color-mix(in srgb, white 50%, black)) {
+  .site-header {
+    background: var(--bg);
+  }
+}
+
+.category-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.55rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 36rem;
+  margin: 0 auto;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-align: center;
+  /* Reserve space even before JS rewrites labels */
+  min-height: 2rem;
+}
+
+.category-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.2rem 0.35rem;
+  border-radius: 6px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.category-nav a:hover,
+.category-nav a:focus-visible {
+  color: var(--text);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  text-decoration: none;
+  outline: none;
+}
+
+.category-nav a.is-active {
+  color: var(--primary);
+}
+
+.category-nav .cat-sep {
+  color: var(--border);
+  user-select: none;
+  font-weight: 400;
+}
+
+.category {
+  scroll-margin-top: 5.5rem;
+}
+
+a.logo {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  /* “paper chip” in dark mode so true black/red/gold stay legible */
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: var(--brand-chip);
+  border: 1px solid var(--brand-chip-border);
+  box-shadow: none;
+}
+body.dark a.logo {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    0 4px 14px rgba(0, 0, 0, 0.2);
+}
+a.logo:hover {
+  text-decoration: none;
+}
+
+.brand {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  filter:
+    drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2))
+    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+}
+
+body.dark .brand {
+  filter:
+    drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15))
+    drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
+}
+
+.brand .one,
+.brand .tool,
+.brand .box,
+.hero-brand .one,
+.hero-brand .tool,
+.hero-brand .box {
+  -webkit-text-stroke: 2px var(--brand-outline);
+  paint-order: stroke fill;
+}
+
+.brand .one,
+.hero-brand .one {
+  color: var(--brand-one);
+}
+.brand .tool,
+.hero-brand .tool {
+  color: var(--brand-tool);
+}
+.brand .box,
+.hero-brand .box {
+  color: var(--brand-box);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+  min-width: 11.5rem;
+}
+
+.header-right select,
+#lang-select {
+  min-width: 9.5rem;
+  max-width: 11rem;
+}
+
+.header-right select,
+.header-right button,
+#theme-toggle,
+.theme-btn {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+#theme-toggle,
+.theme-btn {
+  min-width: 2.75rem;
+  min-height: 2.5rem;
+}
+
+.header-right button:hover,
+#theme-toggle:hover,
+.theme-btn:hover {
+  border-color: var(--primary);
+}
+
+/* —— Landing hero —— */
+.hero {
+  text-align: center;
+  padding: 64px 20px 36px;
+  max-width: 720px;
+  margin: 0 auto;
+  /* Tagline i18n / brand chip — keep vertical space stable */
+  min-height: 14rem;
+}
+
+.hero-brand {
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin: 0 auto 12px;
+  line-height: 1.05;
+  display: inline-block;
+  padding: 0.2em 0.45em 0.28em;
+  border-radius: 1rem;
+  background: var(--brand-chip);
+  border: 1px solid var(--brand-chip-border);
+  filter:
+    drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18))
+    drop-shadow(0 6px 14px rgba(0, 0, 0, 0.1));
+}
+
+body.dark .hero-brand {
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.28),
+    0 12px 28px rgba(0, 0, 0, 0.28);
+  filter:
+    drop-shadow(0 1px 1px rgba(0, 0, 0, 0.12))
+    drop-shadow(0 3px 8px rgba(0, 0, 0, 0.1));
+}
+
+body.light .hero-brand {
+  background: transparent;
+  border-color: transparent;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.hero .tagline {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.55;
+  min-height: 3.4em;
+}
+
+/* —— Catalog (landing) —— */
+.catalog {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px 80px;
+  /* Cards inject after fetch — reserve space to cut home CLS */
+  min-height: 28rem;
+}
+
+.category {
+  margin-bottom: 40px;
+}
+
+.category-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0 4px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.category-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.category-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.tool-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  border-color: var(--primary);
+  text-decoration: none;
+}
+
+.tool-icon {
+  font-size: 2.2rem;
+  margin-bottom: 16px;
+  font-weight: 700;
+  line-height: 1;
+  min-height: 2.2rem;
+}
+
+.tool-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.tool-desc {
+  color: var(--text-muted);
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* —— Tool pages —— */
+.page-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 20px 20px;
+}
+
+.tool-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  min-height: 4.5rem;
+}
+
+.tool-heading h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.back-link {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.back-link:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.tool-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+/* On-page SEO / helpful copy under the tool */
+.tool-about {
+  margin: 28px 0 8px;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  max-width: 40rem;
+  /* EN → DE (etc.) length changes without shoving footer as hard */
+  min-height: 14rem;
+}
+
+.tool-about #about-intro {
+  min-height: 4.2em;
+}
+
+.tool-about h2 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tool-about h3 {
+  margin: 1.1rem 0 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.tool-about p {
+  margin: 0 0 0.65rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.tool-about ul {
+  margin: 0.25rem 0 0.75rem;
+  padding-left: 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.tool-about li {
+  margin-bottom: 0.3rem;
+}
+
+.tool-about .about-privacy {
+  margin: 0.85rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+footer,
+.site-footer {
+  margin-top: auto;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.site-footer,
+footer {
+  padding: 28px 20px 36px;
+  border-top: 1px solid var(--border);
+  /* Reserve 2–3 lines so i18n + imprint links don't shift layout (CLS ~0.13 culprit) */
+  min-height: 5.5rem;
+  box-sizing: border-box;
+}
+
+#footer-line,
+.site-footer p,
+footer p {
+  margin: 0 auto;
+  max-width: 40rem;
+  line-height: 1.5;
+  min-height: 3em;
+}
+
+/* Tool pages: footer inside .page-wrap */
+.page-wrap > footer {
+  margin-top: 40px;
+}
+
+/* soft toast (shared) */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text);
+  color: var(--bg);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 50;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    min-height: 0;
+  }
+
+  .category-nav {
+    flex: 1 1 100%;
+    order: 3;
+    max-width: none;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    min-height: 0;
+    padding-top: 28px;
+  }
+
+  .catalog {
+    min-height: 18rem;
+  }
+
+  .tool-about {
+    min-height: 0;
+  }
+}
+
+
+/* FAQ blocks (SEO + UX) */
+.tool-faq {
+  margin: 2rem 0 1.5rem;
+  padding: 1.25rem 1.35rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  max-width: 42rem;
+}
+.tool-faq h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.tool-faq details {
+  border-top: 1px solid var(--border);
+  padding: 0.65rem 0;
+}
+.tool-faq details:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+.tool-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  list-style-position: outside;
+  color: var(--text);
+}
+.tool-faq summary:hover {
+  color: var(--primary);
+}
+.tool-faq details[open] summary {
+  margin-bottom: 0.4rem;
+}
+.tool-faq .faq-a {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.related-tools {
+  margin: 1.5rem 0 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  max-width: 42rem;
+}
+.related-tools h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.related-tools ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.85rem;
+}
+.related-tools a {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+.related-tools a:hover { text-decoration: underline; }

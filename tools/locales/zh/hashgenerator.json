@@ -1,0 +1,21 @@
+{
+  "hashgenerator": "哈希生成器",
+  "labelInput": "输入",
+  "placeholder": "要计算哈希的文本…",
+  "hash": "计算哈希",
+  "clear": "清空",
+  "copy": "复制",
+  "copyAll": "全部复制",
+  "copied": "已复制！",
+  "copyFailed": "复制失败",
+  "md5Note": "有意不提供 MD5（Web Crypto 无此算法且安全性弱）。完整性请用 SHA-256+。",
+  "errorHash": "哈希计算失败。",
+  "aboutHeading": "关于哈希生成器",
+  "aboutIntro": "使用 Web Crypto 计算 SHA-1/256/384/512，适合校验与调试，本身不是完整的密码存储方案。",
+  "aboutFeaturesTitle": "功能",
+  "aboutFeature1": "SHA 系列小写十六进制",
+  "aboutFeature2": "输入时实时更新",
+  "aboutFeature3": "复制单个或全部摘要",
+  "aboutPrivacy": "在本地计算，不上传。安全场景优先 SHA-256+；SHA-1 已过时。",
+  "metaDescription": "OneToolBox 免费 SHA-1/SHA-256/SHA-384/SHA-512 哈希生成器，使用 Web Crypto 在浏览器本地计算。不上传原文，适合校验和与指纹，注重隐私。"
+}

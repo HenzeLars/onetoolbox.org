@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Free JSON formatter, minifier and validator in your browser. Pretty-print or compress JSON privately with no upload—debug APIs and configs on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/json-formatter">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/json-formatter">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/json-formatter">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/json-formatter">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/json-formatter">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/json-formatter">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/json-formatter">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/json-formatter">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="JSON Formatter · OneToolBox">
+  <meta property="og:description" content="Free JSON formatter, minifier and validator in your browser. Pretty-print or compress JSON privately with no upload—debug APIs and configs on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/json-formatter">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JSON Formatter · OneToolBox">
+  <meta name="twitter:description" content="Free JSON formatter, minifier and validator in your browser. Pretty-print or compress JSON privately with no upload—debug APIs and configs on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "JSON Formatter", "url": "https://onetoolbox.org/json-formatter", "description": "Free JSON format, minify and validate in your browser. Private, client-side only.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  <title>JSON Formatter – OneToolBox</title>
+  <style>
+
+select, button { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 0.95rem; }
+button { cursor: pointer; }
+button:hover { background: var(--primary); color: white; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+textarea { width: 100%; min-height: 160px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; resize: vertical; background: var(--bg); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.result { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; min-height: 80px; white-space: pre-wrap; margin-top: 12px; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; }
+.button-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+.field-label { display: block; font-size: 0.9rem; font-weight: 600; margin: 0 0 6px; color: var(--text-muted); }
+.hint { font-size: 0.9rem; color: var(--text-muted); margin: 8px 0 0; }
+.error { color: #dc2626; font-size: 0.9rem; margin-top: 8px; min-height: 1.2em; }
+.ok { color: #059669; font-size: 0.9rem; margin-top: 8px; min-height: 1.2em; }
+body.dark .error { color: #f87171; }
+body.dark .ok { color: #34d399; }
+.opts { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 10px; align-items: center; }
+.opts label { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer; }
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .diff-grid { grid-template-columns: 1fr; } }
+.diff-out { margin-top: 16px; border: 1px solid var(--border); border-radius: 8px; overflow: auto; max-height: 420px; background: var(--bg); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; }
+.diff-out table { width: 100%; border-collapse: collapse; }
+.diff-out td { padding: 2px 8px; vertical-align: top; white-space: pre-wrap; word-break: break-word; }
+.diff-out .ln { width: 1%; color: var(--text-muted); user-select: none; text-align: right; border-right: 1px solid var(--border); }
+.diff-out tr.add td { background: color-mix(in srgb, #22c55e 18%, transparent); }
+.diff-out tr.del td { background: color-mix(in srgb, #ef4444 18%, transparent); }
+.diff-out tr.same td { opacity: 0.85; }
+.stats-line { font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+        <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="tool-heading">
+      <h1 id="page-title">JSON Formatter</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+    <div class="tool-section">
+
+      <label class="field-label" id="label-input" for="input">JSON</label>
+      <textarea id="input" placeholder='{"hello":"world"}'></textarea>
+      <div class="opts">
+        <label for="indent-select"><span id="label-indent">Indent</span></label>
+        <select id="indent-select">
+          <option value="2" selected>2</option>
+          <option value="4">4</option>
+          <option value="tab">Tab</option>
+        </select>
+      </div>
+      <div class="button-row">
+        <button type="button" class="primary" id="btn-format" onclick="doFormat()">Format</button>
+        <button type="button" class="primary" id="btn-minify" onclick="doMinify()">Minify</button>
+        <button type="button" id="btn-validate" onclick="doValidate()">Validate only</button>
+        <button type="button" id="btn-clear" onclick="clearAll()">Clear</button>
+        <button type="button" id="btn-copy" onclick="copyOut()">Copy result</button>
+      </div>
+      <p class="error" id="err" role="status"></p>
+      <p class="ok" id="ok" role="status"></p>
+      <label class="field-label" id="label-output" for="output">Output</label>
+      <div class="result" id="output" aria-live="polite"></div>
+      <p class="hint" id="hint"></p>
+
+    </div>
+
+        <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/json-yaml" data-related-slug="json-yaml">JSON ↔ YAML</a></li>
+        <li><a href="/base64" data-related-slug="base64">Base64 Encode / Decode</a></li>
+        <li><a href="/text-diff" data-related-slug="text-diff">Text Diff</a></li>
+        <li><a href="/line-tools" data-related-slug="line-tools">Line Tools</a></li>
+      </ul>
+    </nav>
+
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this JSON formatter</h2>
+      <p id="about-intro">Format, minify, and validate JSON entirely in your browser. Handy for API payloads and config files — invalid JSON shows a clear error message.</p>
+      <h3 id="about-features-title">What you get</h3>
+      <ul id="about-features">
+        <li>Pretty-print with 2 / 4 spaces or tabs</li>
+        <li>Minify to a single line</li>
+        <li>Validate without rewriting</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">Parsing stays on your device. JSON is not uploaded to OneToolBox.</p>
+    </section>
+
+    <footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script>
+
+    window.OTB_MANUAL_BOOT = true;
+    function t(k, fb) {
+      const tr = (window.OTB && OTB.getTranslations && OTB.getTranslations()) || {};
+      return tr[k] || fb || k;
+    }
+    function setStatus(err, ok) {
+      document.getElementById('err').textContent = err || '';
+      document.getElementById('ok').textContent = ok || '';
+    }
+    function parseInput() {
+      const raw = document.getElementById('input').value;
+      return JSON.parse(raw);
+    }
+    function indentSpace() {
+      const v = document.getElementById('indent-select').value;
+      if (v === 'tab') return '\t';
+      return Number(v) || 2;
+    }
+    function doFormat() {
+      setStatus('', '');
+      try {
+        const data = parseInput();
+        const out = JSON.stringify(data, null, indentSpace());
+        document.getElementById('output').textContent = out;
+        setStatus('', t('validOk', 'Valid JSON'));
+      } catch (e) {
+        document.getElementById('output').textContent = '';
+        setStatus(t('invalidJson', 'Invalid JSON') + ': ' + (e.message || e), '');
+      }
+    }
+    function doMinify() {
+      setStatus('', '');
+      try {
+        const data = parseInput();
+        document.getElementById('output').textContent = JSON.stringify(data);
+        setStatus('', t('validOk', 'Valid JSON'));
+      } catch (e) {
+        document.getElementById('output').textContent = '';
+        setStatus(t('invalidJson', 'Invalid JSON') + ': ' + (e.message || e), '');
+      }
+    }
+    function doValidate() {
+      setStatus('', '');
+      try {
+        parseInput();
+        setStatus('', t('validOk', 'Valid JSON'));
+      } catch (e) {
+        setStatus(t('invalidJson', 'Invalid JSON') + ': ' + (e.message || e), '');
+      }
+    }
+    function clearAll() {
+      document.getElementById('input').value = '';
+      document.getElementById('output').textContent = '';
+      setStatus('', '');
+    }
+    function copyOut() {
+      const text = document.getElementById('output').textContent;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copied', 'Copied!'));
+      }).catch(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copyFailed', 'Copy failed'));
+      });
+    }
+    function loadPendingText() {
+      const pending = sessionStorage.getItem('pendingText');
+      if (pending) {
+        document.getElementById('input').value = pending;
+        sessionStorage.removeItem('pendingText');
+      }
+    }
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        const [common, tool] = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(r => r.json()),
+          fetch('/locales/' + lang + '/jsonformatter.json').then(r => r.json())
+        ]);
+        return Object.assign({}, common, tool);
+      },
+      applyLabels(tr) {
+        OTB.setTranslations(tr);
+        const h1 = document.getElementById('page-title');
+        if (h1 && tr.jsonformatter) h1.textContent = tr.jsonformatter;
+        const map = {
+          'label-input': tr.labelInput,
+          'label-output': tr.labelOutput,
+          'label-indent': tr.indent,
+          'btn-format': tr.format,
+          'btn-minify': tr.minify,
+          'btn-validate': tr.validate,
+          'btn-clear': tr.clear,
+          'btn-copy': tr.copyResult,
+          'hint': tr.hint
+        };
+        Object.keys(map).forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el && map[id]) el.textContent = map[id];
+        });
+        const ta = document.getElementById('input');
+        if (ta && tr.placeholder) ta.placeholder = tr.placeholder;
+      },
+      async onReady() { loadPendingText(); }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

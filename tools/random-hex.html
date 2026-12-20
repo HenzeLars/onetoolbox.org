@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Generate cryptographically random hex tokens in your browser (openssl rand -hex style). Adjust byte length and Base64 options—private Web Crypto tokens on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/random-hex">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/random-hex">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/random-hex">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/random-hex">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/random-hex">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/random-hex">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/random-hex">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/random-hex">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="Random Hex Generator · OneToolBox">
+  <meta property="og:description" content="Generate cryptographically random hex tokens in your browser (openssl rand -hex style). Adjust byte length and Base64 options—private Web Crypto tokens on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/random-hex">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Random Hex Generator · OneToolBox">
+  <meta name="twitter:description" content="Generate cryptographically random hex tokens in your browser (openssl rand -hex style). Adjust byte length and Base64 options—private Web Crypto tokens on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Random Hex Generator", "url": "https://onetoolbox.org/random-hex", "description": "Generate cryptographically random hex tokens in your browser (openssl rand -hex style). Adjustable length, Base64 option. Private, client-side Web Crypto.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  <title>Random Hex Generator – OneToolBox</title>
+  <style>
+select, button, input[type="number"] {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); color: var(--text); font-size: 0.95rem;
+}
+button { cursor: pointer; }
+button:hover { background: var(--primary); color: white; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.options { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin-bottom: 16px; }
+.opt label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+.opt input[type="number"] { width: 7rem; }
+.checks { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 8px 0 16px; }
+.checks label { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; cursor: pointer; }
+.button-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.out-wrap {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 14px; min-height: 120px; max-height: 420px; overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem; white-space: pre-wrap; word-break: break-all;
+}
+.hint { font-size: 0.9rem; color: var(--text-muted); margin-top: 10px; }
+.error { color: #dc2626; font-size: 0.9rem; min-height: 1.2em; margin: 8px 0; }
+html.dark .error, body.dark .error { color: #f87171; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+        <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="tool-heading">
+      <h1 id="page-title">Random Hex Generator</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+    <div class="tool-section">
+      <div class="options">
+        <div class="opt">
+          <label id="label-bytes" for="byte-len">Length (bytes)</label>
+          <input type="number" id="byte-len" min="1" max="65536" value="32" step="1">
+        </div>
+        <div class="opt">
+          <label id="label-count" for="count">How many</label>
+          <input type="number" id="count" min="1" max="100" value="1" step="1">
+        </div>
+        <div class="opt">
+          <label id="label-format" for="format">Output format</label>
+          <select id="format">
+            <option value="hex" id="opt-hex">Hex (lowercase)</option>
+            <option value="hexupper" id="opt-hexupper">Hex (uppercase)</option>
+            <option value="base64" id="opt-base64">Base64</option>
+            <option value="base64url" id="opt-base64url">Base64 URL-safe</option>
+          </select>
+        </div>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="opt-sep" checked> <span id="label-sep">One value per line</span></label>
+      </div>
+      <div class="button-row">
+        <button type="button" class="primary" id="btn-gen" onclick="generate()">Generate</button>
+        <button type="button" id="btn-copy" onclick="copyOut()">Copy</button>
+        <button type="button" id="btn-clear" onclick="clearOut()">Clear</button>
+      </div>
+      <p class="error" id="err" role="status"></p>
+      <div class="out-wrap" id="output" aria-live="polite"></div>
+      <p class="hint" id="hint"></p>
+      <p class="hint" id="equiv"></p>
+    </div>
+
+    <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/hash-generator" data-related-slug="hash-generator">Hash Generator</a></li>
+        <li><a href="/password-generator" data-related-slug="password-generator">Password Generator</a></li>
+        <li><a href="/uuid-generator" data-related-slug="uuid-generator">UUID Generator</a></li>
+        <li><a href="/base64" data-related-slug="base64">Base64</a></li>
+      </ul>
+    </nav>
+
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this random hex generator</h2>
+      <p id="about-intro">Create cryptographically secure random tokens as hex or Base64—similar to openssl rand -hex. Choose the number of random bytes and generate one or many values in your browser.</p>
+      <h3 id="about-features-title">Features</h3>
+      <ul id="about-features">
+        <li>Length in bytes (like openssl rand)</li>
+        <li>Hex (lower/upper) and Base64 / URL-safe Base64</li>
+        <li>Batch generation up to 100 values via Web Crypto getRandomValues</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">Randomness is generated on your device. Nothing is uploaded. Prefer a password manager for login secrets; this tool is ideal for API tokens, nonces and test data.</p>
+    </section>
+
+    <footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script>
+    window.OTB_MANUAL_BOOT = true;
+
+    function t(k, fb) {
+      var tr = (window.OTB && OTB.getTranslations && OTB.getTranslations()) || {};
+      return tr[k] || fb || k;
+    }
+
+    function setErr(m) {
+      document.getElementById('err').textContent = m || '';
+    }
+
+    function bytesToHex(bytes, upper) {
+      var hex = [];
+      for (var i = 0; i < bytes.length; i++) {
+        var h = bytes[i].toString(16).padStart(2, '0');
+        hex.push(upper ? h.toUpperCase() : h);
+      }
+      return hex.join('');
+    }
+
+    function bytesToBase64(bytes, urlSafe) {
+      var bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      var b64 = btoa(bin);
+      if (urlSafe) {
+        b64 = b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+      }
+      return b64;
+    }
+
+    function randomBytes(n) {
+      var buf = new Uint8Array(n);
+      crypto.getRandomValues(buf);
+      return buf;
+    }
+
+    function formatBytes(bytes, fmt) {
+      if (fmt === 'hexupper') return bytesToHex(bytes, true);
+      if (fmt === 'base64') return bytesToBase64(bytes, false);
+      if (fmt === 'base64url') return bytesToBase64(bytes, true);
+      return bytesToHex(bytes, false);
+    }
+
+    function updateEquiv() {
+      var n = Number(document.getElementById('byte-len').value) || 0;
+      var fmt = document.getElementById('format').value;
+      var el = document.getElementById('equiv');
+      if (n < 1) { el.textContent = ''; return; }
+      var bitCount = n * 8;
+      var outLen;
+      if (fmt === 'hex' || fmt === 'hexupper') outLen = n * 2;
+      else if (fmt === 'base64') outLen = Math.ceil(n / 3) * 4;
+      else outLen = Math.ceil((4 * n) / 3);
+      el.textContent = t('equivHint', '≈ {bytes} bytes · {bits} bits · output length ≈ {out} characters')
+        .replace('{bytes}', String(n))
+        .replace('{bits}', String(bitCount))
+        .replace('{out}', String(outLen));
+    }
+
+    function generate() {
+      setErr('');
+      if (!window.crypto || !crypto.getRandomValues) {
+        setErr(t('errorCrypto', 'Secure random generation is not available in this browser.'));
+        return;
+      }
+      var n = Math.trunc(Number(document.getElementById('byte-len').value));
+      var count = Math.trunc(Number(document.getElementById('count').value));
+      if (!isFinite(n) || n < 1 || n > 65536) {
+        setErr(t('errorBytes', 'Enter a byte length between 1 and 65536.'));
+        return;
+      }
+      if (!isFinite(count) || count < 1 || count > 100) {
+        setErr(t('errorCount', 'Enter a count between 1 and 100.'));
+        return;
+      }
+      var fmt = document.getElementById('format').value;
+      var lines = [];
+      for (var i = 0; i < count; i++) {
+        lines.push(formatBytes(randomBytes(n), fmt));
+      }
+      var sep = document.getElementById('opt-sep').checked ? '\n' : ' ';
+      document.getElementById('output').textContent = lines.join(sep);
+      updateEquiv();
+    }
+
+    function copyOut() {
+      var text = document.getElementById('output').textContent;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copied', 'Copied'));
+      }).catch(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copyFailed', 'Copy failed'));
+      });
+    }
+
+    function clearOut() {
+      document.getElementById('output').textContent = '';
+      setErr('');
+    }
+
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        var pair = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(function (r) { return r.json(); }),
+          fetch('/locales/' + lang + '/randomhex.json').then(function (r) { return r.json(); })
+        ]);
+        return Object.assign({}, pair[0], pair[1]);
+      },
+      applyLabels(tr) {
+        OTB.setTranslations(tr);
+        var h1 = document.getElementById('page-title');
+        if (h1 && tr.randomhex) h1.textContent = tr.randomhex;
+        var map = {
+          'label-bytes': tr.labelBytes,
+          'label-count': tr.labelCount,
+          'label-format': tr.labelFormat,
+          'opt-hex': tr.optHex,
+          'opt-hexupper': tr.optHexUpper,
+          'opt-base64': tr.optBase64,
+          'opt-base64url': tr.optBase64Url,
+          'label-sep': tr.labelSep,
+          'btn-gen': tr.generate,
+          'btn-copy': tr.copy,
+          'btn-clear': tr.clear,
+          'hint': tr.hint
+        };
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && map[id]) el.textContent = map[id];
+        });
+        updateEquiv();
+      },
+      async onReady() {
+        ['byte-len', 'format', 'count'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', updateEquiv);
+          document.getElementById(id).addEventListener('change', updateEquiv);
+        });
+        generate();
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

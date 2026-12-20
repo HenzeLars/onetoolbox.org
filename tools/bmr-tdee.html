@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Estimate BMR with Mifflin–St Jeor and TDEE from activity level in your browser. Metric or imperial units. Lifestyle estimate only—not medical advice. Private on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/bmr-tdee">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/bmr-tdee">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/bmr-tdee">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/bmr-tdee">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/bmr-tdee">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/bmr-tdee">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/bmr-tdee">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/bmr-tdee">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="BMR & TDEE Calculator · OneToolBox">
+  <meta property="og:description" content="Estimate BMR with Mifflin–St Jeor and TDEE from activity level in your browser. Metric or imperial units. Lifestyle estimate only—not medical advice. Private on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/bmr-tdee">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BMR & TDEE Calculator · OneToolBox">
+  <meta name="twitter:description" content="Estimate BMR with Mifflin–St Jeor and TDEE from activity level in your browser. Metric or imperial units. Lifestyle estimate only—not medical advice. Private on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "BMR & TDEE Calculator", "url": "https://onetoolbox.org/bmr-tdee", "description": "Estimate BMR (Mifflin–St Jeor) and TDEE from activity level. Browser-only. Not medical advice.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  
+  <title>BMR & TDEE Calculator – OneToolBox</title>
+  <style>
+
+select, button, input[type="number"], input[type="text"], textarea {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); color: var(--text); font-size: 0.95rem;
+}
+button { cursor: pointer; }
+button:hover { background: var(--primary); color: white; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.button-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
+.field { margin-bottom: 12px; }
+.field-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+.result-box {
+  margin-top: 14px; padding: 14px 16px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--bg); font-size: 0.95rem; line-height: 1.5;
+  white-space: pre-wrap; word-break: break-word; min-height: 3em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.hint { font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; }
+.error { color: #dc2626; font-size: 0.9rem; min-height: 1.2em; margin: 8px 0; }
+html.dark .error, body.dark .error { color: #f87171; }
+.disclaimer {
+  margin: 0 0 14px; padding: 12px 14px; border-radius: 8px;
+  border: 1px solid color-mix(in srgb, #d97706 45%, var(--border));
+  background: color-mix(in srgb, #d97706 12%, var(--surface));
+  font-size: 0.9rem; line-height: 1.45; font-weight: 600;
+}
+.band {
+  display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 700;
+}
+.band-ok { background: color-mix(in srgb, #16a34a 25%, var(--surface)); }
+.band-warn { background: color-mix(in srgb, #d97706 30%, var(--surface)); }
+.band-alert { background: color-mix(in srgb, #dc2626 25%, var(--surface)); }
+textarea.mono {
+  width: 100%; min-height: 180px; box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem;
+  resize: vertical;
+}
+.checks label { display: flex; align-items: center; gap: 8px; margin: 6px 0; cursor: pointer; font-size: 0.92rem; }
+
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+        <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+  <div class="page-wrap">
+    <div class="tool-heading">
+      <h1 id="page-title">BMR & TDEE Calculator</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+    <div class="tool-section">
+
+      <p class="disclaimer" id="disclaimer">Not medical advice — for rough orientation only. Talk to a qualified professional about health decisions.</p>
+      <div class="checks">
+        <label><input type="radio" name="unit" id="unit-metric" value="metric" checked> <span id="label-metric">Metric (kg, cm)</span></label>
+        <label><input type="radio" name="unit" id="unit-imperial" value="imperial"> <span id="label-imperial">Imperial (lb, in)</span></label>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" id="label-sex" for="sex">Sex</label>
+          <select id="sex"><option value="male" id="opt-male">Male</option><option value="female" id="opt-female">Female</option></select>
+        </div>
+        <div class="field">
+          <label class="field-label" id="label-age" for="age">Age (years)</label>
+          <input type="number" id="age" min="1" max="120" value="30" step="1">
+        </div>
+        <div class="field">
+          <label class="field-label" id="label-weight" for="weight">Weight</label>
+          <input type="number" id="weight" min="1" step="any" value="70">
+        </div>
+        <div class="field">
+          <label class="field-label" id="label-height" for="height">Height</label>
+          <input type="number" id="height" min="1" step="any" value="175">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" id="label-activity" for="activity">Activity level</label>
+        <select id="activity">
+          <option value="1.2" id="act-1">Sedentary (little or no exercise)</option>
+          <option value="1.375" id="act-2">Light (1–3 days/week)</option>
+          <option value="1.55" id="act-3" selected>Moderate (3–5 days/week)</option>
+          <option value="1.725" id="act-4">Active (6–7 days/week)</option>
+          <option value="1.9" id="act-5">Very active (hard exercise / physical job)</option>
+        </select>
+      </div>
+      <div class="button-row">
+        <button type="button" class="primary" id="btn-calc" onclick="runBmr()">Calculate</button>
+        <button type="button" id="btn-copy" onclick="copyOut()">Copy</button>
+      </div>
+      <p class="error" id="err" role="status"></p>
+      <div class="result-box" id="output" aria-live="polite"></div>
+      <p class="hint" id="hint"></p>
+      <p class="disclaimer" id="disclaimer-bottom">Not medical advice — for rough orientation only. Talk to a qualified professional about health decisions.</p>
+
+    </div>
+
+    <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/bmi-calculator" data-related-slug="bmi-calculator">BMI Calculator</a></li>
+        <li><a href="/ideal-weight" data-related-slug="ideal-weight">Ideal Weight</a></li>
+        <li><a href="/water-intake" data-related-slug="water-intake">Water Intake</a></li>
+      </ul>
+    </nav>
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About BMR & TDEE</h2>
+      <p id="about-intro">Basal Metabolic Rate (BMR) estimates calories at rest; TDEE multiplies BMR by an activity factor. Mifflin–St Jeor is a common adult formula. Values are rough lifestyle estimates only.</p>
+      <h3 id="about-features-title">Features</h3>
+      <ul id="about-features">
+        <li>Mifflin–St Jeor BMR</li>
+        <li>Activity multipliers for TDEE</li>
+        <li>Metric and imperial units</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">All math runs locally. Not medical or nutrition advice.</p>
+    </section>
+    <footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+  <script>
+    window.OTB_MANUAL_BOOT = true;
+
+    function t(k, fb) {
+      var tr = (window.OTB && OTB.getTranslations && OTB.getTranslations()) || {};
+      return tr[k] || fb || k;
+    }
+    function setErr(m) { var e = document.getElementById('err'); if (e) e.textContent = m || ''; }
+    function num(id) {
+      var v = Number(document.getElementById(id).value);
+      return isFinite(v) ? v : NaN;
+    }
+    function copyOut() {
+      var text = document.getElementById('output').textContent;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copied', 'Copied'));
+      }).catch(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copyFailed', 'Copy failed'));
+      });
+    }
+
+    function isMetric() { return document.getElementById('unit-metric').checked; }
+    function runBmr() {
+      setErr('');
+      var age = num('age'), w = num('weight'), h = num('height');
+      if (!(age > 0) || !(w > 0) || !(h > 0)) {
+        setErr(t('errorValues', 'Enter valid age, weight and height.'));
+        return;
+      }
+      var kg = w, cm = h;
+      if (!isMetric()) { kg = w * 0.45359237; cm = h * 2.54; }
+      var male = document.getElementById('sex').value === 'male';
+      // Mifflin–St Jeor
+      var bmr = 10 * kg + 6.25 * cm - 5 * age + (male ? 5 : -161);
+      var factor = Number(document.getElementById('activity').value) || 1.2;
+      var tdee = bmr * factor;
+      var lines = [];
+      lines.push(t('resultBmr', 'BMR (Mifflin–St Jeor)') + ': ' + Math.round(bmr) + ' ' + t('unitKcal', 'kcal/day'));
+      lines.push(t('resultTdee', 'Estimated TDEE') + ': ' + Math.round(tdee) + ' ' + t('unitKcal', 'kcal/day'));
+      lines.push(t('resultNote', 'Lifestyle estimate only. Needs vary widely.'));
+      document.getElementById('output').textContent = lines.join('\n');
+    }
+    function applyDisc(tr) {
+      var d = tr.disclaimer || '';
+      ['disclaimer', 'disclaimer-bottom'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && d) el.textContent = d;
+      });
+    }
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        var x = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(function (r) { return r.json(); }),
+          fetch('/locales/' + lang + '/bmrtdee.json').then(function (r) { return r.json(); })
+        ]);
+        return Object.assign({}, x[0], x[1]);
+      },
+      applyLabels(tr) {
+        OTB.setTranslations(tr);
+        applyDisc(tr);
+        var h1 = document.getElementById('page-title');
+        if (h1 && tr.bmrtdee) h1.textContent = tr.bmrtdee;
+        var map = {
+          'label-metric': tr.labelMetric, 'label-imperial': tr.labelImperial,
+          'label-sex': tr.labelSex, 'opt-male': tr.optMale, 'opt-female': tr.optFemale,
+          'label-age': tr.labelAge, 'label-weight': tr.labelWeight, 'label-height': tr.labelHeight,
+          'label-activity': tr.labelActivity,
+          'act-1': tr.act1, 'act-2': tr.act2, 'act-3': tr.act3, 'act-4': tr.act4, 'act-5': tr.act5,
+          'btn-calc': tr.calculate, 'btn-copy': tr.copy, 'hint': tr.hint
+        };
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && map[id]) el.textContent = map[id];
+        });
+      },
+      async onReady() {}
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

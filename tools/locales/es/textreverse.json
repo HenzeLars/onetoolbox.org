@@ -1,0 +1,14 @@
+{
+  "reverse": "Invertir texto",
+  "textreverse": "Invertir texto",
+  "reverseChars": "Invertir caracteres",
+  "reverseWords": "Invertir palabras",
+  "aboutHeading": "Sobre el inversor de texto",
+  "aboutIntro": "Invierte una cadena carácter a carácter o el orden de las palabras. Útil para pruebas rápidas o texto creativo.",
+  "aboutFeaturesTitle": "Qué incluye",
+  "aboutFeature1": "Invertir por caracteres o por palabras",
+  "aboutFeature2": "Resultado al instante",
+  "aboutFeature3": "Copiar el resultado",
+  "aboutPrivacy": "Todo ocurre en el navegador. Tu texto no se sube para procesarlo.",
+  "metaDescription": "Inversor de texto gratis: caracteres o palabras enteras al instante. Privado y local, sin subidas ni registro. Útil para pruebas y ediciones rápidas en OneToolBox."
+}

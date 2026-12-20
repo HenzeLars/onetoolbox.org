@@ -1,0 +1,22 @@
+[
+  {
+    "id": "generators",
+    "order": 1
+  },
+  {
+    "id": "games",
+    "order": 2
+  },
+  {
+    "id": "devtools",
+    "order": 3
+  },
+  {
+    "id": "calculators",
+    "order": 4
+  },
+  {
+    "id": "text",
+    "order": 5
+  }
+]

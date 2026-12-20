@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Free QR code generator in your browser. Encode URLs, Wi‑Fi, text or contacts as PNG or SVG—private, client-side, no signup. Size, error correction and colors on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/qr-code-generator">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/qr-code-generator">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/qr-code-generator">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/qr-code-generator">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/qr-code-generator">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/qr-code-generator">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/qr-code-generator">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/qr-code-generator">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="QR Code Generator · OneToolBox">
+  <meta property="og:description" content="Free QR code generator in your browser. Encode URLs, Wi‑Fi, text or contacts as PNG or SVG—private, client-side, no signup. Size, error correction and colors on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/qr-code-generator">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QR Code Generator · OneToolBox">
+  <meta name="twitter:description" content="Free QR code generator in your browser. Encode URLs, Wi‑Fi, text or contacts as PNG or SVG—private, client-side, no signup. Size, error correction and colors on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Generator","url":"https://onetoolbox.org/qr-code-generator","description":"Free private QR code generator in your browser. PNG and SVG, size and error correction — client-side only.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isAccessibleForFree":true}</script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  <script src="/js/vendor/qrcode-generator.min.js" defer></script>
+  <title>QR Code Generator – OneToolBox</title>
+  <style>
+select, button, input[type="number"], input[type="text"], input[type="color"], textarea {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); color: var(--text); font-size: 0.95rem;
+}
+button { cursor: pointer; }
+button:hover { background: var(--primary); color: white; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button:disabled:hover { background: var(--surface); color: var(--text); }
+.options { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin-bottom: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 120px; }
+.field label { font-size: 0.85rem; color: var(--text-muted); }
+.field.grow { flex: 1 1 280px; min-width: 220px; }
+textarea#qr-text {
+  width: 100%; min-height: 110px; padding: 14px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 0.95rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  resize: vertical; background: var(--bg); color: var(--text);
+}
+.button-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.tool-desc { color: var(--text-muted); font-size: 0.95rem; margin: 0 0 16px; line-height: 1.5; }
+.preview-wrap {
+  margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+  min-height: 200px;
+}
+#qr-preview {
+  display: flex; align-items: center; justify-content: center; max-width: 100%;
+}
+#qr-preview canvas, #qr-preview img, #qr-preview svg {
+  max-width: min(100%, 420px); height: auto; border-radius: 4px;
+}
+.color-row { display: flex; align-items: center; gap: 8px; }
+.color-row input[type="color"] { width: 44px; height: 36px; padding: 2px; cursor: pointer; }
+.status { font-size: 0.9rem; color: var(--text-muted); min-height: 1.3em; text-align: center; }
+.status.error { color: #c0392b; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+.presets button.preset {
+  font-size: 0.85rem; padding: 6px 10px; background: var(--bg);
+}
+.hint { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+.wifi-builder {
+  display: none; margin: 12px 0 16px; padding: 14px 16px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--bg); gap: 12px; flex-wrap: wrap; align-items: flex-end;
+}
+.wifi-builder.open { display: flex; }
+.wifi-builder .field { min-width: 140px; }
+.wifi-builder .field.wide { flex: 1 1 180px; }
+.wifi-builder .checks { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; }
+.wifi-builder .checks label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem; }
+.ecc-help {
+  font-size: 0.85rem; color: var(--text-muted); line-height: 1.45; margin: -4px 0 14px;
+  max-width: 52rem;
+}
+.mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.mode-tabs button.mode {
+  font-size: 0.85rem; padding: 6px 12px; background: var(--bg);
+}
+.mode-tabs button.mode.active {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+    <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="tool-heading">
+      <h1 id="page-title">QR Code Generator</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+    <div class="tool-section">
+      <p class="tool-desc" id="tool-description">Create QR codes entirely in your browser — nothing is uploaded.</p>
+
+      <div class="mode-tabs" id="mode-tabs" role="tablist">
+        <button type="button" class="mode active" data-mode="text" id="mode-text">Text / URL</button>
+        <button type="button" class="mode" data-mode="wifi" id="mode-wifi">Wi‑Fi</button>
+        <button type="button" class="mode" data-mode="email" id="mode-email">Email</button>
+        <button type="button" class="mode" data-mode="tel" id="mode-tel">Phone</button>
+      </div>
+
+      <div id="wifi-builder" class="wifi-builder" aria-label="Wi-Fi settings">
+        <div class="field">
+          <label id="label-wifi-auth" for="wifi-auth">Security</label>
+          <select id="wifi-auth">
+            <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+            <option value="WEP">WEP (legacy)</option>
+            <option value="nopass">Open (no password)</option>
+          </select>
+        </div>
+        <div class="field wide">
+          <label id="label-wifi-ssid" for="wifi-ssid">Network name (SSID)</label>
+          <input type="text" id="wifi-ssid" autocomplete="off" spellcheck="false" placeholder="MyNetwork">
+        </div>
+        <div class="field wide">
+          <label id="label-wifi-pass" for="wifi-pass">Password</label>
+          <input type="text" id="wifi-pass" autocomplete="off" spellcheck="false" placeholder="••••••••">
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="wifi-hidden"> <span id="label-wifi-hidden">Hidden network</span></label>
+        </div>
+        <p class="hint" id="wifi-hint" style="flex:1 1 100%;margin:0;"></p>
+      </div>
+
+      <div class="field grow" style="margin-bottom:12px;">
+        <label id="label-text" for="qr-text">Content</label>
+        <textarea id="qr-text" spellcheck="false" placeholder="https://onetoolbox.org"></textarea>
+        <p class="hint" id="content-hint"></p>
+      </div>
+
+      <div class="options">
+        <div class="field">
+          <label id="label-ecc" for="qr-ecc">Error correction</label>
+          <select id="qr-ecc">
+            <option value="L">L (~7%)</option>
+            <option value="M" selected>M (~15%)</option>
+            <option value="Q">Q (~25%)</option>
+            <option value="H">H (~30%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label id="label-size" for="qr-size">Module size (px)</label>
+          <input type="number" id="qr-size" min="2" max="20" value="8">
+        </div>
+        <div class="field">
+          <label id="label-margin" for="qr-margin">Quiet zone</label>
+          <input type="number" id="qr-margin" min="0" max="16" value="4">
+        </div>
+        <div class="field">
+          <label id="label-fg" for="qr-fg">Foreground</label>
+          <div class="color-row">
+            <input type="color" id="qr-fg" value="#000000" aria-label="Foreground">
+          </div>
+        </div>
+        <div class="field">
+          <label id="label-bg" for="qr-bg">Background</label>
+          <div class="color-row">
+            <input type="color" id="qr-bg" value="#ffffff" aria-label="Background">
+          </div>
+        </div>
+      </div>
+      <p class="ecc-help" id="ecc-help"></p>
+
+      <div class="button-row">
+        <button type="button" id="btn-generate" onclick="generate()">Generate</button>
+        <button type="button" id="btn-png" onclick="downloadPng()" disabled>Download PNG</button>
+        <button type="button" id="btn-svg" onclick="downloadSvg()" disabled>Download SVG</button>
+        <button type="button" id="btn-clear" onclick="clearAll()">Clear</button>
+      </div>
+
+      <div class="preview-wrap">
+        <div id="qr-preview" aria-live="polite"></div>
+        <p class="status" id="qr-status"></p>
+      </div>
+    </div>
+
+    <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/uuid-generator" data-related-slug="uuid-generator">UUID Generator</a></li>
+        <li><a href="/password-generator" data-related-slug="password-generator">Password Generator</a></li>
+        <li><a href="/random-hex" data-related-slug="random-hex">Random Hex Generator</a></li>
+        <li><a href="/base64" data-related-slug="base64">Base64</a></li>
+      </ul>
+    </nav>
+
+    <section class="tool-faq" id="tool-faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <details class="faq-item">
+        <summary>Which error correction level should I use?</summary>
+        <p class="faq-a">Start with M for most links and Wi‑Fi codes. Use H if the code will be small, printed roughly, partially covered, or if you plan to put a logo on top later. Higher levels make denser codes that need more space or a larger print.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I put a logo in the middle of the QR code?</summary>
+        <p class="faq-a">Not in this tool yet. Logos work by covering the center and relying on high error correction (often H) so scanners still recover the data. Doing that well needs careful sizing and contrast checks—possible as a later feature, but easy to get wrong.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is the Wi‑Fi password uploaded?</summary>
+        <p class="faq-a">No. The WIFI: string is built and encoded only in your browser. Anyone who scans the finished code can still read the network password, so treat printed guest Wi‑Fi codes like sharing the password on paper.</p>
+      </details>
+    </section>
+
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this QR code generator</h2>
+      <p id="about-intro">Encode links, plain text, Wi‑Fi join strings, email, or phone numbers into a scannable QR code. Useful for print materials, slides, packaging, guest Wi‑Fi, and sharing without typing long URLs. Everything is built with a local library—no paste content is sent to OneToolBox to create the image.</p>
+      <h3 id="about-features-title">What you get</h3>
+      <ul id="about-features">
+        <li>PNG and SVG export with module size, quiet zone, and colors</li>
+        <li>Error correction L/M/Q/H with guidance for print vs. on-screen use</li>
+        <li>Wi‑Fi builder (WPA/WPA2/WPA3, WEP, open, hidden SSID) plus free-text payload</li>
+        <li>URL, email (mailto), and phone (tel) shortcuts</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">Encoding runs only in your browser. Your text and Wi‑Fi fields never leave this device to generate the code. A scanned Wi‑Fi code still reveals the password to whoever points a camera at it.</p>
+    </section>
+
+    <footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script>
+    window.OTB_MANUAL_BOOT = true;
+
+    var lastSvg = '';
+    var lastCanvas = null;
+
+    function tMsg(key, fallback) {
+      try {
+        var t = OTB.getTranslations() || {};
+        return t[key] || fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function setStatus(msg, isError) {
+      var el = document.getElementById('qr-status');
+      if (!el) return;
+      el.textContent = msg || '';
+      el.classList.toggle('error', !!isError);
+    }
+
+    function clamp(n, min, max, def) {
+      n = parseInt(n, 10);
+      if (!Number.isFinite(n)) n = def;
+      if (n < min) n = min;
+      if (n > max) n = max;
+      return n;
+    }
+
+    function buildQr(text, ecc) {
+      if (typeof qrcode !== 'function') {
+        throw new Error('lib');
+      }
+      var qr = qrcode(0, ecc || 'M');
+      qr.addData(text, 'Byte');
+      qr.make();
+      return qr;
+    }
+
+    function renderToCanvas(qr, cell, margin, fg, bg) {
+      var count = qr.getModuleCount();
+      var size = (count + margin * 2) * cell;
+      var canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = fg;
+      for (var r = 0; r < count; r++) {
+        for (var c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect((c + margin) * cell, (r + margin) * cell, cell, cell);
+          }
+        }
+      }
+      return canvas;
+    }
+
+    function renderSvgString(qr, cell, margin, fg, bg) {
+      var count = qr.getModuleCount();
+      var size = (count + margin * 2) * cell;
+      var parts = [];
+      parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges">');
+      parts.push('<rect width="100%" height="100%" fill="' + bg + '"/>');
+      parts.push('<path fill="' + fg + '" d="');
+      for (var r = 0; r < count; r++) {
+        for (var c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            var x = (c + margin) * cell;
+            var y = (r + margin) * cell;
+            parts.push('M' + x + ',' + y + 'h' + cell + 'v' + cell + 'h-' + cell + 'z');
+          }
+        }
+      }
+      parts.push('"/></svg>');
+      return parts.join('');
+    }
+
+    function setDownloadEnabled(on) {
+      document.getElementById('btn-png').disabled = !on;
+      document.getElementById('btn-svg').disabled = !on;
+    }
+
+    function generate() {
+      var text = (document.getElementById('qr-text').value || '').trim();
+      var preview = document.getElementById('qr-preview');
+      lastSvg = '';
+      lastCanvas = null;
+      preview.innerHTML = '';
+      setDownloadEnabled(false);
+
+      if (!text) {
+        setStatus(tMsg('emptyError', 'Enter some text or a URL first.'), true);
+        return;
+      }
+      if (text.length > 2000) {
+        setStatus(tMsg('tooLong', 'Content is too long for a reliable QR code (max ~2000 characters).'), true);
+        return;
+      }
+
+      var ecc = document.getElementById('qr-ecc').value || 'M';
+      var cell = clamp(document.getElementById('qr-size').value, 2, 20, 8);
+      var margin = clamp(document.getElementById('qr-margin').value, 0, 16, 4);
+      document.getElementById('qr-size').value = cell;
+      document.getElementById('qr-margin').value = margin;
+      var fg = document.getElementById('qr-fg').value || '#000000';
+      var bg = document.getElementById('qr-bg').value || '#ffffff';
+
+      try {
+        var qr = buildQr(text, ecc);
+        lastCanvas = renderToCanvas(qr, cell, margin, fg, bg);
+        lastSvg = renderSvgString(qr, cell, margin, fg, bg);
+        preview.appendChild(lastCanvas);
+        setDownloadEnabled(true);
+        setStatus(
+          tMsg('readyStatus', 'Ready — download PNG or SVG. Modules: ') + qr.getModuleCount() + '×' + qr.getModuleCount(),
+          false
+        );
+      } catch (e) {
+        setStatus(tMsg('genError', 'Could not generate QR code. Try shorter text or a lower error-correction level.'), true);
+      }
+    }
+
+    function downloadPng() {
+      if (!lastCanvas) return;
+      lastCanvas.toBlob(function (blob) {
+        if (!blob) return;
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'qrcode.png';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      }, 'image/png');
+    }
+
+    function downloadSvg() {
+      if (!lastSvg) return;
+      var blob = new Blob([lastSvg], { type: 'image/svg+xml;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'qrcode.svg';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    }
+
+    function clearAll() {
+      document.getElementById('qr-text').value = '';
+      document.getElementById('qr-preview').innerHTML = '';
+      lastSvg = '';
+      lastCanvas = null;
+      setDownloadEnabled(false);
+      setStatus('');
+      document.getElementById('content-hint').textContent = '';
+      document.getElementById('wifi-ssid').value = '';
+      document.getElementById('wifi-pass').value = '';
+      document.getElementById('wifi-hidden').checked = false;
+      document.getElementById('wifi-auth').value = 'WPA';
+      setMode('text', false);
+    }
+
+    /** Escape special chars in WIFI: payload (\\, ;, ,, ", :) */
+    function wifiEscape(s) {
+      return String(s || '').replace(/([\\;,:"])/g, '\\$1');
+    }
+
+    function buildWifiString() {
+      var auth = document.getElementById('wifi-auth').value || 'WPA';
+      var ssid = document.getElementById('wifi-ssid').value || '';
+      var pass = document.getElementById('wifi-pass').value || '';
+      var hidden = document.getElementById('wifi-hidden').checked;
+      var parts = ['WIFI:T:' + auth, 'S:' + wifiEscape(ssid)];
+      if (auth !== 'nopass') {
+        parts.push('P:' + wifiEscape(pass));
+      } else {
+        parts.push('P:');
+      }
+      if (hidden) parts.push('H:true');
+      return parts.join(';') + ';;';
+    }
+
+    function syncWifiToText(doGenerate) {
+      if (currentMode !== 'wifi') return;
+      var ta = document.getElementById('qr-text');
+      ta.value = buildWifiString();
+      if (doGenerate !== false) generate();
+    }
+
+    function updateWifiPassState() {
+      var auth = document.getElementById('wifi-auth').value;
+      var pass = document.getElementById('wifi-pass');
+      var open = auth === 'nopass';
+      pass.disabled = open;
+      if (open) pass.value = '';
+    }
+
+    var currentMode = 'text';
+
+    function setMode(mode, fillSample) {
+      currentMode = mode || 'text';
+      document.querySelectorAll('#mode-tabs .mode').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-mode') === currentMode);
+      });
+      var wb = document.getElementById('wifi-builder');
+      if (wb) wb.classList.toggle('open', currentMode === 'wifi');
+      var ta = document.getElementById('qr-text');
+      var hint = document.getElementById('content-hint');
+      var wh = document.getElementById('wifi-hint');
+      if (wh) wh.textContent = tMsg('hintWifiBuilder', 'Fields build a standard WIFI: string. You can still edit the text box below.');
+
+      if (fillSample === false) {
+        if (currentMode === 'wifi') syncWifiToText(false);
+        return;
+      }
+
+      if (currentMode === 'text') {
+        if (!ta.value || ta.value.indexOf('WIFI:') === 0 || ta.value.indexOf('mailto:') === 0 || ta.value.indexOf('tel:') === 0) {
+          ta.value = 'https://onetoolbox.org';
+        }
+        hint.textContent = tMsg('hintUrl', 'Any https:// or http:// link works. Plain text is fine too.');
+        generate();
+      } else if (currentMode === 'wifi') {
+        if (!document.getElementById('wifi-ssid').value) {
+          document.getElementById('wifi-ssid').value = 'GuestWiFi';
+          document.getElementById('wifi-pass').value = 'change-me';
+          document.getElementById('wifi-auth').value = 'WPA';
+        }
+        updateWifiPassState();
+        hint.textContent = tMsg('hintWifi', 'Uses the common WIFI:T:…;S:…;P:…;; format most phone cameras understand.');
+        syncWifiToText(true);
+      } else if (currentMode === 'email') {
+        ta.value = 'mailto:hello@example.com?subject=Hello';
+        hint.textContent = tMsg('hintEmail', 'mailto: opens the default mail app when scanned.');
+        generate();
+      } else if (currentMode === 'tel') {
+        ta.value = 'tel:+491234567890';
+        hint.textContent = tMsg('hintTel', 'tel:+countrycode… prompts a call on phones.');
+        generate();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('#mode-tabs .mode').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setMode(btn.getAttribute('data-mode'), true);
+        });
+      });
+      ['wifi-auth', 'wifi-ssid', 'wifi-pass', 'wifi-hidden'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var ev = id === 'wifi-ssid' || id === 'wifi-pass' ? 'input' : 'change';
+        el.addEventListener(ev, function () {
+          if (id === 'wifi-auth') updateWifiPassState();
+          syncWifiToText(true);
+        });
+      });
+      // free-text edits leave wifi mode fields alone but still regenerate on blur optional
+      var ta = document.getElementById('qr-text');
+      if (ta) {
+        var tmr;
+        ta.addEventListener('input', function () {
+          clearTimeout(tmr);
+          tmr = setTimeout(function () {
+            if ((ta.value || '').trim()) generate();
+          }, 280);
+        });
+      }
+      ['qr-ecc', 'qr-size', 'qr-margin', 'qr-fg', 'qr-bg'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('change', function () {
+          if ((document.getElementById('qr-text').value || '').trim()) generate();
+        });
+      });
+    });
+
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        const [common, tool] = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(r => r.json()),
+          fetch('/locales/' + lang + '/qrcode.json').then(r => r.json())
+        ]);
+        return Object.assign({}, common, tool);
+      },
+      applyLabels(t) {
+        OTB.setTranslations(t);
+
+        if (t.qrcode) {
+          const el = document.getElementById('page-title');
+          if (el) el.textContent = t.qrcode;
+          document.title = t.qrcode + ' - ' + (t.pageTitle || 'OneToolBox');
+        }
+        if (t.description) {
+          const d = document.getElementById('tool-description');
+          if (d) d.textContent = t.description;
+        }
+        if (t.contentLabel) document.getElementById('label-text').textContent = t.contentLabel;
+        if (t.eccLabel) document.getElementById('label-ecc').textContent = t.eccLabel;
+        if (t.sizeLabel) document.getElementById('label-size').textContent = t.sizeLabel;
+        if (t.marginLabel) document.getElementById('label-margin').textContent = t.marginLabel;
+        if (t.fgLabel) document.getElementById('label-fg').textContent = t.fgLabel;
+        if (t.bgLabel) document.getElementById('label-bg').textContent = t.bgLabel;
+        if (t.generate) document.getElementById('btn-generate').textContent = t.generate;
+        if (t.downloadPng) document.getElementById('btn-png').textContent = t.downloadPng;
+        if (t.downloadSvg) document.getElementById('btn-svg').textContent = t.downloadSvg;
+        if (t.clear) document.getElementById('btn-clear').textContent = t.clear;
+        if (t.modeText) document.getElementById('mode-text').textContent = t.modeText;
+        if (t.modeWifi) document.getElementById('mode-wifi').textContent = t.modeWifi;
+        if (t.modeEmail) document.getElementById('mode-email').textContent = t.modeEmail;
+        if (t.modeTel) document.getElementById('mode-tel').textContent = t.modeTel;
+        if (t.wifiAuthLabel) document.getElementById('label-wifi-auth').textContent = t.wifiAuthLabel;
+        if (t.wifiSsidLabel) document.getElementById('label-wifi-ssid').textContent = t.wifiSsidLabel;
+        if (t.wifiPassLabel) document.getElementById('label-wifi-pass').textContent = t.wifiPassLabel;
+        if (t.wifiHiddenLabel) document.getElementById('label-wifi-hidden').textContent = t.wifiHiddenLabel;
+        var auth = document.getElementById('wifi-auth');
+        if (auth && t.wifiAuthWpa) {
+          auth.options[0].textContent = t.wifiAuthWpa;
+          auth.options[1].textContent = t.wifiAuthWep || 'WEP (legacy)';
+          auth.options[2].textContent = t.wifiAuthOpen || 'Open (no password)';
+        }
+        var eccHelp = document.getElementById('ecc-help');
+        if (eccHelp && t.eccHelp) eccHelp.textContent = t.eccHelp;
+        var ph = document.getElementById('qr-text');
+        if (ph && t.placeholder) ph.placeholder = t.placeholder;
+      },
+      async onReady(t) {
+        var ta = document.getElementById('qr-text');
+        if (ta && !ta.value) ta.value = 'https://onetoolbox.org';
+        var eccHelp = document.getElementById('ecc-help');
+        if (eccHelp && t.eccHelp) eccHelp.textContent = t.eccHelp;
+        function go() {
+          if (typeof qrcode === 'function') generate();
+          else setStatus(tMsg('libError', 'QR library failed to load.'), true);
+        }
+        if (typeof qrcode === 'function') go();
+        else setTimeout(go, 50);
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

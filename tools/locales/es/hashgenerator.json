@@ -1,0 +1,21 @@
+{
+  "hashgenerator": "Generador de hash",
+  "labelInput": "Entrada",
+  "placeholder": "Texto a hashear…",
+  "hash": "Hashear",
+  "clear": "Borrar",
+  "copy": "Copiar",
+  "copyAll": "Copiar todo",
+  "copied": "¡Copiado!",
+  "copyFailed": "Error al copiar",
+  "md5Note": "MD5 omitido a propósito (no Web Crypto; débil). Usa SHA-256+.",
+  "errorHash": "Error al hashear.",
+  "aboutHeading": "Sobre el generador de hash",
+  "aboutIntro": "SHA-1 a SHA-512 con Web Crypto. Para checksums — no un diseño completo de contraseñas.",
+  "aboutFeaturesTitle": "Qué incluye",
+  "aboutFeature1": "Familia SHA en hex",
+  "aboutFeature2": "Actualización al escribir",
+  "aboutFeature3": "Copiar uno o todos",
+  "aboutPrivacy": "Cálculo local. Prefiere SHA-256+.",
+  "metaDescription": "Generador de hash SHA-1/256/384/512 gratis en el navegador con Web Crypto. Hash privado sin subidas—checksums y huellas digitales en OneToolBox. Privado y local."
+}

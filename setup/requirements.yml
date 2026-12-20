@@ -1,0 +1,5 @@
+---
+# ansible-galaxy collection install -r setup/requirements.yml
+collections:
+  - name: ansible.posix
+  - name: community.docker

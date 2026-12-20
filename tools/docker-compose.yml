@@ -1,0 +1,104 @@
+# Production: static site (nginx) + Umami (Postgres)
+#
+# Dashboard: https://visitors.onetoolbox.org  (Umami login only — no nginx Basic Auth)
+# DNS: A/CNAME visitors → same origin (Cloudflare proxied), cert must cover the name
+#
+# Multi-site: same nginx also serves https://mini-racer.org from ~/mini-racer
+# TLS: Let's Encrypt paths directly (no /opt/certs copy). Mount all of
+# /etc/letsencrypt so live/ → archive/ symlinks resolve inside the container.
+#
+# Server secrets: tools/.env (rsync-excluded)
+#   UMAMI_DB_PASSWORD=...
+#   UMAMI_APP_SECRET=...
+
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - .:/usr/share/nginx/html:ro
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      # Full LE tree (symlinks in live/ need archive/)
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      # Static Mini-Racer build (Ansible rsync → ~/mini-racer/)
+      - ${DEPLOY_HOME:?DEPLOY_HOME must be set — see .env.example}/mini-racer:/usr/share/nginx/mini-racer:ro
+    depends_on:
+      umami:
+        condition: service_healthy
+      mini-racer-scores:
+        condition: service_started
+    restart: unless-stopped
+
+  # Global Mini-Racer leaderboards (JSON files under volume)
+  mini-racer-scores:
+    build:
+      context: ${DEPLOY_HOME:?DEPLOY_HOME must be set — see .env.example}/mini-racer-server
+      dockerfile: Dockerfile
+    image: mini-racer-scores:local
+    environment:
+      PORT: "3091"
+      SCORES_DATA: /data
+      MAX_ROOM: "8"
+      MIN_START: "2"
+      LOBBY_GRACE_MS: "5000"
+    volumes:
+      - mini-racer-scores-data:/data
+    expose:
+      - "3091"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "-qO-",
+          "http://127.0.0.1:3091/health",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  umami:
+    image: ghcr.io/umami-software/umami:postgresql-latest
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD:-umami_change_me}@umami-db:5432/umami
+      APP_SECRET: ${UMAMI_APP_SECRET:-change_me_to_a_long_random_string}
+      # Root deploy on subdomain — no BASE_PATH (avoids Next.js slash/redirect hell)
+      DISABLE_TELEMETRY: "1"
+    depends_on:
+      umami-db:
+        condition: service_healthy
+    expose:
+      - "3000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/api/heartbeat || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 60s
+    restart: unless-stopped
+
+  umami-db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${UMAMI_DB_PASSWORD:-umami_change_me}
+    volumes:
+      - umami-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U umami -d umami"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  umami-db-data:
+  mini-racer-scores-data:

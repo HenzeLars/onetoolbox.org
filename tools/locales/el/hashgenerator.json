@@ -1,0 +1,21 @@
+{
+  "hashgenerator": "Γεννήτρια hash",
+  "labelInput": "Είσοδος",
+  "placeholder": "Κείμενο για hash…",
+  "hash": "Hash",
+  "clear": "Καθαρισμός",
+  "copy": "Αντιγραφή",
+  "copyAll": "Αντιγραφή όλων",
+  "copied": "Αντιγράφηκε!",
+  "copyFailed": "Αποτυχία αντιγραφής",
+  "md5Note": "Το MD5 παραλείπεται (όχι Web Crypto· αδύναμο). Προτιμήστε SHA-256+.",
+  "errorHash": "Αποτυχία hash.",
+  "aboutHeading": "Σχετικά με τη γεννήτρια hash",
+  "aboutIntro": "SHA-1 έως SHA-512 με Web Crypto για checksums.",
+  "aboutFeaturesTitle": "Δυνατότητες",
+  "aboutFeature1": "Οικογένεια SHA σε hex",
+  "aboutFeature2": "Ζωντανή ενημέρωση",
+  "aboutFeature3": "Αντιγραφή ενός ή όλων",
+  "aboutPrivacy": "Τοπικός υπολογισμός. Προτιμήστε SHA-256+.",
+  "metaDescription": "Δωρεάν γεννήτρια SHA-1/256/384/512 στο πρόγραμμα περιήγησης με Web Crypto. Ιδιωτικό hashing χωρίς αποστολή—checksums και fingerprints στο OneToolBox. Ιδιωτικό και τοπικό."
+}

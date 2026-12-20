@@ -1,0 +1,33 @@
+---
+# Creates a sudo-enabled user on the target host.
+# Fill in the vars below (or pass them via --extra-vars) before running.
+- name: Create user with SSH key and passwordless sudo
+  hosts: webservers
+  gather_facts: false
+  vars:
+    new_user: your-ssh-user
+    ssh_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI_REPLACE_WITH_YOUR_PUBLIC_KEY"
+
+  tasks:
+    - name: Create user
+      ansible.builtin.user:
+        name: "{{ new_user }}"
+        shell: /bin/bash
+        create_home: true
+        state: present
+
+    - name: Add SSH public key
+      ansible.posix.authorized_key:
+        user: "{{ new_user }}"
+        state: present
+        key: "{{ ssh_public_key }}"
+
+    - name: Allow passwordless sudo
+      ansible.builtin.lineinfile:
+        path: "/etc/sudoers.d/{{ new_user }}"
+        create: true
+        mode: "0440"
+        state: present
+        regexp: "^{{ new_user }}"
+        line: "{{ new_user }} ALL=(ALL) NOPASSWD:ALL"
+        validate: "visudo -cf %s"

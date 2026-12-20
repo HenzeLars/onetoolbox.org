@@ -1,0 +1,20 @@
+{
+  "uuidgenerator": "UUID 生成器",
+  "description": "在浏览器中完全本地生成 RFC 4122 第 4 版 UUID。",
+  "countLabel": "数量",
+  "uppercase": "大写",
+  "keepHyphens": "保留连字符",
+  "generate": "生成",
+  "copy": "复制",
+  "clear": "清空",
+  "copied": "已复制！",
+  "copyFailed": "复制失败",
+  "aboutHeading": "关于 UUID 生成器",
+  "aboutIntro": "生成 RFC 4122 第 4 版 UUID（GUID），用于应用、数据库、文件与测试数据。它们是唯一标识符，本身不是密码。",
+  "aboutFeaturesTitle": "功能",
+  "aboutFeature1": "批量生成，便于脚本与夹具数据",
+  "aboutFeature2": "可选大写、无连字符",
+  "aboutFeature3": "支持时使用 crypto.randomUUID",
+  "aboutPrivacy": "在本地设备生成，不会发送到 OneToolBox。",
+  "metaDescription": "OneToolBox 免费 UUID v4 生成器，支持批量生成与格式选项。完全在浏览器本地运行，无需注册或上传，适合开发、测试与唯一 ID 场景。"
+}

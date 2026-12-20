@@ -1,0 +1,75 @@
+---
+- name: Install certbot and Cloudflare DNS plugin
+  ansible.builtin.apt:
+    name:
+      - certbot
+      - python3-certbot-dns-cloudflare
+    state: present
+    update_cache: true
+
+- name: Create Cloudflare credentials directory
+  ansible.builtin.file:
+    path: /etc/letsencrypt
+    state: directory
+    mode: "0755"
+
+- name: Create Cloudflare API credentials file
+  ansible.builtin.copy:
+    dest: /etc/letsencrypt/cloudflare.ini
+    content: |
+      # Cloudflare API credentials for Certbot
+      dns_cloudflare_api_token = {{ cloudflare_api_token }}
+    mode: "0600"
+    owner: root
+    group: root
+
+- name: Deploy certbot hook (reload nginx; no /opt/certs copy)
+  ansible.builtin.copy:
+    src: copy-certs.sh
+    dest: /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh
+    mode: "0755"
+    owner: root
+    group: root
+
+- name: Remove obsolete copy-to-/opt/certs hook name if present
+  ansible.builtin.file:
+    path: /etc/letsencrypt/renewal-hooks/deploy/copy-certs.sh
+    state: absent
+
+- name: Obtain Let's Encrypt certificate for onetoolbox.org (apex + wildcard)
+  ansible.builtin.command:
+    cmd: >
+      certbot certonly
+      --dns-cloudflare
+      --dns-cloudflare-credentials /etc/letsencrypt/cloudflare.ini
+      --dns-cloudflare-propagation-seconds 20
+      -d onetoolbox.org
+      -d *.onetoolbox.org
+      --agree-tos
+      --non-interactive
+      --email {{ certbot_email | default('admin@onetoolbox.org') }}
+      --deploy-hook /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh
+  args:
+    creates: /etc/letsencrypt/live/onetoolbox.org/fullchain.pem
+
+- name: Obtain Let's Encrypt certificate for mini-racer.org
+  ansible.builtin.command:
+    cmd: >
+      certbot certonly
+      --dns-cloudflare
+      --dns-cloudflare-credentials /etc/letsencrypt/cloudflare.ini
+      --dns-cloudflare-propagation-seconds 30
+      -d mini-racer.org
+      -d www.mini-racer.org
+      --agree-tos
+      --non-interactive
+      --email {{ certbot_email | default('admin@onetoolbox.org') }}
+      --deploy-hook /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh
+  args:
+    creates: /etc/letsencrypt/live/mini-racer.org/fullchain.pem
+
+- name: Ensure certbot renewal timer is enabled
+  ansible.builtin.systemd:
+    name: certbot.timer
+    state: started
+    enabled: true

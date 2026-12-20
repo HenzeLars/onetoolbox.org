@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Compare two texts line by line in your browser with clear add/remove highlighting. Private diff tool with optional compact view—no upload, free on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/text-diff">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/text-diff">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/text-diff">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/text-diff">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/text-diff">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/text-diff">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/text-diff">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/text-diff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="Text Diff · OneToolBox">
+  <meta property="og:description" content="Compare two texts line by line in your browser with clear add/remove highlighting. Private diff tool with optional compact view—no upload, free on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/text-diff">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Text Diff · OneToolBox">
+  <meta name="twitter:description" content="Compare two texts line by line in your browser with clear add/remove highlighting. Private diff tool with optional compact view—no upload, free on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Text Diff", "url": "https://onetoolbox.org/text-diff", "description": "Compare two texts line by line in your browser. Simple private diff, no upload.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  <title>Text Diff – OneToolBox</title>
+  <style>
+
+select, button { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 0.95rem; }
+button { cursor: pointer; }
+button:hover { background: var(--primary); color: white; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+textarea { width: 100%; min-height: 160px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; resize: vertical; background: var(--bg); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.result { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; min-height: 80px; white-space: pre-wrap; margin-top: 12px; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; }
+.button-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+.field-label { display: block; font-size: 0.9rem; font-weight: 600; margin: 0 0 6px; color: var(--text-muted); }
+.hint { font-size: 0.9rem; color: var(--text-muted); margin: 8px 0 0; }
+.error { color: #dc2626; font-size: 0.9rem; margin-top: 8px; min-height: 1.2em; }
+.ok { color: #059669; font-size: 0.9rem; margin-top: 8px; min-height: 1.2em; }
+body.dark .error { color: #f87171; }
+body.dark .ok { color: #34d399; }
+.opts { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 10px; align-items: center; }
+.opts label { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer; }
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .diff-grid { grid-template-columns: 1fr; } }
+.diff-out { margin-top: 16px; border: 1px solid var(--border); border-radius: 8px; overflow: auto; max-height: min(70vh, 560px); background: var(--bg); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; }
+.diff-out table { width: 100%; border-collapse: collapse; table-layout: auto; }
+.diff-out td { padding: 2px 8px; vertical-align: top; }
+.diff-out td.code {
+  white-space: pre-wrap;
+  word-break: break-word;
+  width: auto;
+}
+/* Gutter: nowrap + tabular nums; width set in JS from max line digits (ch) */
+.diff-out .ln {
+  box-sizing: border-box;
+  color: var(--text-muted);
+  user-select: none;
+  text-align: right;
+  white-space: nowrap;
+  word-break: normal;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  border-right: 1px solid var(--border);
+  padding-left: 0.35em;
+  padding-right: 0.65em;
+  width: var(--ln-w, 2.5ch);
+  min-width: var(--ln-w, 2.5ch);
+  max-width: var(--ln-w, 2.5ch);
+}
+.diff-out .ln-a { border-right: 1px solid var(--border); }
+.diff-out .ln-b { border-right: 1px solid var(--border); }
+.diff-out tr.add td { background: color-mix(in srgb, #22c55e 18%, transparent); }
+.diff-out tr.del td { background: color-mix(in srgb, #ef4444 18%, transparent); }
+.diff-out tr.same td { opacity: 0.85; }
+.diff-out tr.hunk-sep td {
+  background: color-mix(in srgb, var(--text-muted) 12%, var(--bg));
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 0.8rem;
+  padding: 6px 8px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.stats-line { font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+        <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="tool-heading">
+      <h1 id="page-title">Text Diff</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+    <div class="tool-section">
+
+      <div class="diff-grid">
+        <div>
+          <label class="field-label" id="label-a" for="input-a">Text A (original)</label>
+          <textarea id="input-a" placeholder="Original…"></textarea>
+        </div>
+        <div>
+          <label class="field-label" id="label-b" for="input-b">Text B (new)</label>
+          <textarea id="input-b" placeholder="Changed…"></textarea>
+        </div>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" id="opt-ignore-ws"> <span id="label-ws">Ignore trailing whitespace</span></label>
+        <label><input type="checkbox" id="opt-compact" checked> <span id="label-compact">Compact diff (hide unchanged, keep 2 lines of context)</span></label>
+      </div>
+      <div class="button-row">
+        <button type="button" class="primary" id="btn-diff" onclick="runDiff()">Compare</button>
+        <button type="button" id="btn-swap" onclick="swapAB()">Swap A ↔ B</button>
+        <button type="button" id="btn-clear" onclick="clearAll()">Clear</button>
+      </div>
+      <p class="stats-line" id="stats"></p>
+      <div class="diff-out" id="diff-out" aria-live="polite"></div>
+      <p class="hint" id="hint"></p>
+
+    </div>
+
+        <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/line-tools" data-related-slug="line-tools">Line Tools</a></li>
+        <li><a href="/json-formatter" data-related-slug="json-formatter">JSON Formatter</a></li>
+        <li><a href="/text-reverse" data-related-slug="text-reverse">Text Reverser</a></li>
+        <li><a href="/word-counter" data-related-slug="word-counter">Word Counter</a></li>
+      </ul>
+    </nav>
+
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About text diff</h2>
+      <p id="about-intro">Compare two blocks of text line by line. Added and removed lines are highlighted so you can spot changes in configs, snippets, or drafts.</p>
+      <h3 id="about-features-title">What you get</h3>
+      <ul id="about-features">
+        <li>Side-by-side inputs A and B</li>
+        <li>Line-oriented diff with + / − highlighting</li>
+        <li>Optional ignore trailing whitespace</li>
+        <li>Compact mode with 2 lines of context around changes</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">Comparison runs in your browser. Neither side is sent to OneToolBox.</p>
+    </section>
+
+    <footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script>
+
+    window.OTB_MANUAL_BOOT = true;
+    function t(k, fb) {
+      const tr = (window.OTB && OTB.getTranslations && OTB.getTranslations()) || {};
+      return tr[k] || fb || k;
+    }
+    function linesOf(id) {
+      let lines = document.getElementById(id).value.split(/\r\n|\n|\r/);
+      if (document.getElementById('opt-ignore-ws').checked) {
+        lines = lines.map(function (l) { return l.replace(/[ \t]+$/g, ''); });
+      }
+      return lines;
+    }
+    // Myers-inspired O(ND) is heavy; use LCS DP for typical paste sizes with cap
+    function diffLines(a, b) {
+      const n = a.length, m = b.length;
+      const MAX = 4000;
+      if (n * m > MAX * MAX) {
+        // fallback: simple walk
+        return simpleDiff(a, b);
+      }
+      const dp = Array(n + 1);
+      for (let i = 0; i <= n; i++) {
+        dp[i] = new Int32Array(m + 1);
+      }
+      for (let i = n - 1; i >= 0; i--) {
+        for (let j = m - 1; j >= 0; j--) {
+          if (a[i] === b[j]) dp[i][j] = dp[i + 1][j + 1] + 1;
+          else dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      const ops = [];
+      let i = 0, j = 0;
+      while (i < n && j < m) {
+        if (a[i] === b[j]) {
+          ops.push({ t: 'same', a: a[i], b: b[j] });
+          i++; j++;
+        } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+          ops.push({ t: 'del', a: a[i] });
+          i++;
+        } else {
+          ops.push({ t: 'add', b: b[j] });
+          j++;
+        }
+      }
+      while (i < n) { ops.push({ t: 'del', a: a[i++] }); }
+      while (j < m) { ops.push({ t: 'add', b: b[j++] }); }
+      return ops;
+    }
+    function simpleDiff(a, b) {
+      const ops = [];
+      const n = Math.max(a.length, b.length);
+      for (let i = 0; i < n; i++) {
+        const la = i < a.length ? a[i] : null;
+        const lb = i < b.length ? b[i] : null;
+        if (la !== null && lb !== null && la === lb) ops.push({ t: 'same', a: la, b: lb });
+        else {
+          if (la !== null) ops.push({ t: 'del', a: la });
+          if (lb !== null) ops.push({ t: 'add', b: lb });
+        }
+      }
+      return ops;
+    }
+    function esc(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+    function annotateOps(ops) {
+      var lineA = 0, lineB = 0, add = 0, del = 0;
+      var rows = [];
+      ops.forEach(function (op) {
+        if (op.t === 'same') {
+          lineA++; lineB++;
+          rows.push({ t: 'same', a: op.a, la: lineA, lb: lineB });
+        } else if (op.t === 'del') {
+          lineA++; del++;
+          rows.push({ t: 'del', a: op.a, la: lineA, lb: null });
+        } else {
+          lineB++; add++;
+          rows.push({ t: 'add', b: op.b, la: null, lb: lineB });
+        }
+      });
+      return { rows: rows, add: add, del: del };
+    }
+
+    /** Keep changes + CONTEXT lines of unchanged context before/after each change. */
+    function compactRows(rows, context) {
+      context = context == null ? 2 : context;
+      if (!rows.length) return rows;
+      var keep = new Uint8Array(rows.length);
+      var i, j, hasChange = false;
+      for (i = 0; i < rows.length; i++) {
+        if (rows[i].t !== 'same') {
+          hasChange = true;
+          keep[i] = 1;
+          for (j = Math.max(0, i - context); j < i; j++) keep[j] = 1;
+          for (j = i + 1; j <= Math.min(rows.length - 1, i + context); j++) keep[j] = 1;
+        }
+      }
+      if (!hasChange) {
+        // identical: show nothing heavy — first few lines only
+        var preview = Math.min(rows.length, 5);
+        return rows.slice(0, preview).map(function (r) { return r; }).concat(
+          rows.length > preview ? [{ t: 'sep', skipped: rows.length - preview }] : []
+        );
+      }
+      var out = [];
+      i = 0;
+      while (i < rows.length) {
+        if (keep[i]) {
+          out.push(rows[i]);
+          i++;
+        } else {
+          var start = i;
+          while (i < rows.length && !keep[i]) i++;
+          out.push({ t: 'sep', skipped: i - start });
+        }
+      }
+      return out;
+    }
+
+    function rowHtml(r) {
+      if (r.t === 'sep') {
+        var msg = t('hunkSkipped', '… {n} unchanged lines …').replace('{n}', String(r.skipped));
+        return '<tr class="hunk-sep"><td class="ln"></td><td class="ln"></td><td class="code" colspan="1">' + esc(msg) + '</td></tr>';
+      }
+      var la = r.la != null ? String(r.la) : '';
+      var lb = r.lb != null ? String(r.lb) : '';
+      if (r.t === 'same') {
+        return '<tr class="same"><td class="ln ln-a">' + la + '</td><td class="ln ln-b">' + lb + '</td><td class="code">  ' + esc(r.a) + '</td></tr>';
+      }
+      if (r.t === 'del') {
+        return '<tr class="del"><td class="ln ln-a">' + la + '</td><td class="ln ln-b"></td><td class="code">- ' + esc(r.a) + '</td></tr>';
+      }
+      return '<tr class="add"><td class="ln ln-a"></td><td class="ln ln-b">' + lb + '</td><td class="code">+ ' + esc(r.b) + '</td></tr>';
+    }
+
+    function runDiff() {
+      var a = linesOf('input-a');
+      var b = linesOf('input-b');
+      var ops = diffLines(a, b);
+      var ann = annotateOps(ops);
+      var view = document.getElementById('opt-compact').checked
+        ? compactRows(ann.rows, 2)
+        : ann.rows;
+      var maxLn = 1;
+      view.forEach(function (r) {
+        if (r.la != null && r.la > maxLn) maxLn = r.la;
+        if (r.lb != null && r.lb > maxLn) maxLn = r.lb;
+      });
+      // digits + small padding in ch (character width of monospace gutter)
+      var digits = String(maxLn).length;
+      var outEl = document.getElementById('diff-out');
+      outEl.style.setProperty('--ln-w', (digits + 1.25) + 'ch');
+
+      var html = '<table><tbody>';
+      view.forEach(function (r) { html += rowHtml(r); });
+      html += '</tbody></table>';
+      outEl.innerHTML = html;
+      document.getElementById('stats').textContent =
+        t('statsAdded', 'Added') + ': ' + ann.add + ' · ' +
+        t('statsRemoved', 'Removed') + ': ' + ann.del + ' · ' +
+        t('statsTotal', 'Changed lines') + ': ' + (ann.add + ann.del);
+    }
+    function swapAB() {
+      const a = document.getElementById('input-a');
+      const b = document.getElementById('input-b');
+      const tmp = a.value;
+      a.value = b.value;
+      b.value = tmp;
+      runDiff();
+    }
+    function clearAll() {
+      document.getElementById('input-a').value = '';
+      document.getElementById('input-b').value = '';
+      document.getElementById('diff-out').innerHTML = '';
+      document.getElementById('stats').textContent = '';
+    }
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        const [common, tool] = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(r => r.json()),
+          fetch('/locales/' + lang + '/textdiff.json').then(r => r.json())
+        ]);
+        return Object.assign({}, common, tool);
+      },
+      applyLabels(tr) {
+        OTB.setTranslations(tr);
+        const h1 = document.getElementById('page-title');
+        if (h1 && tr.textdiff) h1.textContent = tr.textdiff;
+        const map = {
+          'label-a': tr.labelA,
+          'label-b': tr.labelB,
+          'label-ws': tr.ignoreWs,
+          'label-compact': tr.compactDiff,
+          'btn-diff': tr.compare,
+          'btn-swap': tr.swap,
+          'btn-clear': tr.clear,
+          'hint': tr.hint
+        };
+        Object.keys(map).forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el && map[id]) el.textContent = map[id];
+        });
+        const ta = document.getElementById('input-a');
+        const tb = document.getElementById('input-b');
+        if (ta && tr.placeholderA) ta.placeholder = tr.placeholderA;
+        if (tb && tr.placeholderB) tb.placeholder = tr.placeholderB;
+      },
+      async onReady() {
+        ['input-a', 'input-b'].forEach(function (id) {
+          let timer;
+          document.getElementById(id).addEventListener('input', function () {
+            clearTimeout(timer);
+            timer = setTimeout(runDiff, 250);
+          });
+        });
+        ['opt-ignore-ws', 'opt-compact'].forEach(function (id) {
+          document.getElementById(id).addEventListener('change', runDiff);
+        });
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

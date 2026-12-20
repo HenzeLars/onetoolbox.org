@@ -1,0 +1,14 @@
+# Copy this file to hosts.yaml (same folder) and fill in your values:
+#
+#   cp hosts.yaml.example hosts.yaml
+#
+# hosts.yaml is gitignored — never commit real host/user data.
+all:
+  children:
+    webservers:
+      hosts:
+        your-server:
+          ansible_host: 203.0.113.10        # ← your server IP (example above is TEST-NET-3)
+          ansible_user: your-ssh-user       # ← your SSH user
+          # ansible_ssh_private_key_file: ~/.ssh/your_key
+          ansible_python_interpreter: /usr/bin/python3

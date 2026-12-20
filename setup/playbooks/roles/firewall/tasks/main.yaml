@@ -1,0 +1,72 @@
+---
+# UFW: SSH open (do not lock yourself out). Ports 80/443 only from Cloudflare.
+# Requires: ufw package; optional collection community.general (we use the ufw CLI).
+
+- name: Install ufw
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Reset UFW to a clean rule set (non-interactive)
+  ansible.builtin.command: ufw --force reset
+  changed_when: true
+  # reset drops rules then leaves ufw inactive — we rebuild below
+
+- name: Set UFW default deny incoming
+  ansible.builtin.command: ufw default deny incoming
+  changed_when: true
+
+- name: Set UFW default allow outgoing
+  ansible.builtin.command: ufw default allow outgoing
+  changed_when: true
+
+# --- SSH first (critical) ----------------------------------------------------
+- name: Allow SSH from anywhere
+  ansible.builtin.command: "ufw allow {{ firewall_ssh_port }}/tcp comment 'SSH'"
+  when: firewall_ssh_from_any | bool
+  changed_when: true
+
+- name: Allow SSH from admin CIDRs only
+  ansible.builtin.command: "ufw allow from {{ item }} to any port {{ firewall_ssh_port }} proto tcp comment 'SSH admin'"
+  loop: "{{ firewall_ssh_allow_cidrs | default([]) }}"
+  when: not (firewall_ssh_from_any | bool)
+  changed_when: true
+
+# --- HTTP/HTTPS: Cloudflare IPv4 only ----------------------------------------
+- name: Allow HTTP from Cloudflare IPv4
+  ansible.builtin.command: "ufw allow from {{ item }} to any port 80 proto tcp comment 'Cloudflare HTTP'"
+  loop: "{{ cloudflare_ipv4 }}"
+  changed_when: true
+
+- name: Allow HTTPS from Cloudflare IPv4
+  ansible.builtin.command: "ufw allow from {{ item }} to any port 443 proto tcp comment 'Cloudflare HTTPS'"
+  loop: "{{ cloudflare_ipv4 }}"
+  changed_when: true
+
+# --- HTTP/HTTPS: Cloudflare IPv6 (if host uses IPv6) -------------------------
+- name: Allow HTTP from Cloudflare IPv6
+  ansible.builtin.command: "ufw allow from {{ item }} to any port 80 proto tcp comment 'Cloudflare HTTP v6'"
+  loop: "{{ cloudflare_ipv6 }}"
+  when: firewall_allow_ipv6_cloudflare | bool
+  changed_when: true
+
+- name: Allow HTTPS from Cloudflare IPv6
+  ansible.builtin.command: "ufw allow from {{ item }} to any port 443 proto tcp comment 'Cloudflare HTTPS v6'"
+  loop: "{{ cloudflare_ipv6 }}"
+  when: firewall_allow_ipv6_cloudflare | bool
+  changed_when: true
+
+- name: Enable UFW
+  ansible.builtin.command: ufw --force enable
+  changed_when: true
+
+- name: Show UFW status
+  ansible.builtin.command: ufw status verbose
+  register: ufw_status
+  changed_when: false
+
+- name: Print UFW status
+  ansible.builtin.debug:
+    var: ufw_status.stdout_lines

@@ -1,0 +1,17 @@
+{
+  "wordcounter": "字数统计",
+  "words": "字数",
+  "chars": "字符数（含空格）",
+  "charsNoSpace": "字符数（不含空格）",
+  "sentences": "句子数",
+  "paragraphs": "段落数",
+  "readingTime": "阅读时间（分钟）",
+  "aboutHeading": "关于字数统计",
+  "aboutIntro": "输入时实时统计词数、字符数（含/不含空格）、句子、段落和预估阅读时间，适合文案、作业与摘要长度检查。",
+  "aboutFeaturesTitle": "功能",
+  "aboutFeature1": "输入即时统计",
+  "aboutFeature2": "阅读时间估算（约每分钟 200 词）",
+  "aboutFeature3": "清空与复制统计",
+  "aboutPrivacy": "全部在浏览器本地运行，不会为处理而将文本上传到 OneToolBox。",
+  "metaDescription": "OneToolBox 免费私密浏览器字数统计工具：统计词数、字符数、句子与段落，并估算阅读时间。数据仅在本地处理，无需注册或上传，适合文稿、博客与草稿。"
+}

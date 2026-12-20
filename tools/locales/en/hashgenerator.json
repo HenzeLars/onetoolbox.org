@@ -1,0 +1,21 @@
+{
+  "hashgenerator": "Hash Generator",
+  "labelInput": "Input",
+  "placeholder": "Text to hash…",
+  "hash": "Hash",
+  "clear": "Clear",
+  "copy": "Copy",
+  "copyAll": "Copy all",
+  "copied": "Copied!",
+  "copyFailed": "Copy failed",
+  "md5Note": "MD5 is omitted on purpose (not available via Web Crypto; weak for security). Use SHA-256+ when integrity matters.",
+  "errorHash": "Hashing failed in this browser.",
+  "aboutHeading": "About this hash generator",
+  "aboutIntro": "Compute SHA-1, SHA-256, SHA-384 and SHA-512 digests of text with the Web Crypto API. Good for checksums and debugging — not a complete password-storage design by itself.",
+  "aboutFeaturesTitle": "What you get",
+  "aboutFeature1": "SHA family as lowercase hex",
+  "aboutFeature2": "Updates as you type",
+  "aboutFeature3": "Copy one line or all digests",
+  "aboutPrivacy": "Hashes are computed on your device. Input is not uploaded. Prefer SHA-256 or stronger for security-sensitive checks; SHA-1 is legacy.",
+  "metaDescription": "Free SHA-1, SHA-256, SHA-384 and SHA-512 hash generator in your browser via Web Crypto. Private hashing with no upload—checksums and fingerprints on OneToolBox."
+}

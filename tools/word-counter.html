@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Free private word counter in your browser. Count words, characters, sentences, paragraphs and estimate reading time—no signup, no upload. Ideal for essays, posts and drafts on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/word-counter">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/word-counter">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/word-counter">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/word-counter">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/word-counter">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/word-counter">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/word-counter">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/word-counter">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="Word Counter · OneToolBox">
+  <meta property="og:description" content="Free private word counter in your browser. Count words, characters, sentences, paragraphs and estimate reading time—no signup, no upload. Ideal for essays, posts and drafts on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/word-counter">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Word Counter · OneToolBox">
+  <meta name="twitter:description" content="Free private word counter in your browser. Count words, characters, sentences, paragraphs and estimate reading time—no signup, no upload. Ideal for essays, posts and drafts on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Word Counter", "url": "https://onetoolbox.org/word-counter", "description": "Free private word counter in your browser. Count words, characters, sentences, paragraphs and reading time — no signup, nothing uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+
+    <script>
+    /* Early theme — reduces color/layout flash (CLS/FOUC) before chrome.js */
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  <title>Word Counter – OneToolBox</title>
+  <style>
+select, button { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 0.95rem; }
+
+button { cursor: pointer; }
+
+button:hover { background: var(--primary); color: white; }
+
+textarea { width: 100%; min-height: 160px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; resize: vertical; background: var(--bg); color: var(--text); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 20px; }
+
+.stat { background: var(--bg); padding: 16px; border-radius: 10px; text-align: center; border: 1px solid var(--border); min-height: 6.5rem; }
+.stat [id$="-label"] { min-height: 2.6em; font-size: 0.9rem; line-height: 1.3; display: flex; align-items: center; justify-content: center; }
+
+.stat-value { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+            <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+<div class="tool-heading">
+      <h1 id="page-title">Word Counter</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+<div class="tool-section">
+    <textarea id="input" placeholder="Enter your text here..."></textarea>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="stat-value" id="words">0</div><div id="words-label">Words</div></div>
+      <div class="stat"><div class="stat-value" id="chars">0</div><div id="chars-label">Characters (with spaces)</div></div>
+      <div class="stat"><div class="stat-value" id="charsNoSpace">0</div><div id="charsNoSpace-label">Characters (no spaces)</div></div>
+      <div class="stat"><div class="stat-value" id="sentences">0</div><div id="sentences-label">Sentences</div></div>
+      <div class="stat"><div class="stat-value" id="paragraphs">0</div><div id="paragraphs-label">Paragraphs</div></div>
+      <div class="stat"><div class="stat-value" id="reading">0</div><div id="reading-label">Reading time (min)</div></div>
+    </div>
+    <div class="button-row">
+      <button onclick="clearInput()">Clear</button>
+      <button onclick="copyStats()">Copy Stats</button>
+    </div>
+  </div>
+
+
+        <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/case-converter" data-related-slug="case-converter">Case Converter</a></li>
+        <li><a href="/text-reverse" data-related-slug="text-reverse">Text Reverser</a></li>
+        <li><a href="/line-tools" data-related-slug="line-tools">Line Tools</a></li>
+        <li><a href="/lorem-ipsum" data-related-slug="lorem-ipsum">Lorem Ipsum</a></li>
+        <li><a href="/text-diff" data-related-slug="text-diff">Text Diff</a></li>
+      </ul>
+    </nav>
+
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this word counter</h2>
+      <p id="about-intro">Count words, characters (with and without spaces), sentences, paragraphs, and estimated reading time as you type. Handy for essays, posts, captions, and meta descriptions when you need a clear length check.</p>
+      <h3 id="about-features-title">What you get</h3>
+      <ul id="about-features">
+        <li>Live stats while you type</li>
+        <li>Reading time estimate (about 200 words per minute)</li>
+        <li>Clear and copy actions for a quick workflow</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">Everything runs in your browser. Your text is not uploaded to OneToolBox for processing.</p>
+    </section>
+
+<footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script>
+    window.OTB_MANUAL_BOOT = true;
+
+    
+
+    
+    
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+
+    function updateStats() {
+      const text = document.getElementById('input').value;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const chars = text.length;
+      const charsNoSpace = text.replace(/\s/g, '').length;
+      const sentences = text.split(/[.!?]+/).filter(s => s.trim()).length;
+      const paragraphs = text.split(/\n\s*\n/).filter(p => p.trim()).length;
+      const readingTime = Math.ceil(words / 200);
+
+      document.getElementById('words').textContent = words;
+      document.getElementById('chars').textContent = chars;
+      document.getElementById('charsNoSpace').textContent = charsNoSpace;
+      document.getElementById('sentences').textContent = sentences;
+      document.getElementById('paragraphs').textContent = paragraphs;
+      document.getElementById('reading').textContent = readingTime;
+    }
+
+    function loadPendingText() {
+      const pending = sessionStorage.getItem('pendingText');
+      if (pending) {
+        const input = document.getElementById('input');
+        if (input) input.value = pending;
+        sessionStorage.removeItem('pendingText');
+        updateStats();
+      }
+    }
+
+    function clearInput() {
+      document.getElementById('input').value = '';
+      updateStats();
+    }
+
+    function copyStats() {
+      const stats = Array.from(document.querySelectorAll('.stat')).map(s => s.textContent).join('\n');
+      navigator.clipboard.writeText(stats).then(() => alert('Stats copied!')).catch(() => alert('Copy failed'));
+    }
+
+    
+
+    
+
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        const [common, tool] = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(r => r.json()),
+          fetch('/locales/' + lang + '/wordcounter.json').then(r => r.json())
+        ]);
+        return Object.assign({}, common, tool);
+      },
+      applyLabels(t) {
+        OTB.setTranslations(t);
+
+      const h1 = document.getElementById('page-title');
+      if (h1 && t.wordcounter) h1.textContent = t.wordcounter;
+
+      const labels = {
+        'words-label': t.words, 'chars-label': t.chars, 'charsNoSpace-label': t.charsNoSpace,
+        'sentences-label': t.sentences, 'paragraphs-label': t.paragraphs, 'reading-label': t.readingTime
+      };
+      Object.keys(labels).forEach(id => {
+        const el = document.getElementById(id);
+        if (el && labels[id]) el.textContent = labels[id];
+      });
+
+      const clearBtn = document.querySelector('button[onclick*="clearInput"]');
+      if (clearBtn && t.clear) clearBtn.textContent = t.clear;
+      const copyBtn = document.querySelector('button[onclick*="copyStats"]');
+      if (copyBtn && t.copyStats) copyBtn.textContent = t.copyStats;
+      const textarea = document.getElementById('input');
+      if (textarea && t.placeholder) textarea.placeholder = t.placeholder;
+
+      },
+      async onReady(t) {
+
+      const input = document.getElementById('input');
+      if (input) input.oninput = updateStats;
+      if (typeof loadPendingText === 'function') loadPendingText();
+      if (typeof updateStats === 'function') updateStats();
+
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

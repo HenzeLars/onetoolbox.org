@@ -1,0 +1,17 @@
+{
+  "wordcounter": "Contador de palabras",
+  "words": "Palabras",
+  "chars": "Caracteres (con espacios)",
+  "charsNoSpace": "Caracteres (sin espacios)",
+  "sentences": "Oraciones",
+  "paragraphs": "Párrafos",
+  "readingTime": "Tiempo de lectura (min)",
+  "aboutHeading": "Sobre este contador",
+  "aboutIntro": "Cuenta palabras, caracteres (con y sin espacios), oraciones, párrafos y tiempo de lectura estimado mientras escribes. Útil para trabajos, publicaciones y meta descripciones.",
+  "aboutFeaturesTitle": "Qué incluye",
+  "aboutFeature1": "Estadísticas en vivo",
+  "aboutFeature2": "Tiempo de lectura (~200 palabras/min)",
+  "aboutFeature3": "Borrar y copiar estadísticas",
+  "aboutPrivacy": "Todo se ejecuta en tu navegador. Tu texto no se sube a OneToolBox para procesarlo.",
+  "metaDescription": "Contador de palabras gratuito y privado en el navegador. Palabras, caracteres, frases, párrafos y tiempo de lectura—sin registro ni subidas. Ideal para borradores y textos en…"
+}

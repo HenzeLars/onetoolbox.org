@@ -1,0 +1,17 @@
+{
+  "wordcounter": "Compteur de mots",
+  "words": "Mots",
+  "chars": "Caractères (avec espaces)",
+  "charsNoSpace": "Caractères (sans espaces)",
+  "sentences": "Phrases",
+  "paragraphs": "Paragraphes",
+  "readingTime": "Temps de lecture (min)",
+  "aboutHeading": "À propos de ce compteur",
+  "aboutIntro": "Comptez mots, caractères (avec et sans espaces), phrases, paragraphes et temps de lecture estimé pendant que vous tapez. Utile pour devoirs, posts et méta-descriptions.",
+  "aboutFeaturesTitle": "Fonctions",
+  "aboutFeature1": "Statistiques en direct",
+  "aboutFeature2": "Estimation du temps de lecture (~200 mots/min)",
+  "aboutFeature3": "Effacer et copier les stats",
+  "aboutPrivacy": "Tout s’exécute dans votre navigateur. Votre texte n’est pas envoyé à OneToolBox pour traitement.",
+  "metaDescription": "Compteur de mots gratuit et privé dans le navigateur. Mots, caractères, phrases, paragraphes et temps de lecture estimé—sans inscription ni envoi. Idéal pour brouillons et articles…"
+}

@@ -1,0 +1,9 @@
+# Copy this file to all.yaml (same folder) and fill in your values:
+#
+#   cp all.yaml.example all.yaml
+#
+# all.yaml is gitignored — never commit real tokens.
+#
+# Used by the certbot role (DNS challenge via Cloudflare);
+# see setup/playbooks/roles/certbot/defaults/main.yaml
+cloudflare_api_token: "cfut_replace_with_your_own_token"

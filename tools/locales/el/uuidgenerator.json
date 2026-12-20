@@ -1,0 +1,20 @@
+{
+  "uuidgenerator": "Γεννήτρια UUID",
+  "description": "Δημιουργήστε UUID έκδοσης 4 (RFC 4122) εξ ολοκληρου στο πρόγραμμα περιήγησης.",
+  "countLabel": "Πλήθος",
+  "uppercase": "Κεφαλαία",
+  "keepHyphens": "Διατήρηση παυλών",
+  "generate": "Δημιουργία",
+  "copy": "Αντιγραφή",
+  "clear": "Καθαρισμός",
+  "copied": "Αντιγράφηκε!",
+  "copyFailed": "Η αντιγραφή απέτυχε",
+  "aboutHeading": "Σχετικά με τη γεννήτρια UUID",
+  "aboutIntro": "Δημιουργεί UUID έκδοσης 4 (RFC 4122 / GUID) για εφαρμογές, βάσεις και δοκιμές. Είναι αναγνωριστικά, όχι κωδικοί.",
+  "aboutFeaturesTitle": "Δυνατότητες",
+  "aboutFeature1": "Μαζική δημιουργία",
+  "aboutFeature2": "Προαιρετικά κεφαλαία / χωρίς παύλες",
+  "aboutFeature3": "crypto.randomUUID όταν υποστηρίζεται",
+  "aboutPrivacy": "Τοπική δημιουργία — χωρίς αποστολή στο OneToolBox.",
+  "metaDescription": "Δωρεάν γεννήτρια UUID v4 στο πρόγραμμα περιήγησης: μαζικά GUID με προαιρετική μορφή. Ιδιωτικά, χωρίς εγγραφή—για IDs και dev στο OneToolBox. Δωρεάν και χωρίς λογαριασμό στο OneToolBox."
+}

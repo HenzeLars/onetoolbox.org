@@ -1,0 +1,19 @@
+{
+  "pageTitle": "OneToolBox — Free browser tools",
+  "metaDescription": "OneToolBox: free private browser tools for text, generators, developers and calculators. Client-side only—no accounts, no tool-input uploads. Fast, multilingual and privacy-friendly.",
+  "placeholder": "Enter your text here...",
+  "imprint": "Imprint & Contact",
+  "privacy": "Privacy Policy",
+  "heroTitle": "OneToolBox",
+  "heroDescription": "Fast, private browser tools. 100% client-side — no data leaves your device.",
+  "footer": "100% client-side • No tracking • No accounts",
+  "category_text": "Text tools",
+  "category_generators": "Generators",
+  "category_other": "More tools",
+  "toolsCount": "{n} tools",
+  "backToTools": "← Back to tools",
+  "category_devtools": "Developer tools",
+  "category_calculators": "Calculators",
+  "relatedTools": "Related tools",
+  "category_games": "Games & fun"
+}

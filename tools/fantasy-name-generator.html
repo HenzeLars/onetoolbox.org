@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Free fantasy name generator for elf, orc, dwarf, dragon and adventurer styles. Optional feminine or masculine lean—private RPG names in your browser on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/fantasy-name-generator">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/fantasy-name-generator">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/fantasy-name-generator">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/fantasy-name-generator">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/fantasy-name-generator">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/fantasy-name-generator">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/fantasy-name-generator">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/fantasy-name-generator">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="Fantasy Name Generator · OneToolBox">
+  <meta property="og:description" content="Free fantasy name generator for elf, orc, dwarf, dragon and adventurer styles. Optional feminine or masculine lean—private RPG names in your browser on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/fantasy-name-generator">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fantasy Name Generator · OneToolBox">
+  <meta name="twitter:description" content="Free fantasy name generator for elf, orc, dwarf, dragon and adventurer styles. Optional feminine or masculine lean—private RPG names in your browser on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fantasy Name Generator", "url": "https://onetoolbox.org/fantasy-name-generator", "description": "Free elf, orc, dwarf and dragon name generator in your browser. Instant fantasy names for RPG and stories. Private, no signup.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  <title>Fantasy Name Generator – OneToolBox</title>
+  <style>
+
+select, button, input[type="number"], input[type="text"] {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); color: var(--text); font-size: 0.95rem;
+}
+button { cursor: pointer; }
+button:hover { background: var(--primary); color: white; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.button-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
+.field { margin-bottom: 12px; }
+.field-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+.out-box {
+  margin-top: 14px; padding: 16px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg); font-size: 1.05rem; line-height: 1.5; min-height: 3em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap; word-break: break-word;
+}
+.out-big {
+  font-size: 1.75rem; font-weight: 700; text-align: center; padding: 28px 16px;
+  font-family: system-ui, sans-serif; letter-spacing: 0.02em;
+}
+.hint { font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; }
+.error { color: #dc2626; font-size: 0.9rem; min-height: 1.2em; margin: 8px 0; }
+html.dark .error, body.dark .error { color: #f87171; }
+.checks { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 8px 0 12px; }
+.checks label { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; cursor: pointer; }
+.history { font-size: 0.85rem; color: var(--text-muted); margin-top: 10px; max-height: 8em; overflow: auto; }
+
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+    <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+  <div class="page-wrap">
+    <div class="tool-heading">
+      <h1 id="page-title">Fantasy Name Generator</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+    <div class="tool-section">
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" id="label-style" for="style">Name style</label>
+          <select id="style">
+            <option value="elf" id="opt-elf">Elf</option>
+            <option value="orc" id="opt-orc">Orc</option>
+            <option value="dwarf" id="opt-dwarf">Dwarf</option>
+            <option value="dragon" id="opt-dragon">Dragon</option>
+            <option value="human" id="opt-human">Human / adventurer</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" id="label-gender" for="gender">Gender presentation</label>
+          <select id="gender">
+            <option value="any" id="opt-gender-any">Any</option>
+            <option value="feminine" id="opt-gender-f">Feminine-leaning</option>
+            <option value="masculine" id="opt-gender-m">Masculine-leaning</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" id="label-count" for="count">How many</label>
+        <input type="number" id="count" min="1" max="50" value="10" step="1" style="max-width:8rem">
+      </div>
+      <div class="button-row">
+        <button type="button" class="primary" id="btn-gen" onclick="generate()">Generate</button>
+        <button type="button" id="btn-copy" onclick="copyOut()">Copy</button>
+      </div>
+      <p class="error" id="err" role="status"></p>
+      <div class="out-box" id="output" aria-live="polite"></div>
+      <p class="hint" id="hint"></p>
+
+    </div>
+    <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/dice-roller" data-related-slug="dice-roller">Dice Roller</a></li>
+        <li><a href="/random-number" data-related-slug="random-number">Random Number Generator</a></li>
+        <li><a href="/coin-flip" data-related-slug="coin-flip">Coin Flip & Decisions</a></li>
+        <li><a href="/lorem-ipsum" data-related-slug="lorem-ipsum">Lorem Ipsum</a></li>
+        <li><a href="/uuid-generator" data-related-slug="uuid-generator">UUID Generator</a></li>
+      </ul>
+    </nav>
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this fantasy name generator</h2>
+      <p id="about-intro">Create original-sounding fantasy names for elves, orcs, dwarves, dragons and adventurers by combining name-parts in your browser—ideal for RPG characters, novels and world-building without accounts or uploads.</p>
+      <h3 id="about-features-title">Features</h3>
+      <ul id="about-features">
+        <li>Styles: elf, orc, dwarf, dragon, human adventurer</li>
+        <li>Batch generate up to 50 names</li>
+        <li>Many name-part combinations per style</li>
+        <li>Optional feminine- or masculine-leaning names</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">Names are generated on your device. Nothing is sent to OneToolBox.</p>
+    </section>
+    <footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+  <script>
+    window.OTB_MANUAL_BOOT = true;
+
+    function t(k, fb) {
+      var tr = (window.OTB && OTB.getTranslations && OTB.getTranslations()) || {};
+      return tr[k] || fb || k;
+    }
+    function setErr(m) {
+      var e = document.getElementById('err');
+      if (e) e.textContent = m || '';
+    }
+    function cryptoInt(maxExclusive) {
+      if (maxExclusive <= 0) return 0;
+      if (window.crypto && crypto.getRandomValues) {
+        var maxUint = 0x100000000;
+        var limit = maxUint - (maxUint % maxExclusive);
+        var buf = new Uint32Array(1);
+        var x;
+        do {
+          crypto.getRandomValues(buf);
+          x = buf[0];
+        } while (x >= limit);
+        return x % maxExclusive;
+      }
+      return Math.floor(Math.random() * maxExclusive);
+    }
+    function copyOut() {
+      var el = document.getElementById('output');
+      var text = el ? (el.innerText || el.textContent || '') : '';
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copied', 'Copied'));
+      }).catch(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copyFailed', 'Copy failed'));
+      });
+    }
+
+    var ROOTS = {"elf": {"pre": ["Ae", "Ael", "Aer", "Alu", "Amra", "Ara", "Ari", "Asha", "Bel", "Cele", "Cira", "Ela", "Elan", "Eli", "Elen", "Elu", "Fae", "Fela", "Fey", "Gal", "Gala", "Gil", "Ili", "Ilma", "Isil", "Lira", "Loth", "Lura", "Mel", "Mer", "Mir", "Mira", "Nim", "Nym", "Quel", "Sil", "Sila", "Syll", "Thal", "Thel", "Tir", "Val", "Vari", "Yen", "Yll", "Zel", "Zora"], "mid": ["a", "ae", "an", "ar", "ari", "ath", "dra", "e", "el", "en", "er", "eth", "i", "ian", "iel", "ith", "la", "las", "lin", "lor", "lyn", "mel", "or", "ora", "quel", "ra", "ran", "rel", "ri", "riel", "sil", "thal", "ther", "wen", "wyn", "ya", "yen"], "suf": ["ael", "an", "as", "dil", "dir", "dor", "eth", "iel", "ien", "ion", "is", "ith", "las", "lin", "lis", "mir", "na", "nis", "or", "oth", "ra", "ras", "riel", "ris", "ron", "thil", "wen", "wing", "wyn", "ya", "zar"], "preF": ["Ael", "Aera", "Anya", "Ely", "Fira", "Iri", "Lira", "Luna", "Meli", "Nira", "Sera", "Syl", "Tala", "Variel", "Ylva"], "sufF": ["a", "ae", "elle", "ia", "iel", "ien", "issa", "lya", "na", "nelle", "ra", "riel", "ssa", "wen", "wyn", "ya"], "preM": ["Aeron", "Beleg", "Cird", "Elro", "Fael", "Glor", "Hal", "Leg", "Maeg", "Oro", "Thand", "Vor"], "sufM": ["adan", "dir", "dor", "ion", "or", "orn", "ras", "ron", "thir", "on", "amir"]}, "orc": {"pre": ["Bal", "Brak", "Brok", "Drak", "Durg", "Gar", "Gash", "Ghor", "Gnak", "Grom", "Gruk", "Gul", "Harg", "Krag", "Kraz", "Krog", "Lug", "Mak", "Mog", "Morg", "Nak", "Naz", "Ogg", "Rok", "Ruk", "Shag", "Skar", "Sna", "Thok", "Thrag", "Ugl", "Ulf", "Varg", "Vok", "Warg", "Yaz", "Zog", "Zul", "Dur"], "mid": ["a", "ag", "ak", "ar", "ash", "ga", "gu", "ka", "ku", "o", "og", "ol", "or", "ra", "ru", "u", "ug", "uk", "ul", "ur", "za"], "suf": ["ak", "ash", "bag", "buk", "dag", "dum", "gar", "gash", "gor", "gul", "kak", "mak", "nak", "nar", "rag", "rak", "rug", "thak", "thar", "uk", "ul", "zog", "zor", "bash", "fang"], "preF": ["Bag", "Durg", "Gasha", "Grima", "Hagra", "Morga", "Naga", "Ruga", "Shaka", "Usha", "Zaga"], "sufF": ["a", "aga", "aka", "asha", "ga", "ka", "sha", "ula", "ya"], "preM": ["Brug", "Drok", "Gorz", "Khar", "Mork", "Ruk", "Skarn", "Thrag", "Urg", "Zorn"], "sufM": ["ak", "arg", "ash", "buk", "dum", "gar", "gul", "nak", "thak", "uk", "zog"]}, "dwarf": {"pre": ["Bal", "Bar", "Brom", "Brok", "Dain", "Dal", "Dor", "Duer", "Dur", "Dwal", "Far", "Gar", "Gim", "Grom", "Hild", "Invar", "Kaz", "Kil", "Kor", "Magn", "Nor", "Oin", "Thor", "Thra", "Thrain", "Ulf", "Var", "Vond", "Brun", "Khar"], "mid": ["a", "an", "ar", "ber", "dal", "e", "gar", "i", "il", "in", "ir", "o", "or", "ri", "rim", "u", "ur", "var"], "suf": ["bek", "bert", "din", "dor", "gar", "grim", "i", "in", "li", "lin", "mir", "nar", "ni", "rik", "rim", "son", "stein", "thal", "var", "vik", "zar", "zad"], "preF": ["Bera", "Dara", "Freya", "Hilda", "Inga", "Kara", "Mira", "Nala", "Sigrid", "Thora", "Vera"], "sufF": ["a", "dis", "ga", "hild", "ina", "la", "na", "ra", "run", "va"], "preM": ["Borin", "Dain", "Durin", "Gimli", "Kili", "Oin", "Thorin", "Balin", "Dwalin", "Gloin"], "sufM": ["din", "in", "li", "or", "rik", "son", "stein", "var", "bek", "grim"]}, "dragon": {"pre": ["Azu", "Bala", "Bah", "Calen", "Dra", "Drak", "Ember", "Fyr", "Glaur", "Ign", "Kael", "Mal", "Neth", "Nyx", "Pyr", "Pyra", "Rha", "Saph", "Ska", "Smar", "Tiam", "Vex", "Vol", "Zar", "Zir", "Ash", "Cinder", "Storm"], "mid": ["a", "an", "ar", "az", "dra", "gon", "i", "ion", "ith", "mor", "o", "or", "rax", "ys", "zar", "ithor", "ygg"], "suf": ["ar", "ax", "azor", "drake", "gor", "ion", "ith", "nox", "oth", "rax", "ys", "zar", "zor", "nex", "mort", "flame", "wing"], "preF": ["Aura", "Embra", "Fira", "Isha", "Lira", "Nyssa", "Pyra", "Saphi", "Vexa", "Zara"], "sufF": ["a", "ara", "ia", "ira", "yssa", "exa", "ora", "yth"], "preM": ["Baham", "Drakor", "Fyrn", "Kalaz", "Ragn", "Skarr", "Volcan", "Zirnix"], "sufM": ["ax", "or", "oth", "rax", "zor", "gon", "nox", "mort"]}, "human": {"pre": ["Al", "Ald", "Bran", "Bren", "Cal", "Cor", "Dar", "Ed", "El", "Fin", "Gar", "Har", "Jon", "Jor", "Kal", "Lan", "Mar", "Mir", "Ren", "Row", "Tal", "Tor", "Wil", "Ash", "Kai", "Luc", "Sam", "Theo"], "mid": ["a", "an", "ar", "e", "el", "en", "er", "i", "ia", "in", "o", "or", "ra", "ri", "u", "un"], "suf": ["a", "ald", "an", "ard", "en", "er", "ic", "ick", "in", "is", "on", "or", "us", "win", "wyn", "rick", "son", "ton", "ian", "elle"], "preF": ["Ara", "Bryn", "Cora", "Elsa", "Faye", "Gwen", "Hana", "Iris", "Lyra", "Mira", "Nora", "Sera", "Tessa", "Willa"], "sufF": ["a", "ara", "elle", "ette", "ia", "ina", "lyn", "ra", "rine", "sa", "wen", "y"], "preM": ["Alden", "Brant", "Ced", "Derek", "Gareth", "Harold", "Joren", "Marcus", "Owen", "Roder", "Thomas", "Victor"], "sufM": ["ald", "ard", "er", "ic", "ick", "in", "on", "or", "us", "win", "rick", "son"]}};
+    function pick(arr) {
+      if (!arr || !arr.length) return '';
+      return arr[cryptoInt(arr.length)];
+    }
+    function pool(base, extra) {
+      if (!extra || !extra.length) return base.slice();
+      return base.concat(extra).concat(extra);
+    }
+    function oneName(style, gender) {
+      var r = ROOTS[style] || ROOTS.elf;
+      gender = gender || 'any';
+      var pre = r.pre;
+      var suf = r.suf;
+      if (gender === 'feminine') {
+        pre = pool(r.pre, r.preF);
+        // bias endings toward feminine list when present
+        if (r.sufF && r.sufF.length) {
+          suf = (cryptoInt(100) < 55) ? r.sufF.concat(r.sufF).concat(r.suf) : pool(r.suf, r.sufF);
+        }
+      } else if (gender === 'masculine') {
+        pre = pool(r.pre, r.preM);
+        if (r.sufM && r.sufM.length) {
+          suf = (cryptoInt(100) < 55) ? r.sufM.concat(r.sufM).concat(r.suf) : pool(r.suf, r.sufM);
+        }
+      }
+      var useMid = cryptoInt(3) !== 0;
+      var n = pick(pre) + (useMid ? pick(r.mid) : '') + pick(suf);
+      return n.charAt(0).toUpperCase() + n.slice(1);
+    }
+
+    function generate() {
+      setErr('');
+      var style = document.getElementById('style').value;
+      var count = Math.trunc(Number(document.getElementById('count').value));
+      if (!isFinite(count) || count < 1 || count > 50) {
+        setErr(t('errorCount', 'Enter a count between 1 and 50.'));
+        return;
+      }
+      var lines = [];
+      var gender = document.getElementById('gender').value || 'any';
+      var seen = Object.create(null);
+      var guard = 0;
+      var maxAttempts = Math.max(count * 40, 200);
+      while (lines.length < count && guard < maxAttempts) {
+        guard++;
+        var name = oneName(style, gender);
+        var key = name.toLowerCase();
+        if (seen[key]) continue;
+        seen[key] = 1;
+        lines.push(name);
+      }
+      if (lines.length < count) {
+        // extremely unlikely with current pools; fill without uniqueness rather than error
+        while (lines.length < count) lines.push(oneName(style, gender));
+      }
+      document.getElementById('output').textContent = lines.join('\n');
+    }
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        var x = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(function (r) { return r.json(); }),
+          fetch('/locales/' + lang + '/fantasyname.json').then(function (r) { return r.json(); })
+        ]);
+        return Object.assign({}, x[0], x[1]);
+      },
+      applyLabels(tr) {
+        OTB.setTranslations(tr);
+        var h1 = document.getElementById('page-title');
+        if (h1 && tr.fantasyname) h1.textContent = tr.fantasyname;
+        var map = {
+          'label-style': tr.labelStyle, 'label-gender': tr.labelGender, 'label-count': tr.labelCount,
+          'opt-elf': tr.optElf, 'opt-orc': tr.optOrc, 'opt-dwarf': tr.optDwarf,
+          'opt-dragon': tr.optDragon, 'opt-human': tr.optHuman,
+          'opt-gender-any': tr.optGenderAny, 'opt-gender-f': tr.optGenderF, 'opt-gender-m': tr.optGenderM,
+          'btn-gen': tr.generate, 'btn-copy': tr.copy, 'hint': tr.hint
+        };
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && map[id]) el.textContent = map[id];
+        });
+      },
+      async onReady() { generate(); }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

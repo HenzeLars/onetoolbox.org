@@ -1,0 +1,17 @@
+{
+  "caseconverter": "Groß-/Kleinschreibung",
+  "uppercase": "GROSSBUCHSTABEN",
+  "lowercase": "kleinbuchstaben",
+  "titleCase": "Titel-Schreibweise",
+  "sentenceCase": "Satzschreibweise",
+  "alternating": "WeChSeLnD",
+  "inverted": "Invertiert",
+  "aboutHeading": "Über den Case Converter",
+  "aboutIntro": "Wandelt Text in GROSSBUCHSTABEN, kleinbuchstaben, Title Case, Satzanfang groß und weitere einfache Varianten um — z. B. für Überschriften oder eingefügten Text.",
+  "aboutFeaturesTitle": "Das bietet das Tool",
+  "aboutFeature1": "Mehrere gängige Schreibweisen",
+  "aboutFeature2": "Für getippten oder eingefügten Text",
+  "aboutFeature3": "Ergebnis mit einem Klick kopieren",
+  "aboutPrivacy": "Die Umwandlung läuft lokal im Browser. Zur Verarbeitung wird nichts an unsere Server gesendet.",
+  "metaDescription": "Kostenloser Case Converter im Browser: GROSS, klein, Title Case, Sentence case und mehr. Text privat umwandeln—ohne Upload, ohne Konto. Schnelles clientseitiges Tool auf OneToolBox."
+}

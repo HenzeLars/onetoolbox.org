@@ -1,0 +1,18 @@
+{
+  "case": "大小写转换",
+  "caseconverter": "大小写转换",
+  "uppercase": "大写",
+  "lowercase": "小写",
+  "titleCase": "标题格式",
+  "sentenceCase": "句子格式",
+  "alternating": "交替大小写",
+  "inverted": "反转大小写",
+  "aboutHeading": "关于大小写转换",
+  "aboutIntro": "在全大写、全小写、标题格式、句首大写等模式之间转换文本，适合标题与粘贴文本整理。",
+  "aboutFeaturesTitle": "功能",
+  "aboutFeature1": "多种常见大小写模式",
+  "aboutFeature2": "支持输入或粘贴",
+  "aboutFeature3": "一键复制结果",
+  "aboutPrivacy": "转换在浏览器本地完成，不会为处理而上传到我们的服务器。",
+  "metaDescription": "OneToolBox 免费浏览器大小写转换工具，支持全大写、全小写、标题格式、句首大写等多种模式。本地即时转换，不上传文本，无需账号，安全又方便。"
+}

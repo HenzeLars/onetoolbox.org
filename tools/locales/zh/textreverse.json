@@ -1,0 +1,14 @@
+{
+  "reverse": "文本反转",
+  "textreverse": "文本反转",
+  "reverseChars": "字符反转",
+  "reverseWords": "单词反转",
+  "aboutHeading": "关于文本反转",
+  "aboutIntro": "按字符反转字符串，或反转词序。适合快速试验或趣味文本。",
+  "aboutFeaturesTitle": "功能",
+  "aboutFeature1": "按字符或按词反转",
+  "aboutFeature2": "即时结果",
+  "aboutFeature3": "一键复制",
+  "aboutPrivacy": "完全在浏览器中运行，不会为处理而上传文本。",
+  "metaDescription": "OneToolBox 免费浏览器文本反转工具，可按字符或按单词反转内容。全部在本地完成，无需注册、不上传数据，适合测试、趣味玩法与快速编辑。"
+}

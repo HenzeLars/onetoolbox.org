@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Rough daily water intake estimate from body weight and activity (rule of thumb ≈35 ml/kg). Browser-only orientation—not medical advice. Private tool on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/water-intake">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/water-intake">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/water-intake">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/water-intake">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/water-intake">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/water-intake">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/water-intake">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/water-intake">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="Water Intake Estimator · OneToolBox">
+  <meta property="og:description" content="Rough daily water intake estimate from body weight and activity (rule of thumb ≈35 ml/kg). Browser-only orientation—not medical advice. Private tool on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/water-intake">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Water Intake Estimator · OneToolBox">
+  <meta name="twitter:description" content="Rough daily water intake estimate from body weight and activity (rule of thumb ≈35 ml/kg). Browser-only orientation—not medical advice. Private tool on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Water Intake Estimator", "url": "https://onetoolbox.org/water-intake", "description": "Rough daily water intake estimate from body weight and activity. Browser-only. Not medical advice.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  
+  <title>Water Intake Estimator – OneToolBox</title>
+  <style>
+
+select, button, input[type="number"], input[type="text"], textarea {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); color: var(--text); font-size: 0.95rem;
+}
+button { cursor: pointer; }
+button:hover { background: var(--primary); color: white; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.button-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
+.field { margin-bottom: 12px; }
+.field-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+.result-box {
+  margin-top: 14px; padding: 14px 16px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--bg); font-size: 0.95rem; line-height: 1.5;
+  white-space: pre-wrap; word-break: break-word; min-height: 3em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.hint { font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; }
+.error { color: #dc2626; font-size: 0.9rem; min-height: 1.2em; margin: 8px 0; }
+html.dark .error, body.dark .error { color: #f87171; }
+.disclaimer {
+  margin: 0 0 14px; padding: 12px 14px; border-radius: 8px;
+  border: 1px solid color-mix(in srgb, #d97706 45%, var(--border));
+  background: color-mix(in srgb, #d97706 12%, var(--surface));
+  font-size: 0.9rem; line-height: 1.45; font-weight: 600;
+}
+.band {
+  display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 700;
+}
+.band-ok { background: color-mix(in srgb, #16a34a 25%, var(--surface)); }
+.band-warn { background: color-mix(in srgb, #d97706 30%, var(--surface)); }
+.band-alert { background: color-mix(in srgb, #dc2626 25%, var(--surface)); }
+textarea.mono {
+  width: 100%; min-height: 180px; box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem;
+  resize: vertical;
+}
+.checks label { display: flex; align-items: center; gap: 8px; margin: 6px 0; cursor: pointer; font-size: 0.92rem; }
+
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+        <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+  <div class="page-wrap">
+    <div class="tool-heading">
+      <h1 id="page-title">Water Intake Estimator</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+    <div class="tool-section">
+
+      <p class="disclaimer" id="disclaimer">Not medical advice — for rough orientation only. Talk to a qualified professional about health decisions.</p>
+      <div class="checks">
+        <label><input type="radio" name="unit" id="unit-metric" value="metric" checked> <span id="label-metric">Metric (kg)</span></label>
+        <label><input type="radio" name="unit" id="unit-imperial" value="imperial"> <span id="label-imperial">Imperial (lb)</span></label>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" id="label-weight" for="weight">Body weight</label>
+          <input type="number" id="weight" min="1" step="any" value="70">
+        </div>
+        <div class="field">
+          <label class="field-label" id="label-activity" for="activity">Activity adjustment</label>
+          <select id="activity">
+            <option value="0" id="act-0">Baseline</option>
+            <option value="0.3" id="act-1" selected>Light activity (+30%)</option>
+            <option value="0.5" id="act-2">Moderate / warm climate (+50%)</option>
+            <option value="0.8" id="act-3">High activity / heat (+80%)</option>
+          </select>
+        </div>
+      </div>
+      <div class="button-row">
+        <button type="button" class="primary" id="btn-calc" onclick="runWater()">Calculate</button>
+        <button type="button" id="btn-copy" onclick="copyOut()">Copy</button>
+      </div>
+      <p class="error" id="err" role="status"></p>
+      <div class="result-box" id="output" aria-live="polite"></div>
+      <p class="hint" id="hint"></p>
+      <p class="disclaimer" id="disclaimer-bottom">Not medical advice — for rough orientation only. Talk to a qualified professional about health decisions.</p>
+
+    </div>
+
+    <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/bmi-calculator" data-related-slug="bmi-calculator">BMI Calculator</a></li>
+        <li><a href="/bmr-tdee" data-related-slug="bmr-tdee">BMR / TDEE</a></li>
+        <li><a href="/pace-calculator" data-related-slug="pace-calculator">Pace Calculator</a></li>
+      </ul>
+    </nav>
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this water intake estimator</h2>
+      <p id="about-intro">A simple rule of thumb (about 35 ml per kg body weight) adjusted for activity. Real needs depend on climate, health, diet and more.</p>
+      <h3 id="about-features-title">Features</h3>
+      <ul id="about-features">
+        <li>Weight-based baseline</li>
+        <li>Activity / climate adjustment</li>
+        <li>ml, liters and US fl oz</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">Local calculation only. Not medical advice.</p>
+    </section>
+    <footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+  <script>
+    window.OTB_MANUAL_BOOT = true;
+
+    function t(k, fb) {
+      var tr = (window.OTB && OTB.getTranslations && OTB.getTranslations()) || {};
+      return tr[k] || fb || k;
+    }
+    function setErr(m) { var e = document.getElementById('err'); if (e) e.textContent = m || ''; }
+    function num(id) {
+      var v = Number(document.getElementById(id).value);
+      return isFinite(v) ? v : NaN;
+    }
+    function copyOut() {
+      var text = document.getElementById('output').textContent;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copied', 'Copied'));
+      }).catch(function () {
+        if (window.OTB && OTB.showToast) OTB.showToast(t('copyFailed', 'Copy failed'));
+      });
+    }
+
+    function isMetric() { return document.getElementById('unit-metric').checked; }
+    function runWater() {
+      setErr('');
+      var w = num('weight');
+      if (!(w > 0)) { setErr(t('errorWeight', 'Enter a positive weight.')); return; }
+      var kg = isMetric() ? w : w * 0.45359237;
+      // common rule of thumb ~35 ml per kg body weight
+      var baseMl = kg * 35;
+      var adj = Number(document.getElementById('activity').value) || 0;
+      var total = baseMl * (1 + adj);
+      var liters = total / 1000;
+      var flOz = total / 29.5735;
+      var cups = flOz / 8;
+      var lines = [];
+      lines.push(t('resultMl', 'Estimate') + ': ' + Math.round(total) + ' ml/day');
+      lines.push(t('resultL', 'Liters') + ': ' + liters.toFixed(2) + ' L/day');
+      lines.push(t('resultOz', 'US fl oz') + ': ' + flOz.toFixed(0) + ' fl oz/day (~' + cups.toFixed(1) + ' ' + t('unitCups', 'cups') + ')');
+      lines.push(t('resultNote', 'Rule of thumb only (≈35 ml/kg × activity). Individual needs vary.'));
+      document.getElementById('output').textContent = lines.join('\n');
+    }
+    function applyDisc(tr) {
+      var d = tr.disclaimer || '';
+      ['disclaimer', 'disclaimer-bottom'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && d) el.textContent = d;
+      });
+    }
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        var x = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(function (r) { return r.json(); }),
+          fetch('/locales/' + lang + '/waterintake.json').then(function (r) { return r.json(); })
+        ]);
+        return Object.assign({}, x[0], x[1]);
+      },
+      applyLabels(tr) {
+        OTB.setTranslations(tr);
+        applyDisc(tr);
+        var h1 = document.getElementById('page-title');
+        if (h1 && tr.waterintake) h1.textContent = tr.waterintake;
+        var map = {
+          'label-metric': tr.labelMetric, 'label-imperial': tr.labelImperial,
+          'label-weight': tr.labelWeight, 'label-activity': tr.labelActivity,
+          'act-0': tr.act0, 'act-1': tr.act1, 'act-2': tr.act2, 'act-3': tr.act3,
+          'btn-calc': tr.calculate, 'btn-copy': tr.copy, 'hint': tr.hint
+        };
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && map[id]) el.textContent = map[id];
+        });
+      },
+      async onReady() {}
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

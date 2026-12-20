@@ -1,0 +1,19 @@
+{
+  "pageTitle": "OneToolBox — Herramientas de navegador gratis",
+  "metaDescription": "OneToolBox: herramientas de navegador gratis y privadas (texto, generadores, dev, calculadoras). En el cliente—sin cuenta ni subida de lo que pegas. Rápidas, multilingües y privadas.",
+  "placeholder": "Ingresa tu texto aquí...",
+  "imprint": "Aviso legal & Contacto",
+  "privacy": "Política de privacidad",
+  "heroTitle": "OneToolBox",
+  "heroDescription": "Herramientas de navegador rápidas y privadas. 100 % en el cliente — ningún dato sale de tu dispositivo.",
+  "footer": "100 % en el cliente • Sin seguimiento • Sin cuentas",
+  "category_text": "Herramientas de texto",
+  "category_generators": "Generadores",
+  "category_other": "Más herramientas",
+  "toolsCount": "{n} herramientas",
+  "backToTools": "← Volver a las herramientas",
+  "category_devtools": "Herramientas dev",
+  "category_calculators": "Calculadoras",
+  "relatedTools": "Herramientas relacionadas",
+  "category_games": "Juegos y ocio"
+}

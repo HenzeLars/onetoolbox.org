@@ -1,0 +1,3 @@
+---
+cloudflare_api_token: ""   # ← bitte per --extra-vars oder Vault setzen
+certbot_email: "admin@onetoolbox.org"

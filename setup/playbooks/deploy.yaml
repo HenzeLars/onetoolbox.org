@@ -1,0 +1,35 @@
+---
+- name: Setup Docker and deploy text-tools
+  hosts: webservers
+  gather_facts: true
+  become: true
+
+  roles:
+    # - role: hardening
+    # Origin firewall: SSH open; 80/443 only Cloudflare edge IPs (see roles/firewall)
+    # - role: firewall
+    # - role: certbot
+    - role: docker
+
+
+# # vor neuem deploy im ordner ~/text-tools  
+# cat > .env << 'EOF'
+# UMAMI_DB_PASSWORD=$(openssl rand -hex 24)
+# UMAMI_APP_SECRET=$(openssl rand -hex 32)
+# EOF
+
+# --- Umami dashboard auth -------------------------------------------------
+# The visitors dashboard (visitors.onetoolbox.org) is protected by the Umami
+# app login only — no nginx Basic Auth, no htpasswd file in this repo.
+# If you ever re-enable Basic Auth, create the password file ON THE SERVER
+# and never commit it (it is gitignored anyway):
+#
+#   htpasswd -nbB umami '<password from your password manager>' > .htpasswd-visitors
+#
+# or as an Ansible task (password via --extra-vars or Vault, never in git):
+#
+#   - name: Create Umami dashboard htpasswd
+#     community.general.htpasswd:
+#       path: /etc/nginx/.htpasswd-visitors
+#       name: umami
+#       password: "{{ umami_dashboard_password }}"

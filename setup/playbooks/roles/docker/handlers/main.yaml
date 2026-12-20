@@ -1,0 +1,9 @@
+---
+# Fired when rsync reports changes under tools/
+- name: Recreate text-tools stack
+  community.docker.docker_compose_v2:
+    project_src: "/home/{{ ansible_user }}/text-tools"
+    state: present
+    pull: never
+    recreate: always
+    remove_orphans: true

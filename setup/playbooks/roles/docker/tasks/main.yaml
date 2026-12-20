@@ -1,0 +1,57 @@
+---
+- name: Create project directory
+  ansible.builtin.file:
+    path: "/home/{{ ansible_user }}/text-tools"
+    state: directory
+    mode: "0755"
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+
+# Shared nginx mounts this path (mini-racer.org). Keep empty dir so compose can start
+# before the first mini-racer deploy.
+- name: Ensure Mini-Racer docroot exists for nginx volume
+  ansible.builtin.file:
+    path: "/home/{{ ansible_user }}/mini-racer"
+    state: directory
+    mode: "0755"
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+
+# Previous deploys used ansible.builtin.copy with become → often root-owned files.
+# rsync runs as ansible_user and needs write access (and ownership for --archive times).
+- name: Ensure deploy tree is owned by deploy user
+  ansible.builtin.file:
+    path: "/home/{{ ansible_user }}/text-tools"
+    state: directory
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+    recurse: true
+
+# rsync — only transfers changed files. Needs rsync on controller + target.
+- name: Sync tools directory (rsync)
+  ansible.posix.synchronize:
+    src: "{{ playbook_dir }}/../../tools/"
+    dest: "/home/{{ ansible_user }}/text-tools/"
+    recursive: true
+    delete: true
+    rsync_opts:
+      - "--chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r"
+      - "--exclude=.DS_Store"
+      - "--exclude=**/.DS_Store"
+      # Keep production secrets / local overrides on the server
+      - "--exclude=.env"
+      - "--exclude=.env.*"
+
+  # Must NOT become root: synchronize/rsync over SSH as the login user
+  become: false
+  register: tools_sync
+  # Recreate containers when site files change (nginx can keep stale handles / conf)
+#   notify: Recreate text-tools stack
+
+# - name: Start Docker Compose stack
+#   community.docker.docker_compose_v2:
+#     project_src: "/home/{{ ansible_user }}/text-tools"
+#     state: present
+#     # pull: always
+#     remove_orphans: true
+#   # Ensure stack exists on first deploy / after reboot; content updates use the handler

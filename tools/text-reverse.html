@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Free text reverser in your browser—reverse characters or whole words instantly. Private and client-side with no upload or signup. Handy for puzzles, testing and quick edits on OneToolBox.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://onetoolbox.org/text-reverse">
+  <link rel="alternate" hreflang="en" href="https://onetoolbox.org/text-reverse">
+  <link rel="alternate" hreflang="de" href="https://onetoolbox.org/de/text-reverse">
+  <link rel="alternate" hreflang="fr" href="https://onetoolbox.org/fr/text-reverse">
+  <link rel="alternate" hreflang="es" href="https://onetoolbox.org/es/text-reverse">
+  <link rel="alternate" hreflang="el" href="https://onetoolbox.org/el/text-reverse">
+  <link rel="alternate" hreflang="zh" href="https://onetoolbox.org/zh/text-reverse">
+  <link rel="alternate" hreflang="x-default" href="https://onetoolbox.org/text-reverse">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneToolBox">
+  <meta property="og:title" content="Text Reverser · OneToolBox">
+  <meta property="og:description" content="Free text reverser in your browser—reverse characters or whole words instantly. Private and client-side with no upload or signup. Handy for puzzles, testing and quick edits on OneToolBox.">
+  <meta property="og:url" content="https://onetoolbox.org/text-reverse">
+  <meta property="og:image" content="https://onetoolbox.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Text Reverser · OneToolBox">
+  <meta name="twitter:description" content="Free text reverser in your browser—reverse characters or whole words instantly. Private and client-side with no upload or signup. Handy for puzzles, testing and quick edits on OneToolBox.">
+  <meta name="twitter:image" content="https://onetoolbox.org/og-image.png">
+  <script type="application/ld+json" id="otb-jsonld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Text Reverser", "url": "https://onetoolbox.org/text-reverse", "description": "Free text reverser in your browser — reverse characters or words. Private and client-side.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true}</script>
+
+    <script>
+    /* Early theme — reduces color/layout flash (CLS/FOUC) before chrome.js */
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/chrome.css?v=17">
+  <script src="/js/chrome.js?v=17" defer></script>
+  <title>Text Reverser – OneToolBox</title>
+  <style>
+select, button { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 0.95rem; }
+
+button { cursor: pointer; }
+
+button:hover { background: var(--primary); color: white; }
+
+textarea { width: 100%; min-height: 160px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; resize: vertical; background: var(--bg); color: var(--text); }
+
+.result { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; min-height: 80px; white-space: pre-wrap; margin-top: 16px; }
+
+.button-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="OneToolBox">
+      <span class="brand" aria-hidden="true">
+        <span class="one">One</span><span class="tool">Tool</span><span class="box">Box</span>
+      </span>
+    </a>
+            <nav id="category-nav" class="category-nav" aria-label="Categories">
+      <a href="/#category-generators" data-category="generators">Generators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-games" data-category="games">Games & fun</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-devtools" data-category="devtools">Developer tools</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-calculators" data-category="calculators">Calculators</a>
+      <span class="cat-sep" aria-hidden="true">·</span>
+      <a href="/#category-text" data-category="text">Text tools</a>
+    </nav>
+    <div class="header-right">
+      <label for="lang-select" class="visually-hidden">Language</label>
+      <select id="lang-select" onchange="setLanguage(this.value)"></select>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌓</button>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+<div class="tool-heading">
+      <h1 id="page-title">Text Reverser</h1>
+      <a class="back-link" id="back-link" href="/">← Back to tools</a>
+    </div>
+<div class="tool-section">
+    <textarea id="input" placeholder="Enter text to reverse..."></textarea>
+    <div class="button-row">
+      <button onclick="reverseText('chars')">Reverse Characters</button>
+      <button onclick="reverseText('words')">Reverse Words</button>
+      <button onclick="clearInput()">Clear</button>
+      <button onclick="copyResult()">Copy Result</button>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+
+
+        <nav class="related-tools" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul>
+        <li><a href="/case-converter" data-related-slug="case-converter">Case Converter</a></li>
+        <li><a href="/word-counter" data-related-slug="word-counter">Word Counter</a></li>
+        <li><a href="/line-tools" data-related-slug="line-tools">Line Tools</a></li>
+        <li><a href="/text-diff" data-related-slug="text-diff">Text Diff</a></li>
+      </ul>
+    </nav>
+
+    <section class="tool-about" id="tool-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this text reverser</h2>
+      <p id="about-intro">Reverse a string character by character or flip the order of words. Useful for quick experiments, playful text, or checking how content looks reversed.</p>
+      <h3 id="about-features-title">What you get</h3>
+      <ul id="about-features">
+        <li>Reverse by characters or by words</li>
+        <li>Instant result from your input</li>
+        <li>Copy when you are done</li>
+      </ul>
+      <p id="about-privacy" class="about-privacy">Reversing runs entirely in your browser. Your text is not uploaded for processing.</p>
+    </section>
+
+<footer>
+      <p id="footer-line">100% client-side • No tracking • No accounts • <a href="/imprint" style="color: var(--text-muted);">Imprint & Contact</a> • <a href="/privacy" style="color: var(--text-muted);">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script>
+    window.OTB_MANUAL_BOOT = true;
+
+    
+
+    
+    
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+
+    function loadPendingText() {
+      const pending = sessionStorage.getItem('pendingText');
+      if (pending) {
+        const input = document.getElementById('input');
+        if (input) input.value = pending;
+        sessionStorage.removeItem('pendingText');
+      }
+    }
+
+    function reverseText(mode) {
+      const input = document.getElementById('input').value;
+      if (!input) return;
+      let result = '';
+      if (mode === 'chars') {
+        result = input.split('').reverse().join('');
+      } else if (mode === 'words') {
+        result = input.split(/\s+/).reverse().join(' ');
+      }
+      document.getElementById('result').textContent = result;
+    }
+
+    function clearInput() {
+      document.getElementById('input').value = '';
+      document.getElementById('result').textContent = '';
+    }
+
+    function copyResult() {
+      const text = document.getElementById('result').textContent;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => alert('Copied!')).catch(() => alert('Copy failed'));
+    }
+
+    
+
+    
+
+    window.OTB_PAGE = {
+      async loadTranslations(lang) {
+        const [common, tool] = await Promise.all([
+          fetch('/locales/' + lang + '/common.json').then(r => r.json()),
+          fetch('/locales/' + lang + '/textreverse.json').then(r => r.json())
+        ]);
+        return Object.assign({}, common, tool);
+      },
+      applyLabels(t) {
+        OTB.setTranslations(t);
+
+      const h1 = document.getElementById('page-title');
+      if (h1 && t.textreverse) h1.textContent = t.textreverse || t.reverse;
+
+      const reverseCharsBtn = document.querySelector("button[onclick*=\"reverseText('chars')\"]");
+      if (reverseCharsBtn && t.reverseChars) reverseCharsBtn.textContent = t.reverseChars;
+
+      const reverseWordsBtn = document.querySelector("button[onclick*=\"reverseText('words')\"]");
+      if (reverseWordsBtn && t.reverseWords) reverseWordsBtn.textContent = t.reverseWords;
+
+      const clearBtn = document.querySelector("button[onclick*=\"clearInput\"]");
+      if (clearBtn && t.clear) clearBtn.textContent = t.clear;
+
+      const copyBtn = document.querySelector("button[onclick*=\"copyResult\"]");
+      if (copyBtn && t.copyResult) copyBtn.textContent = t.copyResult;
+
+      const textarea = document.getElementById('input');
+      if (textarea && t.placeholder) textarea.placeholder = t.placeholder;
+
+      },
+      async onReady(t) {
+if (typeof loadPendingText === 'function') loadPendingText();
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () { OTB.boot(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "hashgenerator": "Hash-Generator",
+  "labelInput": "Eingabe",
+  "placeholder": "Text zum Hashen…",
+  "hash": "Hashen",
+  "clear": "Leeren",
+  "copy": "Kopieren",
+  "copyAll": "Alle kopieren",
+  "copied": "Kopiert!",
+  "copyFailed": "Kopieren fehlgeschlagen",
+  "md5Note": "MD5 absichtlich nicht enthalten (kein Web Crypto; unsicher). Für Integrität SHA-256+ nutzen.",
+  "errorHash": "Hashen in diesem Browser fehlgeschlagen.",
+  "aboutHeading": "Über den Hash-Generator",
+  "aboutIntro": "SHA-1, SHA-256, SHA-384 und SHA-512 per Web Crypto API. Für Prüfsummen und Debugging — allein kein vollständiges Passwort-Hashing-Konzept.",
+  "aboutFeaturesTitle": "Das bietet das Tool",
+  "aboutFeature1": "SHA-Familie als Hex (klein)",
+  "aboutFeature2": "Live beim Tippen",
+  "aboutFeature3": "Einzelne oder alle Digests kopieren",
+  "aboutPrivacy": "Lokal berechnet, kein Upload. Für sensible Checks lieber SHA-256+; SHA-1 ist veraltet.",
+  "metaDescription": "SHA-1/256/384/512-Hash-Generator im Browser mit Web Crypto. Privates Hashing ohne Upload—ideal für Prüfsummen und Fingerprints auf OneToolBox. Ideal für den Alltag im Browser."
+}

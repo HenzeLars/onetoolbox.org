@@ -1,0 +1,20 @@
+{
+  "uuidgenerator": "Generador de UUID",
+  "description": "Crea UUID versión 4 (RFC 4122) por completo en el navegador.",
+  "countLabel": "Cantidad",
+  "uppercase": "Mayúsculas",
+  "keepHyphens": "Mantener guiones",
+  "generate": "Generar",
+  "copy": "Copiar",
+  "clear": "Borrar",
+  "copied": "¡Copiado!",
+  "copyFailed": "Error al copiar",
+  "aboutHeading": "Sobre el generador de UUID",
+  "aboutIntro": "Crea UUID versión 4 (RFC 4122 / GUID) para apps, bases de datos y datos de prueba. Son identificadores, no contraseñas.",
+  "aboutFeaturesTitle": "Qué incluye",
+  "aboutFeature1": "Generación por lotes",
+  "aboutFeature2": "Mayúsculas y sin guiones opcionales",
+  "aboutFeature3": "crypto.randomUUID si está disponible",
+  "aboutPrivacy": "Se generan en tu dispositivo; no se envían a OneToolBox.",
+  "metaDescription": "Generador UUID v4 gratis: lotes de GUID y formato opcional. Privado y local, sin registro—útil para IDs y desarrollo en OneToolBox. Ideal para el uso diario en el navegador."
+}
